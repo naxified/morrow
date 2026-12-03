@@ -3,6 +3,7 @@
 import { ArrowIn } from "@/components/shared/ArrowIn";
 import { Eyebrow } from "@/components/shared/Eyebrow";
 import { useStoreUI } from "@/components/modules/Store/StoreUI";
+import { MEDIA } from "@/data/media";
 import { PRODUCT_BY_ID } from "@/data/products";
 import { money } from "@/lib/money";
 import { TornBag } from "./TornBag";
@@ -16,6 +17,19 @@ export function MeetDaybreak() {
       <div className="hv-box hv-meet-box">
         <div className="hv-meet-stage">
           <div className="hv-glow" aria-hidden="true" />
+          {/* a light sprinkle of grounds under the bag, multiplied onto the panel so it stays faint */}
+          <img
+            className="hv-grounds"
+            src={MEDIA["grounds-800"]}
+            srcSet={`${MEDIA["grounds-800"]} 800w, ${MEDIA["grounds-1400"]} 1400w`}
+            sizes="(max-width: 860px) 540px, 900px"
+            width={1400}
+            height={778}
+            alt=""
+            aria-hidden="true"
+            loading="lazy"
+            decoding="async"
+          />
           <div className="hv-slot hv-par">
             <span className="hv-shadow" aria-hidden="true" />
             <TornBag src={db.images.cutx} alt="A bag of Morrow Daybreak house blend" />
