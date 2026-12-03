@@ -21,7 +21,9 @@ export async function placeOrder(lines: SyncLine[], form: CheckoutInput): Promis
   return attempt(async () => {
     const cart = await cartService.create();
     await cartService.sync(cart.id, lines);
-    return orderService.place(cart.id, parsed.data);
+    // Empty optional fields are left out so the API does not read them as a blank code or line
+    const { address2, discountCode, ...rest } = parsed.data;
+    return orderService.place(cart.id, { ...rest, ...(address2 && { address2 }), ...(discountCode && { discountCode }) });
   }, "Order placed");
 }
 
