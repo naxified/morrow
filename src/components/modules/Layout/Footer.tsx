@@ -22,15 +22,27 @@ const SOCIAL: { name: IconName; label: string }[] = [
   { name: "facebook", label: "Facebook" },
   { name: "youtube", label: "YouTube" },
 ];
-export const PAYMENTS = ["VISA", "MC", "AMEX", "PayPal", "Apple Pay", "G Pay", "Shop Pay"];
+/* Card and wallet marks from activemerchant/payment_icons (MIT, © Shopify Inc; see public/images/pay/LICENSE.txt),
+   used unchanged in their official colours on 38 × 24 badges. */
+export const PAYMENTS = [
+  { name: "Visa", file: "visa" },
+  { name: "Mastercard", file: "master" },
+  { name: "American Express", file: "american_express" },
+  { name: "PayPal", file: "paypal" },
+  { name: "Apple Pay", file: "apple_pay" },
+  { name: "Google Pay", file: "google_pay" },
+  { name: "Shop Pay", file: "shopify_pay" },
+];
 
 export function PayRow() {
   return (
-    <div className="pay" aria-label="Accepted payments">
+    <ul className="pay" aria-label="Accepted payments">
       {PAYMENTS.map((p) => (
-        <span key={p}>{p}</span>
+        <li key={p.file}>
+          <img src={`/images/pay/${p.file}.svg`} alt={p.name} title={p.name} width={38} height={24} loading="lazy" />
+        </li>
       ))}
-    </div>
+    </ul>
   );
 }
 

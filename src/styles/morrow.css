@@ -341,7 +341,8 @@
 .ftr-mid nav { display: flex; gap: 20px; flex-wrap: wrap; }
 .ftr-mid a:hover { color: #fff; }
 .pay { display: flex; gap: 6px; flex-wrap: wrap; }
-.pay span { height: 26px; padding: 0 8px; border-radius: 5px; background: #fff; color: var(--ink); font-size: 10.5px; font-weight: 800; display: inline-flex; align-items: center; letter-spacing: .02em; }
+.pay li { display: block; line-height: 0; }
+.pay img { display: block; width: 38px; height: 24px; border-radius: 3px; }
 .ftr-word { font-family: var(--display); font-weight: 600; font-size: 380px; line-height: .92; letter-spacing: -.06em; text-align: center; color: #fff; margin: 8px 0 -24px; white-space: nowrap; }
 .ftr-note { text-align: center; font-size: 12.5px; color: rgba(255, 255, 255, .5); padding: 28px 0 26px; position: relative; background: var(--ink); }
 
@@ -388,7 +389,6 @@
 .dr-foot .tot { display: flex; justify-content: space-between; font-size: 17px; font-weight: 700; margin-bottom: 4px; }
 .dr-foot .small { margin-bottom: 16px; }
 .dr-foot .pay { justify-content: center; margin-top: 14px; }
-.dr-foot .pay span { background: var(--soft); }
 
 .search { position: fixed; left: 0; right: 0; top: 0; z-index: 61; background: #fff; padding: 28px 0 36px; animation: megaIn .35s var(--ease) both; box-shadow: 0 30px 60px rgba(0, 0, 0, .12); }
 .search-bar { display: flex; align-items: center; gap: 14px; height: 64px; border-radius: 999px; background: var(--soft); padding: 0 10px 0 24px; }
@@ -886,7 +886,6 @@
 /* ---------- audit polish (v1) ---------- */
 /* older Safari has no overflow: clip; there the body hides any stray sideways overflow instead */
 @supports not (overflow: clip) { html, body { overflow-x: hidden; } }
-.m { overflow-x: clip; }
 .m :is(h1, h2, h3, .h1, .h2, .dx) { text-wrap: balance; }
 .m p { text-wrap: pretty; }
 .h1 + .lead, .h2 + .lead, .h2 + p, .dx + p { margin-top: 18px; }
