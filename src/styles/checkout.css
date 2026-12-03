@@ -55,3 +55,8 @@
 .steps li.done::before { background: var(--ink); }
 .steps li.current::before { background: linear-gradient(90deg, var(--accent) 50%, var(--line) 50%); }
 
+/* ---------- placed ---------- */
+.placed { text-align: center; max-width: 640px; margin: 0 auto 32px; }
+.placed .ei { width: 72px; height: 72px; border-radius: 50%; background: #E3F1EB; color: var(--ok); display: grid; place-items: center; margin: 0 auto 18px; }
+.placed p { color: var(--ink-2); margin-top: 10px; }
+
