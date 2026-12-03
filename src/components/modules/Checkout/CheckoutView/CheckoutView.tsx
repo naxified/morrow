@@ -29,7 +29,7 @@ export function CheckoutView() {
 
   if (count === 0) {
     return (
-      <div className="empty rounded-[20px] bg-tile py-24">
+      <div className="empty mo-rise rounded-[20px] bg-tile py-24">
         <div className="ei">
           <Icon name="bag" />
         </div>

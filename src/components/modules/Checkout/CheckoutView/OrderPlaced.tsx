@@ -8,7 +8,7 @@ export function OrderPlaced({ order }: { order: Order }) {
   const first = order.fullName.split(" ")[0];
   return (
     <>
-      <div className="placed" role="status">
+      <div className="placed mo-rise" role="status">
         <div className="ei">
           <Icon name="check" />
         </div>

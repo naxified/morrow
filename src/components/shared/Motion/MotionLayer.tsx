@@ -20,6 +20,9 @@ const GROUPS: [selector: string, effect: string][] = [
 const SKIP = ".hv-hero, .hdr, .mega, .drawer, .sr, [role='dialog']";
 const EFFECTS = GROUPS.map(([, effect]) => effect);
 
+/** React marks every node it has hydrated with an internal fiber key. */
+const isHydrated = (el: Element) => Object.keys(el).some((k) => k.startsWith("__reactFiber$"));
+
 export function MotionLayer() {
   const path = usePathname();
 
@@ -47,10 +50,18 @@ export function MotionLayer() {
     );
 
     const seen = new WeakSet<Element>();
+    let retry = 0;
     const scan = () => {
+      let waiting = false;
       for (const [selector, effect] of GROUPS) {
         document.querySelectorAll<HTMLElement>(selector).forEach((el) => {
           if (seen.has(el)) return;
+          // Streamed parts of the page reach the DOM before React hydrates them. Touching their classes then
+          // causes a hydration mismatch, so wait until React has claimed the node and look again.
+          if (!isHydrated(el)) {
+            waiting = true;
+            return;
+          }
           seen.add(el);
           if (el.closest(SKIP) || getComputedStyle(el).animationName !== "none") return;
           // Only content still below the fold gets an entrance; anything on screen or already scrolled past stays as it is.
@@ -62,6 +73,8 @@ export function MotionLayer() {
           io.observe(el);
         });
       }
+      window.clearTimeout(retry);
+      if (waiting) retry = window.setTimeout(scan, 250);
     };
 
     // Start once the browser is idle, so streamed parts of the page have finished hydrating before any class is added,
@@ -82,6 +95,7 @@ export function MotionLayer() {
       if (window.cancelIdleCallback) window.cancelIdleCallback(idle);
       else window.clearTimeout(idle);
       cancelAnimationFrame(queued);
+      window.clearTimeout(retry);
       mo.disconnect();
       io.disconnect();
       document.querySelectorAll<HTMLElement>(".mo").forEach(finish);
