@@ -11,7 +11,7 @@ const sans = Schibsted_Grotesk({ variable: "--font-schibsted", subsets: ["latin"
 
 const logo = Archivo({ variable: "--font-archivo", subsets: ["latin"], axes: ["wdth"] });
 
-const serif = Instrument_Serif({ variable: "--font-instrument", subsets: ["latin"], weight: "400", style: ["normal", "italic"] });
+const serif = Instrument_Serif({ variable: "--font-instrument", subsets: ["latin"], weight: "400", style: "normal" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
