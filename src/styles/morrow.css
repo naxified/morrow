@@ -1641,3 +1641,15 @@
 .hv-meet-copy { max-width: 620px; }
 .hv-meet .jx-notes li { border-radius: 20px; background: rgba(255, 255, 255, .62); }
 
+/* shop */
+.hv-seg { display: flex; gap: 2px; padding: 5px; border-radius: 999px; background: var(--soft); }
+.hv-seg button { height: 42px; padding: 0 18px; border-radius: 999px; font-size: 14.5px; font-weight: 500; color: var(--ink-2); white-space: nowrap; transition: background-color .25s var(--ease), color .25s, box-shadow .25s; }
+.hv-seg button:hover { color: var(--ink); }
+.hv-seg button.on { background: #fff; color: var(--ink); box-shadow: 0 1px 2px rgba(21, 17, 15, .08), 0 6px 16px -8px rgba(21, 17, 15, .2); }
+.jx-shop .hx-head, .jx-shop .hv-head { align-items: flex-end; }
+.jc-media { border-radius: 28px; }
+.jc-badge { left: 16px; top: 16px; }
+.jc .wish { right: 16px; top: 16px; }
+.jc-add { height: 48px; box-shadow: inset 0 0 0 1px rgba(21, 17, 15, .16); }
+.jc-add:hover { box-shadow: none; }
+
