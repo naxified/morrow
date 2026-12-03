@@ -301,7 +301,7 @@ body:has(.sticky-buy.on) .to-top { bottom: 104px; }
 }
 
 /* ---------- hero cup steam: soft wisps curl up off the cup, drift and fade, each on its own clock ---------- */
-.cup-steam { position: absolute; left: 49%; bottom: 70%; width: 96px; height: 170px; translate: -50% 0; pointer-events: none; }
+.cup-steam { position: absolute; left: 49%; bottom: 70%; width: 45%; height: 126%; translate: -50% 0; pointer-events: none; }
 .cup-steam .wisp { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; stroke-width: 11; stroke-linecap: round; opacity: 0; transform-origin: 50% 100%; }
 /* still frame for reduced motion: one faint wisp */
 .cup-steam .wisp:first-child { opacity: .4; }
@@ -321,7 +321,6 @@ body:has(.sticky-buy.on) .to-top { bottom: 104px; }
 }
 /* phones get two wisps */
 @media (max-width: 860px) {
-  .cup-steam { width: 60px; height: 112px; }
   .cup-steam .wisp:nth-child(n + 3) { display: none; }
 }
 
