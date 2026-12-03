@@ -7,10 +7,13 @@ import { useStoreUI } from "@/components/modules/Store/StoreUI";
 import { MEDIA } from "@/data/media";
 import { PRODUCT_BY_ID } from "@/data/products";
 import { money } from "@/lib/money";
+import { roastDate } from "@/lib/roast";
 import { tint } from "@/lib/tint";
+import { useNow } from "@/hooks/useNow";
 
-export function Hero({ roastLine }: { roastLine: string }) {
+export function Hero() {
   const { add } = useStoreUI();
+  const now = useNow();
   const db = PRODUCT_BY_ID.daybreak;
 
   return (
@@ -21,7 +24,7 @@ export function Hero({ roastLine }: { roastLine: string }) {
         <div className="hv-in">
           <p className="hv-kick">
             <i className="live" aria-hidden="true" />
-            <span suppressHydrationWarning>{roastLine}</span>
+            <span>{now ? roastDate(now) : "Roasted every Tuesday"}</span>
           </p>
           <h1 id="hx-h1" className="hv-h1">
             <span className="ln">
