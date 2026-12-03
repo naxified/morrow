@@ -938,3 +938,24 @@
   .wish { opacity: 1; }
 }
 
+/* =========================================================
+   HOME v4 · full-bleed photography, editorial rhythm (hx-)
+   ========================================================= */
+.vm { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 40px; }
+.vm-bg { position: absolute; inset: 0; background: rgba(10, 6, 4, .86); animation: fadeIn .3s both; }
+.vm-box { position: relative; width: min(1100px, 100%); aspect-ratio: 16 / 9; border-radius: 2px; overflow: hidden; background: #000; animation: vmIn .5s var(--ease) both; }
+.vm-box video { width: 100%; height: 100%; object-fit: cover; }
+.vm-x { position: absolute; top: 14px; right: 14px; width: 44px; height: 44px; border-radius: 50%; background: #fff; color: var(--ink); display: grid; place-items: center; }
+@keyframes vmIn { from { opacity: 0; transform: scale(.97) translateY(14px); } to { opacity: 1; transform: none; } }
+.pb { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: #fff; color: var(--ink); flex: none; transition: transform .35s var(--ease); }
+.pb svg { width: 14px; height: 14px; fill: currentColor; margin-left: 2px; }
+
+.hx-label { font-size: 13px; font-weight: 500; color: var(--ink-3); letter-spacing: .01em; }
+.hx-label.light { color: rgba(255, 255, 255, .6); }
+.hx-h2 { margin-top: 14px; font-family: var(--display); font-weight: 600; font-size: 56px; line-height: 1.02; letter-spacing: -.042em; }
+.hx-head .hx-h2 { margin-top: 0; }
+.hx-lead { margin-top: 22px; font-size: 18px; line-height: 1.6; color: var(--ink-2); max-width: 46ch; }
+.hx-sec { padding: 140px 0; }
+.hx-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; margin-bottom: 44px; }
+.hx-head .hx-lead { margin-top: 0; max-width: 38ch; font-size: 16px; }
+
