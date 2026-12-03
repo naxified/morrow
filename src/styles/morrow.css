@@ -1624,6 +1624,12 @@
 .hv-plus { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: var(--ink); color: #fff; transition: transform .3s var(--ease), background-color .2s; }
 .hv-plus:hover { transform: rotate(90deg); background: var(--accent); }
 .hv-plus .ic { width: 18px; height: 18px; }
+/* hero copy, stats and product card sit on the content box edges; the photo stays full-bleed.
+   100% is the frame width, which is already inset by --frame on each side. */
+@media (min-width: 861px) {
+  .hv-in, .hv-stats { left: max(calc(var(--gut) - var(--frame)), calc((100% - var(--cw)) / 2)); }
+  .hv-card { right: max(calc(var(--gut) - var(--frame)), calc((100% - var(--cw)) / 2)); }
+}
 
 /* intro */
 .hv-intro { padding: 140px 0 128px; }
