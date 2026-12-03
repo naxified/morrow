@@ -1671,3 +1671,26 @@
 .hv-gbag { display: block; width: 320px; height: auto; aspect-ratio: 771 / 1298; filter: drop-shadow(0 34px 40px rgba(12, 6, 32, .45)); animation: jxFloat 7s ease-in-out infinite; }
 .hv-shadow.g { top: auto; bottom: 34px; width: 280px; height: 36px; background: radial-gradient(ellipse at center, rgba(12, 6, 32, .55), rgba(12, 6, 32, 0) 70%); }
 
+/* lifestyle, finder, subscription, reviews, newsletter */
+.hx-tile .ph { border-radius: 24px; }
+.hx-finder { background: none; padding-top: 0; padding-bottom: 0; }
+.hx-finder .hx-qz { width: calc(100% - var(--frame) * 2); max-width: none; padding: 88px max(64px, calc((100% - var(--wrap)) / 2 + var(--gut))); border-radius: 36px; background: var(--soft); }
+.hx-qz-row { border-top-color: rgba(21, 17, 15, .1); }
+.hx-qz-row:last-of-type { border-bottom-color: rgba(21, 17, 15, .1); }
+.hx-qz-res { border-radius: 28px; padding: 24px; box-shadow: 0 30px 60px -36px rgba(21, 17, 15, .3); }
+.jx-qz-img { border-radius: 20px; }
+.hx-sub.hv-subw { display: block; min-height: 0; }
+.hv-sub-box { display: grid; grid-template-columns: 1fr 1fr; min-height: 820px; background: #fff; box-shadow: inset 0 0 0 1px rgba(21, 17, 15, .08); }
+.hv-sub-box .hx-sub-box { padding: 88px 88px 88px 96px; }
+.hv-sub-box .hx-opts button { background: #fff; }
+.hv-sub-box .hx-opts button.on { background: var(--ink); }
+.hx-quote blockquote { font-family: var(--serif); font-weight: 400; font-size: 64px; line-height: 1.06; letter-spacing: -.012em; text-indent: -.36em; }
+.hx-news.hv-newsw { background: none; overflow: visible; color: #fff; }
+.hv-news-box { background: #1C130F; }
+.hx-news-bg::after { background: linear-gradient(180deg, rgba(16, 10, 7, .55), rgba(16, 10, 7, .7)); }
+.hx-news .hv-h2 { font-size: 76px; }
+.hx-form { width: min(560px, 100%); gap: 8px; padding: 6px 6px 6px 26px; border: 0; border-radius: 999px; background: rgba(255, 255, 255, .12); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .28); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.hx-form input { height: 52px; font-size: 16px; }
+.hx-form button { height: 52px; padding: 0 22px; border-radius: 999px; background: #fff; color: var(--ink); }
+.hx-ok { border-radius: 20px; }
+
