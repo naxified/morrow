@@ -8,7 +8,6 @@ const FINE_POINTER = "(hover: hover) and (pointer: fine) and (prefers-reduced-mo
 const MAGNET = "[data-magnet]";
 const TILT = ".jc-media, .card-media";
 const VIEW = ".jc-media, .card-media > a";
-const SPOT_FRAME = ".hv-frame";
 
 /** How far a magnetic button follows the pointer, as a share of the pointer's offset from its centre. */
 const PULL = 0.28;
@@ -29,7 +28,7 @@ function clearTilt(el: HTMLElement) {
 
 /**
  * One pointer listener for every mouse-follow effect on the site:
- * magnetic buttons, product card tilt with glare, the "View" cursor and the hero spotlight.
+ * magnetic buttons, product card tilt with glare, and the "View" cursor.
  * Work happens at most once per frame and only writes CSS variables, transforms and classes.
  */
 export function PointerFX() {
@@ -51,7 +50,6 @@ export function PointerFX() {
     let frame = 0;
     let magnet: HTMLElement | null = null;
     let tilt: HTMLElement | null = null;
-    let spot: HTMLElement | null = null;
 
     const tick = () => {
       frame = 0;
@@ -95,18 +93,6 @@ export function PointerFX() {
       const showView = !!el?.closest(VIEW);
       bubble.classList.toggle("on", showView);
       bubble.style.translate = `${x}px ${y}px`;
-
-      const frameEl = el?.closest<HTMLElement>(SPOT_FRAME) ?? null;
-      const s = frameEl?.querySelector<HTMLElement>(".hv-spot") ?? null;
-      if (s !== spot) {
-        spot?.classList.remove("on");
-        spot = s;
-      }
-      if (s && frameEl) {
-        const r = frameEl.getBoundingClientRect();
-        s.style.translate = `${(x - r.left).toFixed(0)}px ${(y - r.top).toFixed(0)}px`;
-        s.classList.add("on");
-      }
     };
 
     const onMove = (e: PointerEvent) => {

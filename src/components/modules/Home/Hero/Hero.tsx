@@ -17,7 +17,6 @@ export function Hero() {
       <div className="hv-frame">
         <video className="hv-video" src={MEDIA["v-beans"]} poster={MEDIA["v-beans-poster"]} autoPlay muted loop playsInline aria-hidden="true" />
         <div className="hv-shade" aria-hidden="true" />
-        <div className="hv-spot" aria-hidden="true" />
         <div className="hv-in">
           <RiseTitle id="hx-h1" className="hv-h1" text="Coffee worth" accent="waking up" after=" for." />
           <p className="hv-sub">Small-batch coffee roasted in Portland every Tuesday and at your door the same week. Real farms, real dates, nothing stale.</p>
