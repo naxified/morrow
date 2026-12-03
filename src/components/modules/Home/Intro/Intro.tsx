@@ -6,12 +6,9 @@ import { Eyebrow } from "@/components/shared/Eyebrow";
 import { Icon } from "@/components/shared/Icon";
 import { InkWords } from "@/components/shared/Motion/InkWords";
 import { MEDIA } from "@/data/media";
-import { useNow } from "@/hooks/useNow";
-import { nextRoast } from "@/lib/roast";
 import { FreshChart } from "./FreshChart";
 
 export function Intro() {
-  const now = useNow();
   return (
     <section className="hv-intro" aria-labelledby="intro-h">
       <div className="wrap">
@@ -38,10 +35,6 @@ export function Intro() {
             <div className="pf-ph hx-pz">
               <img src={MEDIA["roaster-scoop"]} alt="Freshly roasted beans pouring out of a drum roaster while a hand scoops a sample" loading="lazy" />
             </div>
-            <span className="pf-chip">
-              <i className="live" aria-hidden="true" />
-              {now ? `Next roast in ${nextRoast(now)}` : "Next roast on Tuesday"}
-            </span>
             <div className="pf-cap">
               <b>
                 Roasted every <em>Tuesday.</em>
