@@ -6,7 +6,14 @@ import type { Collection } from "@/types/product.types";
 import { shopHref } from "./MegaMenu";
 
 const SHOP: Collection[] = ["all", "blends", "single", "flavored", "pods", "tea"];
-const HELP = ["FAQ", "Shipping & returns", "Track your order", "Manage subscription", "Contact us"];
+const HELP: [label: string, href: string][] = [
+  ["FAQ", "/story#faq"],
+  ["Shipping & returns", "/story#faq"],
+  ["Track your order", "/orders"],
+  ["Manage subscription", "/subscriptions"],
+  ["Your wishlist", "/wishlist"],
+  ["Contact us", "/story#contact"],
+];
 const COMPANY = ["Our story", "Brew guides & blog", "Rewards", "Refer a friend", "Wholesale"];
 const SOCIAL: { name: IconName; label: string }[] = [
   { name: "instagram", label: "Instagram" },
@@ -60,9 +67,9 @@ export function Footer() {
           <div>
             <h5>Help</h5>
             <ul>
-              {HELP.map((l) => (
-                <li key={l}>
-                  <Link href="/story">{l}</Link>
+              {HELP.map(([label, href]) => (
+                <li key={label}>
+                  <Link href={href}>{label}</Link>
                 </li>
               ))}
             </ul>
