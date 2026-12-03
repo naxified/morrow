@@ -222,3 +222,10 @@
 .add:hover { background: #2a2a2e; }
 .add.done { background: var(--ok); }
 
+/* rail */
+.rail { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 60px) / 4.3); gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 4px; scroll-behavior: smooth; }
+.rail::-webkit-scrollbar { display: none; }
+.rail > * { scroll-snap-align: start; }
+.rail-ctl { display: flex; gap: 10px; }
+.tabs-row { display: flex; gap: 8px; flex-wrap: wrap; }
+
