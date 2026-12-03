@@ -44,6 +44,7 @@ export function Hero() {
       <div className="hv-frame">
         <video className="hv-video" src={MEDIA["v-beans"]} poster={MEDIA["v-beans-poster"]} autoPlay muted loop playsInline aria-hidden="true" />
         <div className="hv-shade" aria-hidden="true" />
+        <div className="hv-spot" aria-hidden="true" />
         <div className="hv-in">
           <p className="hv-kick">
             <i className="live" aria-hidden="true" />
@@ -62,10 +63,10 @@ export function Hero() {
           </h1>
           <p className="hv-sub">Small-batch coffee roasted in Portland every Tuesday and at your door the same week. Real farms, real dates, nothing stale.</p>
           <div className="hv-ctas">
-            <Link className="btn btn-white btn-ar" href="/shop">
+            <Link className="btn btn-white btn-ar" href="/shop" data-magnet>
               Shop coffee <ArrowIn />
             </Link>
-            <a className="btn btn-glass" href="#finder">
+            <a className="btn btn-glass" href="#finder" data-magnet>
               Find your coffee
             </a>
           </div>
@@ -104,7 +105,7 @@ export function Hero() {
           </div>
           <div className="hv-card-buy">
             <span className="pr">{money(db.price)}</span>
-            <button className="hv-plus" aria-label="Add Daybreak to cart" onClick={() => add("daybreak")}>
+            <button className="hv-plus" data-magnet aria-label="Add Daybreak to cart" onClick={() => add("daybreak")}>
               <Icon name="plus" />
             </button>
           </div>

@@ -82,3 +82,24 @@
   @keyframes moInk { from { clip-path: inset(-20% 100% -30% -10%); } to { clip-path: inset(-20% -10% -30% -10%); } }
   @keyframes moShine { 0% { background-position: 120% 0; } 22%, 100% { background-position: -20% 0; } }
 }
+
+/* ---------- pointer effects (PointerFX adds .pfx to <html> only for a mouse with motion allowed) ---------- */
+/* magnetic buttons lean toward the pointer; `translate` composes with any hover transform they already have */
+.pfx [data-magnet] { translate: var(--mg-x, 0) var(--mg-y, 0); transition: translate .6s var(--mo-ease), background-color .25s var(--ease), color .25s var(--ease), transform .25s var(--ease), box-shadow .25s var(--ease); }
+.pfx [data-magnet].mg-on { transition-duration: .18s, .25s, .25s, .25s, .25s; }
+
+/* hero: a soft warm light follows the pointer across the photo */
+.hv-spot { position: absolute; left: -380px; top: -380px; z-index: -1; width: 760px; height: 760px; border-radius: 50%; pointer-events: none; opacity: 0; background: radial-gradient(closest-side, rgba(255, 190, 140, .32), rgba(255, 190, 140, .1) 55%, rgba(255, 190, 140, 0)); mix-blend-mode: screen; transition: opacity .7s var(--mo-ease), translate .5s var(--mo-ease); }
+.hv-spot.on { opacity: 1; }
+
+/* product cards tilt toward the pointer, the bag lifts off its colour field and a glare follows */
+.pfx .jc-media { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .7s var(--mo-ease), box-shadow .5s var(--ease); cursor: none; }
+.pfx .jc-media.tilt-on { transition-duration: .15s, .5s; }
+.pfx .jc-media::after { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; opacity: 0; background: radial-gradient(circle at var(--gx, 50%) var(--gy, 30%), rgba(255, 255, 255, .42), rgba(255, 255, 255, 0) 46%); transition: opacity .5s var(--ease); }
+.pfx .jc-media.tilt-on::after { opacity: 1; }
+.pfx .jc-media .jc-bag { translate: var(--bx, 0) var(--by, 0); transition: transform .7s var(--ease), translate .25s var(--mo-ease); }
+.pfx .card-media > a, .pfx .hv-card-img { cursor: none; }
+
+/* the "View" bubble that replaces the cursor over product images */
+.view-cur { position: fixed; left: -42px; top: -42px; z-index: 90; width: 84px; height: 84px; border-radius: 50%; display: grid; place-items: center; pointer-events: none; background: var(--ink); color: #fff; font-size: 13px; font-weight: 600; letter-spacing: .02em; scale: 0; transition: scale .35s var(--mo-ease), translate .12s linear; }
+.view-cur.on { scale: 1; }

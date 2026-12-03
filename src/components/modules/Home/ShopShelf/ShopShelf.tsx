@@ -48,7 +48,7 @@ export function ShopShelf() {
           ))}
         </div>
         <div className="hx-more hx-up">
-          <Link className="btn btn-line btn-ar" href="/shop">
+          <Link className="btn btn-line btn-ar" href="/shop" data-magnet>
             Shop all coffee and tea <ArrowIn />
           </Link>
         </div>
