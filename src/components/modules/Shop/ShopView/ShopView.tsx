@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Icon } from "@/components/shared/Icon";
 import { ShopCard } from "@/components/modules/Catalog/ShopCard/ShopCard";
-import { COLLECTION_INFO, COLLECTION_LABEL, COLLECTIONS, countIn, inCollection } from "@/data/collections";
+import { COLLECTION_LABEL, COLLECTIONS, countIn, inCollection } from "@/data/collections";
 import type { Collection } from "@/types/product.types";
 import { CollectionHero } from "./CollectionHero";
 import { FilterPanel } from "./FilterPanel";
