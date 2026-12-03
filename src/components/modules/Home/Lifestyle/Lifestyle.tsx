@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Eyebrow } from "@/components/shared/Eyebrow";
 import { Icon } from "@/components/shared/Icon";
+import { RotatingWords } from "@/components/shared/Motion/RotatingWords";
 import { MEDIA } from "@/data/media";
 import { PRODUCT_BY_ID } from "@/data/products";
 
@@ -18,7 +19,10 @@ export function Lifestyle() {
           <div>
             <Eyebrow>In the wild</Eyebrow>
             <h2 id="life-h" className="hv-h2">
-              However <em>you</em> take it.
+              However you take it,{" "}
+              <em>
+                <RotatingWords words={["espresso.", "pour-over.", "cold brew.", "with milk."]} label="espresso, pour-over, cold brew or with milk." />
+              </em>
             </h2>
           </div>
           <p className="hv-lead">A slow Sunday in bed, a flat white on the way out. Tap a photo to shop the coffee in it.</p>

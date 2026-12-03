@@ -113,3 +113,20 @@
     @keyframes moInkW { from { opacity: .14; } to { opacity: 1; } }
   }
 }
+
+/* "However you take it, …": the drink flips over every couple of seconds */
+.rot { display: inline-block; vertical-align: bottom; }
+.rot-box { display: inline-grid; justify-items: start; overflow: clip; overflow-clip-margin: .2em; padding-bottom: .12em; margin-bottom: -.12em; }
+.rot-w { grid-area: 1 / 1; white-space: nowrap; }
+.rot-w:not(:first-child) { visibility: hidden; }
+@media (prefers-reduced-motion: no-preference) {
+  .rot-w:not(:first-child) { visibility: visible; }
+  .rot-w { --step: 2.4s; transform-origin: 50% 100%; opacity: 0; animation: moRot calc(var(--step) * var(--n)) calc(var(--step) * var(--i) - .4s) cubic-bezier(.7, 0, .2, 1) infinite; }
+  .rot-w:first-child { animation-delay: -.4s; }
+  /* each word owns a quarter of the loop (for four words): in, hold, out */
+  @keyframes moRot {
+    0% { opacity: 0; transform: translateY(70%) rotateX(-70deg); }
+    5%, 22% { opacity: 1; transform: none; }
+    27%, 100% { opacity: 0; transform: translateY(-70%) rotateX(70deg); }
+  }
+}
