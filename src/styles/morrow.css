@@ -1368,3 +1368,23 @@
 .jc-add:hover { background: var(--ink); color: #fff; }
 .jc-add.done { background: var(--ember); color: #fff; box-shadow: none; }
 
+/* Guji banner: the bag turns with the scroll */
+.jx-guji { position: relative; overflow: hidden; color: #fff; padding: 150px 0; background: radial-gradient(ellipse 55% 80% at 72% 50%, #8676B8 0%, #56497D 40%, #282140 88%); }
+.jx-guji-in { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+.jx-guji .jx-h2 { color: #fff; }
+.jx-guji .jx-lead { color: rgba(255, 255, 255, .78); }
+.jx-gspec { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; margin-top: 34px; max-width: 560px; }
+.jx-gspec div { padding: 14px 0; border-top: 1px solid rgba(255, 255, 255, .18); }
+.jx-gspec dt { font-size: 13px; color: rgba(255, 255, 255, .6); }
+.jx-gspec dd { margin-top: 2px; font-size: 16px; font-weight: 500; }
+.jx-guji-stage { position: relative; height: 640px; display: grid; place-items: center; perspective: 1500px; }
+.jx-halo { position: absolute; left: 50%; top: 50%; width: 640px; height: 640px; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(circle, rgba(255, 255, 255, .26), rgba(255, 255, 255, 0) 64%); }
+.jx-turn { --gw: 330px; position: relative; width: var(--gw); aspect-ratio: 771 / 1298; animation: jxFloat 7s ease-in-out infinite; transform-style: preserve-3d; }
+.jx-3d { position: absolute; inset: 0; transform-style: preserve-3d; --jc: #56497D; }
+.jx-3d img { position: absolute; inset: 0; width: 100%; height: 100%; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+.jx-3d .f { transform: translateZ(12px); }
+.jx-3d .b { transform: rotateY(180deg) translateZ(12px); }
+.jx-3d .e { width: 24px; left: calc(50% - 12px); transform: rotateY(90deg) translateZ(calc(var(--gw) / 2)); }
+.jx-3d .e.r { transform: rotateY(-90deg) translateZ(calc(var(--gw) / 2)); }
+.jx-guji-stage .jx-shadow { top: auto; bottom: 46px; width: 300px; height: 40px; opacity: .6; }
+
