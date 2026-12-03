@@ -558,6 +558,10 @@
 .story-hero .in { padding: 56px; }
 .story-hero .dx { font-size: 85px; }
 .story-hero p { margin-top: 18px; font-size: 18px; max-width: 46ch; opacity: .92; }
+/* the hero sits 16px from the viewport edge; its copy lines up with the content box */
+@media (min-width: 861px) {
+  .story-hero .in { padding-left: max(calc(var(--gut) - 16px), calc((100% - var(--cw)) / 2)); padding-right: max(calc(var(--gut) - 16px), calc((100% - var(--cw)) / 2)); }
+}
 .statement { font-weight: 600; font-size: 42px; line-height: 1.12; letter-spacing: -0.015em; max-width: 26ch; }
 .statement em { font-style: normal; color: var(--accent); }
 .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 64px; }
