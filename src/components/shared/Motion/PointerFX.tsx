@@ -7,7 +7,7 @@ const FINE_POINTER = "(hover: hover) and (pointer: fine) and (prefers-reduced-mo
 
 const MAGNET = "[data-magnet]";
 const TILT = ".jc-media, .card-media";
-const VIEW = ".jc-media, .card-media > a, .hv-card-img";
+const VIEW = ".jc-media, .card-media > a";
 const SPOT_FRAME = ".hv-frame";
 
 /** How far a magnetic button follows the pointer, as a share of the pointer's offset from its centre. */

@@ -1636,22 +1636,19 @@
 .hv-card { position: absolute; right: 28px; bottom: 28px; width: 420px; display: grid; grid-template-columns: 118px 1fr auto; align-items: center; gap: 18px; padding: 12px 18px 12px 12px; border-radius: 26px; background: rgba(255, 255, 255, .96); color: var(--ink); box-shadow: 0 30px 60px -24px rgba(0, 0, 0, .55); animation: hxFade 1s 1s var(--ease) both; }
 .hv-card-img { position: relative; height: 120px; border-radius: 18px; display: block; }
 /* the cup stands in the tile and rises past the top of the card, handle hanging over the left edge */
-.hv-cup { position: absolute; left: -46px; bottom: 22px; width: 172px; aspect-ratio: 760 / 640; transition: transform .6s var(--ease); }
+.hv-cup { position: absolute; left: -46px; bottom: 22px; width: 172px; aspect-ratio: 760 / 640; }
 .hv-cup::before { content: ""; position: absolute; left: 31%; right: -1%; bottom: -4%; height: 12%; border-radius: 50%; background: radial-gradient(closest-side, rgba(58, 30, 12, .32), rgba(58, 30, 12, 0)); }
 .hv-cup img { display: block; width: 100%; height: auto; filter: drop-shadow(0 14px 14px rgba(58, 30, 12, .3)) drop-shadow(0 3px 3px rgba(58, 30, 12, .25)); }
-.hv-card:hover .hv-cup { transform: translateY(-4px) rotate(-2deg); }
 .hv-card-txt { min-width: 0; }
 .hv-card-txt .k { display: block; font-size: 12px; color: var(--ink-3); }
 .hv-card-txt .n { display: block; margin-top: 2px; font-size: 20px; font-weight: 600; letter-spacing: -.02em; }
 .hv-card-txt .d { display: block; margin-top: 2px; font-size: 13px; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.hv-card { transition: box-shadow .4s var(--ease), translate .4s var(--ease); }
-.hv-card:hover { translate: 0 -2px; }
 .hv-card:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
 .hv-card-go { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
 .hv-card-go .pr { font-size: 16px; font-weight: 600; }
-.hv-card-go .go { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 600; color: var(--accent); }
-.hv-card-go .go .ic { width: 14px; height: 14px; transition: transform .3s var(--ease); }
-.hv-card:hover .go .ic { transform: translateX(3px); }
+.hv-card-go .go { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 600; color: var(--accent); transition: color .2s; }
+.hv-card:hover .go { color: var(--accent-2); }
+.hv-card-go .go .ic { width: 14px; height: 14px; }
 /* loose beans around the card: they drop in and settle once the card is in */
 .hv-beans { position: absolute; inset: 0; pointer-events: none; }
 .hv-beans img { position: absolute; height: auto; translate: -50% -50%; rotate: var(--r); filter: drop-shadow(0 5px 5px rgba(0, 0, 0, .35)); animation: hvBean .9s calc(1.35s + var(--i) * 70ms) cubic-bezier(.3, 1.4, .5, 1) both; }

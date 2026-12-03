@@ -106,7 +106,7 @@
 .pfx :is(.jc-media, .card-media)::after { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; opacity: 0; background: radial-gradient(circle at var(--gx, 50%) var(--gy, 30%), rgba(255, 255, 255, .42), rgba(255, 255, 255, 0) 46%); transition: opacity .5s var(--ease); }
 .pfx :is(.jc-media, .card-media).tilt-on::after { opacity: 1; }
 .pfx .jc-media .jc-bag { translate: var(--bx, 0) var(--by, 0); transition: transform .7s var(--ease), translate .25s var(--mo-ease); }
-.pfx .card-media > a, .pfx .hv-card-img { cursor: none; }
+.pfx .card-media > a { cursor: none; }
 
 /* the "View" bubble that replaces the cursor over product images */
 .view-cur { position: fixed; left: -42px; top: -42px; z-index: 90; width: 84px; height: 84px; border-radius: 50%; display: grid; place-items: center; pointer-events: none; background: var(--ink); color: #fff; font-size: 13px; font-weight: 600; letter-spacing: .02em; scale: 0; transition: scale .35s var(--mo-ease), translate .12s linear; }
