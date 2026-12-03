@@ -35,8 +35,7 @@ export function ShopView({ initial }: { initial: Collection }) {
     router.replace(c === "all" ? "/shop" : `/shop?c=${c}`, { scroll: false });
   };
 
-  const toggle = (g: FilterGroup, opt: string) =>
-    setFilters((f) => ({ ...f, [g]: f[g].includes(opt) ? f[g].filter((o) => o !== opt) : [...f[g], opt] }));
+  const toggle = (g: FilterGroup, opt: string) => setFilters((f) => ({ ...f, [g]: f[g].includes(opt) ? f[g].filter((o) => o !== opt) : [...f[g], opt] }));
 
   const active = (Object.keys(filters) as FilterGroup[]).flatMap((g) => filters[g].map((o) => ({ g, o })));
 
@@ -147,5 +146,3 @@ export function ShopView({ initial }: { initial: Collection }) {
     </>
   );
 }
-
-export const SHOP_TITLE = (c: Collection) => COLLECTION_INFO[c].title;

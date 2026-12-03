@@ -13,7 +13,19 @@ const BAGS = [1, 2, 3];
 const WEEKS = [2, 3, 4];
 const OPTIONS = PRODUCTS.filter((p) => p.unit !== "tea");
 
-function Choice({ label, values, value, format, onPick }: { label: string; values: number[]; value: number; format: (n: number) => string; onPick: (n: number) => void }) {
+function Choice({
+  label,
+  values,
+  value,
+  format,
+  onPick,
+}: {
+  label: string;
+  values: number[];
+  value: number;
+  format: (n: number) => string;
+  onPick: (n: number) => void;
+}) {
   return (
     <div className="hx-opts" role="radiogroup" aria-label={label}>
       {values.map((n) => (

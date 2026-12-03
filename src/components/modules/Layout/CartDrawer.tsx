@@ -16,7 +16,12 @@ function CartTab() {
   const { cart, count, subtotal, leftForFreeShip, shipPct } = useCart();
   const inCart = new Set(cart.map((l) => l.id));
   const recs = RECS.filter((id) => !inCart.has(id)).slice(0, 2);
-  const shipMsg = count === 0 ? "Free US shipping on orders over $40" : leftForFreeShip > 0 ? `You are ${money2(leftForFreeShip)} away from free shipping` : "You unlocked free shipping";
+  const shipMsg =
+    count === 0
+      ? "Free US shipping on orders over $40"
+      : leftForFreeShip > 0
+        ? `You are ${money2(leftForFreeShip)} away from free shipping`
+        : "You unlocked free shipping";
 
   return (
     <>

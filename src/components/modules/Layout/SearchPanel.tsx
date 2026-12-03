@@ -34,7 +34,14 @@ export function SearchPanel() {
         <div className="wrap">
           <div className="search-bar">
             <Icon name="search" />
-            <input type="search" placeholder="Search coffee, pods and tea" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search products" autoFocus />
+            <input
+              type="search"
+              placeholder="Search coffee, pods and tea"
+              value={q}
+              onChange={(e) => setQ(e.target.value)}
+              aria-label="Search products"
+              autoFocus
+            />
             <button className="icon-btn" aria-label="Close search" onClick={close}>
               <Icon name="close" />
             </button>
