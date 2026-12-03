@@ -34,3 +34,16 @@
 .code-row input:focus { border-color: var(--ink); }
 .code-ok { font-size: 14px; font-weight: 600; color: var(--ok); margin-top: 8px; }
 
+/* ---------- order details ---------- */
+.ord { border-radius: var(--r-lg); box-shadow: inset 0 0 0 1.5px var(--line); padding: 28px; }
+.ord + .ord { margin-top: 16px; }
+.ord-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; align-items: baseline; }
+.ord-top b { font-size: 20px; }
+.ord-meta { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 22px 0; }
+.ord-meta span { display: block; font-size: 13px; color: var(--ink-3); font-weight: 600; }
+.ord-meta p { font-size: 15px; margin-top: 2px; }
+.ord .line { grid-template-columns: 1fr auto; animation: none; padding: 14px 0; }
+.ord-pill { display: inline-flex; align-items: center; height: 30px; padding: 0 14px; border-radius: 999px; font-size: 13px; font-weight: 700; background: var(--tile); }
+.ord-pill.cancelled { background: #FBE9E7; color: #B3261E; }
+.ord-pill.delivered { background: #E3F1EB; color: var(--ok); }
+
