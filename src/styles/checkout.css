@@ -79,3 +79,23 @@
 .sub-dates span { font-size: 12.5px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: var(--soft); }
 .sub-acts { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
 
+@media (max-width: 1180px) {
+  .co { grid-template-columns: minmax(0, 1fr) 360px; gap: 32px; }
+  .wish-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 860px) {
+  .pg { padding: 32px 0 72px; }
+  .co { grid-template-columns: 1fr; }
+  .co-sum { position: static; order: -1; }
+  .co-card { padding: 20px; }
+  .co-row, .co-row-3 { grid-template-columns: 1fr; }
+  .ord { padding: 20px; }
+  .ord-meta { grid-template-columns: 1fr; }
+  .steps li { font-size: 12px; }
+  .lookup .form { grid-template-columns: 1fr; }
+  .wish-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .sub-card { grid-template-columns: 72px 1fr; }
+  .sub-card .th { width: 72px; height: 90px; }
+  .sub-acts { grid-column: 1 / -1; justify-content: flex-start; }
+}
