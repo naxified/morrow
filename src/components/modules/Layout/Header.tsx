@@ -28,7 +28,7 @@ export function Header() {
         <Logo />
         <nav className="nav" aria-label="Main" ref={navRef}>
           <span className="nav-pill" aria-hidden="true" />
-          <Link href="/" className={path === "/" ? "on" : ""}>
+          <Link href="/" className={path === "/" ? "on" : ""} aria-current={path === "/" ? "page" : undefined}>
             Home
           </Link>
           <button
@@ -40,10 +40,10 @@ export function Header() {
           >
             Shop <Icon name="chevDown" className="chev" />
           </button>
-          <Link href="/story" className={path === "/story" ? "on" : ""}>
+          <Link href="/story" className={path === "/story" ? "on" : ""} aria-current={path === "/story" ? "page" : undefined}>
             About
           </Link>
-          <Link href="/story#contact" onClick={() => setMega(false)}>
+          <Link href="/contact" className={path === "/contact" ? "on" : ""} aria-current={path === "/contact" ? "page" : undefined} onClick={() => setMega(false)}>
             Contact
           </Link>
         </nav>

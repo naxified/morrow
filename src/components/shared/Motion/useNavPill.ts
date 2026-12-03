@@ -19,7 +19,8 @@ export function useNavPill(ref: RefObject<HTMLElement | null>, deps: DependencyL
       pill.style.width = `${el.offsetWidth}px`;
       pill.style.translate = `${el.offsetLeft}px 0`;
     };
-    const home = () => moveTo(nav.querySelector<HTMLElement>(":scope > .on"));
+    // The pill itself carries an "on" class too, so look only at the links and buttons.
+    const home = () => moveTo(nav.querySelector<HTMLElement>(":scope > a.on, :scope > button.on"));
     const enter = (e: Event) => moveTo(e.currentTarget as HTMLElement);
 
     // The nav must be the pill's positioning parent before anything is measured against it.
