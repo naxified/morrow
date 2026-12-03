@@ -7,19 +7,6 @@ import { PRODUCT_BY_ID } from "@/data/products";
 import { money } from "@/lib/money";
 import { TornBag } from "./TornBag";
 
-// Note swatches are illustration colours for each flavour, like the bag artwork.
-const NOTES = [
-  { color: "#7B4A33", name: "Milk chocolate", hint: "Round and sweet" },
-  { color: "#C98B4B", name: "Toffee", hint: "Caramelized sugar" },
-  { color: "#E9792F", name: "Orange", hint: "A little brightness" },
-];
-
-const METER = [
-  { label: "Roast", on: 3, word: "Medium" },
-  { label: "Body", on: 4, word: "Full" },
-  { label: "Acidity", on: 2, word: "Gentle" },
-];
-
 export function MeetDaybreak() {
   const { add } = useStoreUI();
   const db = PRODUCT_BY_ID.daybreak;
@@ -52,30 +39,10 @@ export function MeetDaybreak() {
             <span className="tag">Best seller</span>
           </p>
           <p className="hv-lead hx-up">{db.desc}</p>
-          <ul className="jx-notes hx-stag">
-            {NOTES.map((n) => (
-              <li key={n.name}>
-                <i style={{ backgroundColor: n.color }} />
-                <b>{n.name}</b>
-                <span>{n.hint}</span>
-              </li>
-            ))}
-          </ul>
-          <dl className="jx-meter hx-stag">
-            {METER.map((m) => (
-              <div key={m.label}>
-                <dt>{m.label}</dt>
-                <dd>
-                  <span className="bar">
-                    {[1, 2, 3, 4, 5].map((i) => (
-                      <i key={i} className={i <= m.on ? "on" : undefined} />
-                    ))}
-                  </span>
-                  <em>{m.word}</em>
-                </dd>
-              </div>
-            ))}
-          </dl>
+          <p className="hv-lead hv-more hx-up">
+            Roasted to a gentle medium so the chocolate comes first and the orange lifts the finish. It stays sweet for weeks after you open the bag.
+          </p>
+          <p className="hv-meet-facts hx-up">Brazil &amp; Colombia · Natural &amp; washed · Medium roast</p>
           <div className="jx-buy hx-up">
             <span className="pr">
               {money(db.price)}
