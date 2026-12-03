@@ -47,13 +47,9 @@ export function Intro() {
               <b>
                 Days from roast <span className="mute">to your cup</span>
               </b>
-              <span className="pf-key">
-                <i aria-hidden="true" />
-                Peak flavor, days 4 to 30
-              </span>
             </div>
             <FreshChart />
-            <p className="pf-foot">Your bag arrives inside the window when coffee tastes its best. Typical shelf age is an estimate for this concept.</p>
+            <p className="pf-foot">Your bag arrives days after roasting, while the coffee tastes its best. Typical shelf age is an estimate for this concept.</p>
           </li>
           <li className="pf-farm">
             <div className="pf-ph hx-pz">
