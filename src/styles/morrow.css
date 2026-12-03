@@ -551,3 +551,31 @@
 .helpful button.on { background: var(--ink); color: #fff; box-shadow: none; }
 .helpful .ic { width: 15px; height: 15px; }
 
+/* ---------- story page ---------- */
+.story-hero { position: relative; height: 720px; border-radius: var(--r-xl); overflow: hidden; color: #fff; display: flex; align-items: flex-end; isolation: isolate; }
+.story-hero video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+.story-hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, .05) 30%, rgba(0, 0, 0, .6)); z-index: -1; }
+.story-hero .in { padding: 56px; }
+.story-hero .dx { font-size: 85px; }
+.story-hero p { margin-top: 18px; font-size: 18px; max-width: 46ch; opacity: .92; }
+.statement { font-weight: 600; font-size: 42px; line-height: 1.12; letter-spacing: -0.015em; max-width: 26ch; }
+.statement em { font-style: normal; color: var(--accent); }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 64px; }
+.stats > div { border-top: 1.5px solid var(--ink); padding-top: 18px; }
+.stats b { display: block; font-family: var(--display); font-weight: 600; font-size: 39px; line-height: 1;  letter-spacing: -.035em;}
+.stats span { display: block; margin-top: 8px; color: var(--ink-2); font-size: 15px; }
+.proc { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.proc figure { border-radius: var(--r-lg); overflow: hidden; position: relative; aspect-ratio: 4 / 5; background: var(--tile); }
+.proc figure img, .proc figure video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
+.proc > div:hover figure img { transform: scale(1.04); }
+.proc .n { position: absolute; left: 16px; top: 16px; height: 30px; padding: 0 12px; border-radius: 999px; background: #fff; font-size: 12px; font-weight: 700; letter-spacing: .08em; display: inline-flex; align-items: center; color: var(--ink); z-index: 1; }
+.proc h3 { margin-top: 20px; }
+.proc p { margin-top: 8px; color: var(--ink-2); font-size: 15px; }
+.faq-wrap { display: grid; grid-template-columns: 1fr 1.4fr; gap: 64px; }
+.contact-card { border-radius: var(--r-lg); background: var(--soft); padding: 28px; margin-top: 28px; }
+.contact-card p { font-size: 15px; color: var(--ink-2); margin-top: 6px; }
+.form { display: grid; gap: 12px; margin-top: 18px; }
+.form input, .form textarea { width: 100%; border-radius: 12px; border: 1.5px solid var(--line); padding: 14px 16px; font-size: 15px; background: #fff; outline: 0; }
+.form input:focus, .form textarea:focus { border-color: var(--ink); }
+.form textarea { min-height: 120px; resize: vertical; }
+
