@@ -1,0 +1,28 @@
+/* Morrow Coffee: clean, product-led store system.
+   White canvas, near-black type, colour comes from the packaging. */
+:root {
+  --bg: #FFFFFF;
+  --ink: #111112;
+  --ink-2: #47474D;
+  --ink-3: #77777E;
+  --line: #E7E7E9;
+  --tile: #F1F1F1;
+  --soft: #F6F6F6;
+  --accent: #F2683A;
+  --accent-2: #D9542A;
+  --dark: #16161C;
+  --ok: #1F6E52;
+  --r-xl: 28px;
+  --r-lg: 20px;
+  --r: 14px;
+  --wrap: 1360px;
+  --gut: 40px;
+  --sans: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --display: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --logo: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --roast: #1C130F;
+  --roast-2: #2A1D17;
+  --sun: #FFB547;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
+
