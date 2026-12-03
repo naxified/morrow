@@ -8,7 +8,7 @@
 @media (max-width: 860px) { :root { --mo-y: 20px; } }
 
 /* ---------- count-up numbers ---------- */
-.count-up { display: inline-block; font-variant-numeric: tabular-nums; }
+.count-up { display: inline-block; }
 
 /* ---------- entrances on scroll (classes set by MotionLayer) ---------- */
 @media (prefers-reduced-motion: no-preference) {
