@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useState, useTransition, type FormEvent } from "react";
+import { sendMessage } from "@/app/story/_action";
 import { Icon } from "@/components/shared/Icon";
 import { CONTACT_TOPICS, contactSchema, type ContactInput } from "@/zod/contact.validation";
 
@@ -10,6 +11,7 @@ export function ContactCard() {
   const [form, setForm] = useState<ContactInput>(EMPTY);
   const [error, setError] = useState("");
   const [sent, setSent] = useState(false);
+  const [pending, startTransition] = useTransition();
 
   const set = <K extends keyof ContactInput>(k: K, v: ContactInput[K]) => {
     setForm((f) => ({ ...f, [k]: v }));
@@ -23,7 +25,11 @@ export function ContactCard() {
       setError(parsed.error.issues[0]?.message ?? "Please check the form.");
       return;
     }
-    setSent(true);
+    startTransition(async () => {
+      const res = await sendMessage(parsed.data);
+      if (res.success) setSent(true);
+      else setError(res.message);
+    });
   };
 
   return (
@@ -79,8 +85,8 @@ export function ContactCard() {
               {error}
             </p>
           )}
-          <button className="btn btn-ink btn-block" type="submit">
-            Send message <Icon name="arrowRight" small />
+          <button className="btn btn-ink btn-block" type="submit" disabled={pending}>
+            {pending ? "Sending" : "Send message"} <Icon name="arrowRight" small />
           </button>
         </form>
       )}
