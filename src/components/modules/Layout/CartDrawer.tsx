@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect, useRef } from "react";
 import { Icon } from "@/components/shared/Icon";
 import { cartStore } from "@/components/modules/Store/cartStore";
 import { useStoreUI } from "@/components/modules/Store/StoreUI";
@@ -169,13 +170,29 @@ function WishTab() {
 export function CartDrawer() {
   const ui = useStoreUI();
   const { count, wishIds } = useCart();
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const open = !!ui.drawer;
+  const closeDrawerRef = useRef(ui.closeDrawer);
+  useEffect(() => {
+    closeDrawerRef.current = ui.closeDrawer;
+  });
+
+  // Move focus into the drawer when it opens and let Escape close it from anywhere on the page.
+  useEffect(() => {
+    if (!open) return;
+    closeRef.current?.focus({ preventScroll: true });
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && closeDrawerRef.current();
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open]);
+
   if (!ui.drawer) return null;
   const tab = ui.drawer;
 
   return (
     <>
       <div className="scrim" onClick={ui.closeDrawer} />
-      <aside className="drawer" role="dialog" aria-modal="true" aria-label="Cart and wishlist" onKeyDown={(e) => e.key === "Escape" && ui.closeDrawer()}>
+      <aside className="drawer" role="dialog" aria-modal="true" aria-label="Cart and wishlist">
         <div className="dr-head">
           <div className="dr-tabs" role="tablist">
             <button role="tab" className={tab === "cart" ? "on" : ""} aria-selected={tab === "cart"} onClick={() => ui.openDrawer("cart")}>
@@ -185,7 +202,7 @@ export function CartDrawer() {
               Wishlist ({wishIds.length})
             </button>
           </div>
-          <button className="icon-btn" aria-label="Close" onClick={ui.closeDrawer}>
+          <button className="icon-btn" aria-label="Close" onClick={ui.closeDrawer} ref={closeRef}>
             <Icon name="close" />
           </button>
         </div>
