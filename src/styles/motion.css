@@ -219,3 +219,32 @@ body:has(.sticky-buy.on) .to-top { bottom: 104px; }
     100% { stroke-dashoffset: -110; opacity: 0; transform: translateY(-18px); }
   }
 }
+
+/* ---------- Ethiopia Guji: the panel opens from a card to full width, and a few beans drift through it ---------- */
+.gj-beans { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: clip; }
+.hv-guji-box { position: relative; }
+.hv-guji-box > :not(.gj-beans) { position: relative; z-index: 1; }
+.gj-beans svg { position: absolute; width: 26px; height: 34px; fill: rgba(255, 255, 255, .1); stroke: rgba(255, 255, 255, .18); stroke-width: 1.4; }
+.gj-beans svg:nth-child(1) { left: 6%; top: 14%; rotate: -20deg; }
+.gj-beans svg:nth-child(2) { left: 44%; top: 8%; width: 18px; height: 24px; rotate: 35deg; }
+.gj-beans svg:nth-child(3) { left: 52%; bottom: 12%; width: 32px; height: 42px; rotate: 70deg; }
+.gj-beans svg:nth-child(4) { right: 6%; top: 18%; width: 20px; height: 26px; rotate: -55deg; }
+.gj-beans svg:nth-child(5) { left: 30%; bottom: 6%; width: 22px; height: 29px; rotate: 10deg; }
+@media (prefers-reduced-motion: no-preference) {
+  .gj-beans svg { animation: moBean 9s ease-in-out infinite alternate; }
+  .gj-beans svg:nth-child(2n) { animation-duration: 11s; animation-delay: -4s; }
+  .gj-beans svg:nth-child(3n) { animation-duration: 13s; animation-delay: -7s; }
+  @keyframes moBean { from { transform: translate(0, 0) rotate(0deg); } to { transform: translate(18px, -26px) rotate(40deg); } }
+
+  @supports (animation-timeline: view()) {
+    .hv-guji .hv-guji-box { animation: moOpen linear both; animation-timeline: view(); animation-range: entry 0% cover 42%; }
+    @keyframes moOpen { from { clip-path: inset(7% 12% round 48px); } to { clip-path: inset(0 round 36px); } }
+  }
+}
+@media (max-width: 860px) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .hv-guji .hv-guji-box { animation-name: moOpenSm; }
+    @keyframes moOpenSm { from { clip-path: inset(3% 5% round 32px); } to { clip-path: inset(0 round 26px); } }
+  }
+  .gj-beans svg:nth-child(n + 4) { display: none; }
+}

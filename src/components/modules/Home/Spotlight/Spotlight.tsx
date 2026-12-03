@@ -20,6 +20,14 @@ export function Spotlight() {
   return (
     <section className="hv-guji" aria-labelledby="spot-h">
       <div className="hv-box hv-guji-box">
+        <span className="gj-beans" aria-hidden="true">
+          {[0, 1, 2, 3, 4].map((i) => (
+            <svg key={i} viewBox="0 0 24 32">
+              <ellipse cx="12" cy="16" rx="10" ry="14" />
+              <path d="M12 3c-4 6 4 12 0 26" />
+            </svg>
+          ))}
+        </span>
         <div className="hv-guji-copy">
           <Eyebrow light className="hx-up">
             Now roasting · New harvest
@@ -41,7 +49,7 @@ export function Spotlight() {
               {money(g.price)}
               <small>12 oz bag</small>
             </span>
-            <button className="btn btn-white btn-ar" onClick={() => add("guji")}>
+            <button className="btn btn-white btn-ar" onClick={() => add("guji", undefined, document.querySelector(".hv-guji .hv-gbag"))}>
               Add to cart <ArrowIn />
             </button>
             <Link className="link light" href="/product/guji">
