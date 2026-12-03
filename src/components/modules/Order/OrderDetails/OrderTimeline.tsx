@@ -4,7 +4,7 @@ import type { TimelineStep } from "@/types/order.types";
 export function OrderTimeline({ steps }: { steps: TimelineStep[] }) {
   if (steps.length === 0) return null;
   return (
-    <ol className="steps" aria-label="Order progress">
+    <ol className="otl" aria-label="Order progress">
       {steps.map((s) => (
         <li key={s.key} className={s.state} aria-current={s.state === "current" ? "step" : undefined}>
           {s.label}
