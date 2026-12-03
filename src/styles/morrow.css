@@ -1548,6 +1548,12 @@
 .mega { pointer-events: auto; left: 0; right: 0; top: calc(100% + 10px); width: calc(100% - var(--frame) * 2); max-width: 1320px; margin: 0 auto; border: 0; border-radius: 28px; box-shadow: 0 0 0 1px rgba(21, 17, 15, .07), 0 40px 80px -30px rgba(21, 17, 15, .35); }
 .mega::before { content: ""; position: absolute; left: 0; right: 0; top: -12px; height: 12px; }
 .mega-in { padding: 32px 32px 32px 40px; max-width: none; }
+/* the pill and its mega menu span the shared content box, same edges as the sections below */
+@media (min-width: 861px) {
+  .hdr { padding: 0 var(--gut); }
+  .hdr-in { max-width: var(--cw); }
+  .mega { width: calc(100% - var(--gut) * 2); max-width: var(--cw); }
+}
 
 /* footer */
 .ftr { margin: var(--frame); border-radius: 36px; }
