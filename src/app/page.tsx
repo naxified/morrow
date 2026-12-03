@@ -1,13 +1,29 @@
-import { Logo } from "@/components/shared/Logo";
+import { Finder } from "@/components/modules/Home/Finder/Finder";
+import { Hero } from "@/components/modules/Home/Hero/Hero";
+import { Intro } from "@/components/modules/Home/Intro/Intro";
+import { Lifestyle } from "@/components/modules/Home/Lifestyle/Lifestyle";
+import { MeetDaybreak } from "@/components/modules/Home/MeetDaybreak/MeetDaybreak";
+import { Newsletter } from "@/components/modules/Home/Newsletter/Newsletter";
+import { Reviews } from "@/components/modules/Home/Reviews/Reviews";
+import { Roastery } from "@/components/modules/Home/Roastery/Roastery";
+import { ShopShelf } from "@/components/modules/Home/ShopShelf/ShopShelf";
+import { Spotlight } from "@/components/modules/Home/Spotlight/Spotlight";
+import { Subscription } from "@/components/modules/Home/Subscription/Subscription";
 
 export default function HomePage() {
   return (
-    <main className="flex flex-1 flex-col items-center justify-center gap-6 px-(--gut) py-24 text-center">
-      <Logo className="text-[40px]" />
-      <h1 className="max-w-[16ch] text-[56px] leading-none font-semibold tracking-[-0.045em] max-md:text-[40px]">
-        Roasted Tuesday. <em className="font-serif font-normal text-accent italic">Yours by Friday.</em>
-      </h1>
-      <p className="max-w-[46ch] text-lg text-ink-2">The new Morrow store is brewing. Check back soon.</p>
-    </main>
+    <>
+      <Hero />
+      <Intro />
+      <MeetDaybreak />
+      <ShopShelf />
+      <Roastery />
+      <Spotlight />
+      <Lifestyle />
+      <Finder />
+      <Subscription />
+      <Reviews />
+      <Newsletter />
+    </>
   );
 }
