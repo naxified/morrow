@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { ArrowIn } from "@/components/shared/ArrowIn";
+import { CountUp } from "@/components/shared/Motion/CountUp";
 import { Icon } from "@/components/shared/Icon";
 import { useStoreUI } from "@/components/modules/Store/StoreUI";
 import { MEDIA } from "@/data/media";
@@ -49,13 +50,17 @@ export function Hero() {
         <ul className="hv-stats" aria-label="Why Morrow">
           <li>
             <b>
-              4.8
+              <CountUp to={4.8} decimals={1} />
               <i className="st" aria-hidden="true" />
             </b>
-            <span>1,240 sample reviews</span>
+            <span>
+              <CountUp to={1240} /> sample reviews
+            </span>
           </li>
           <li>
-            <b>48 h</b>
+            <b>
+              <CountUp to={48} suffix=" h" />
+            </b>
             <span>roaster to your door</span>
           </li>
           <li>

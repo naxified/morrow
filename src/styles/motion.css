@@ -7,6 +7,9 @@
 :root { --mo-ease: cubic-bezier(.16, .8, .2, 1); --mo-y: 32px; }
 @media (max-width: 860px) { :root { --mo-y: 20px; } }
 
+/* ---------- count-up numbers ---------- */
+.count-up { display: inline-block; font-variant-numeric: tabular-nums; }
+
 /* ---------- entrances on scroll (classes set by MotionLayer) ---------- */
 @media (prefers-reduced-motion: no-preference) {
   .mo { transition: opacity .9s var(--mo-ease), transform 1s var(--mo-ease), clip-path 1.2s var(--mo-ease), filter .9s var(--mo-ease); transition-delay: calc(var(--mo-i, 0) * 90ms); }

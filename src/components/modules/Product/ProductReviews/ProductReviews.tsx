@@ -1,6 +1,7 @@
 "use client";
 
 import { forwardRef, useState } from "react";
+import { CountUp } from "@/components/shared/Motion/CountUp";
 import { Stars } from "@/components/shared/Stars";
 import { useStoreUI } from "@/components/modules/Store/StoreUI";
 import type { Product } from "@/types/product.types";
@@ -41,7 +42,9 @@ export const ProductReviews = forwardRef<HTMLElement, { p: Product }>(function P
             <h2 id="rv-h" className="h2 mt-3">
               What people say
             </h2>
-            <div className="big">{p.rating.toFixed(1)}</div>
+            <div className="big">
+              <CountUp to={p.rating} decimals={1} />
+            </div>
             <div className="rating mt-2">
               <Stars rating={p.rating} />
               <span>Based on {p.reviews} sample reviews</span>
