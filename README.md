@@ -22,9 +22,22 @@ Open http://localhost:3000.
 | `pnpm typecheck` | Type check with TypeScript      |
 | `pnpm format`    | Format everything with Prettier |
 
+## Pages
+
+| Route           | What it shows                                                                                                 |
+| --------------- | ------------------------------------------------------------------------------------------------------------- |
+| `/`             | Home: video hero, Why Morrow bento, Meet Daybreak, shelf, roastery, finder, subscription, reviews, newsletter |
+| `/shop`         | All products with collections (`/shop?c=pods`), filters, sort and load more                                   |
+| `/product/[id]` | Gallery with zoom, sizes, grind, subscribe and save, brew guide, reviews                                      |
+| `/story`        | Our story, farm to cup steps, values, FAQ and contact form                                                    |
+
+The cart and wishlist live in the browser (`localStorage`, prefix `morrow2:`), so they survive a reload. Checkout and accounts are switched off in this concept.
+
+Scroll motion is plain CSS (`animation-timeline: view()`) in `src/styles/morrow.css`, so it runs on the compositor and stays still for people who ask for reduced motion.
+
 ## Deploy on Vercel
 
-Import this repository in Vercel. The default Next.js settings work as they are: no environment variables are needed.
+Import this repository in Vercel. The default Next.js settings work as they are. Optionally set `NEXT_PUBLIC_SITE_URL` to your custom domain so share images use it.
 
 ## Project layout
 
