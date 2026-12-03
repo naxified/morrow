@@ -1037,3 +1037,23 @@
 .hx-buy .pr { font-size: 30px; font-weight: 600; letter-spacing: -.03em; line-height: 1; }
 .hx-buy .pr small { display: block; margin-top: 6px; font-size: 13px; font-weight: 400; letter-spacing: 0; color: var(--ink-3); }
 
+/* lifestyle mosaic */
+.hx-life { padding-top: 40px; }
+.hx-mosaic { display: grid; grid-template-columns: repeat(12, 1fr); gap: 24px; align-items: start; }
+.hx-tile { display: block; }
+.hx-tile .ph { overflow: hidden; background: #E9E6E3; }
+.hx-tile .ph img { width: 100%; height: 100%; object-fit: cover; }
+.hx-tile.a { grid-column: 1 / span 5; }
+.hx-tile.a .ph { aspect-ratio: 4 / 5; }
+.hx-tile.b { grid-column: 6 / span 4; margin-top: 180px; }
+.hx-tile.b .ph { aspect-ratio: 3 / 4; }
+.hx-tile.b .ph img { object-position: 30% 50%; }
+.hx-tile.c { grid-column: 10 / span 3; margin-top: 64px; }
+.hx-tile.c .ph { aspect-ratio: 3 / 4; }
+.hx-tile .cap { margin-top: 14px; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.hx-tile .cap > span { font-size: 14px; color: var(--ink-3); }
+.hx-tile .cap b { display: inline-flex; align-items: center; gap: 6px; font-size: 14.5px; font-weight: 600; white-space: nowrap; }
+.hx-tile .cap .ic { transition: transform .3s var(--ease); }
+.hx-tile:hover .cap .ic { transform: translate(2px, -2px); }
+.hx-life .sample-note { margin-top: 40px; }
+
