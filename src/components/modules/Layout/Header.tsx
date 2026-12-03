@@ -54,9 +54,9 @@ export function Header() {
           >
             <Icon name="search" />
           </button>
-          <button className="icon-btn hide-sm" aria-label="Account" onClick={() => ui.say("Accounts are turned off in this design concept")}>
+          <Link className="icon-btn hide-sm" aria-label="Your orders" href="/orders">
             <Icon name="user" />
-          </button>
+          </Link>
           <button className="icon-btn hide-sm" aria-label={`Wishlist, ${wishCount} saved`} onClick={() => ui.openDrawer("wish")}>
             <Icon name="heart" />
             {wishCount > 0 && <span className="badge-n ink">{wishCount}</span>}
