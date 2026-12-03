@@ -68,3 +68,14 @@
 /* ---------- wishlist grid ---------- */
 .wish-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
 
+/* ---------- subscriptions ---------- */
+.subs { display: grid; gap: 16px; }
+.sub-card { display: grid; grid-template-columns: 96px 1fr auto; gap: 20px; align-items: center; border-radius: var(--r-lg); box-shadow: inset 0 0 0 1.5px var(--line); padding: 20px; }
+.sub-card .th { width: 96px; height: 120px; border-radius: 12px; background: var(--tile); overflow: hidden; }
+.sub-card .th img { width: 100%; height: 100%; object-fit: cover; }
+.sub-card b { font-size: 17px; }
+.sub-card .opt { font-size: 14px; color: var(--ink-3); margin-top: 2px; }
+.sub-dates { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.sub-dates span { font-size: 12.5px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: var(--soft); }
+.sub-acts { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+
