@@ -1,9 +1,9 @@
 "use client";
 
-import { Fragment, type CSSProperties } from "react";
 import Link from "next/link";
 import { ArrowIn } from "@/components/shared/ArrowIn";
 import { CountUp } from "@/components/shared/Motion/CountUp";
+import { RiseTitle } from "@/components/shared/Motion/RiseTitle";
 import { Icon } from "@/components/shared/Icon";
 import { useStoreUI } from "@/components/modules/Store/StoreUI";
 import { MEDIA } from "@/data/media";
@@ -12,27 +12,6 @@ import { money } from "@/lib/money";
 import { roastDate } from "@/lib/roast";
 import { tint } from "@/lib/tint";
 import { useNow } from "@/hooks/useNow";
-
-/** Splits a line into letters that rise one after another out of the line's mask. Words stay unbroken. */
-function Letters({ text }: { text: string }) {
-  let n = 0;
-  return (
-    <span className="hv-letters">
-      {text.split(" ").map((word, w) => (
-        <Fragment key={w}>
-          {w > 0 && " "}
-          <span className="w">
-            {[...word].map((ch) => (
-              <span className="ch" key={n} style={{ "--i": n++ } as CSSProperties}>
-                {ch}
-              </span>
-            ))}
-          </span>
-        </Fragment>
-      ))}
-    </span>
-  );
-}
 
 export function Hero() {
   const { add } = useStoreUI();
@@ -50,17 +29,7 @@ export function Hero() {
             <i className="live" aria-hidden="true" />
             <span>{now ? roastDate(now) : "Roasted every Tuesday"}</span>
           </p>
-          <h1 id="hx-h1" className="hv-h1">
-            <span className="sr">Coffee worth waking up for.</span>
-            <span className="ln" aria-hidden="true">
-              <Letters text="Coffee worth" />
-            </span>
-            <span className="ln" aria-hidden="true">
-              <span>
-                <em className="hv-ink">waking up</em> for.
-              </span>
-            </span>
-          </h1>
+          <RiseTitle id="hx-h1" className="hv-h1" text="Coffee worth" accent="waking up" after=" for." />
           <p className="hv-sub">Small-batch coffee roasted in Portland every Tuesday and at your door the same week. Real farms, real dates, nothing stale.</p>
           <div className="hv-ctas">
             <Link className="btn btn-white btn-ar" href="/shop" data-magnet>

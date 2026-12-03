@@ -4,7 +4,7 @@
    visitor asks for reduced motion.
    ========================================================= */
 
-:root { --mo-ease: cubic-bezier(.16, .8, .2, 1); --mo-y: 32px; }
+:root { --mo-ease: cubic-bezier(.22, 1, .36, 1); --mo-y: 32px; }
 @media (max-width: 860px) { :root { --mo-y: 20px; } }
 
 /* ---------- count-up numbers ---------- */
@@ -62,21 +62,23 @@
   }
 }
 
-/* ---------- hero headline ---------- */
-/* "Coffee worth" rises letter by letter out of its line mask; "waking up" is then inked in
-   left to right, like a pen stroke, and a warm light runs across it every few seconds. */
-.hv-letters .w { display: inline-block; white-space: nowrap; }
-.hv-letters .ch { display: inline-block; }
-.hv-ink { display: inline-block; padding: 0 .1em .12em 0; margin: 0 -.1em -.12em 0; }
+/* ---------- page-hero headings (RiseTitle) ---------- */
+/* The first line rises letter by letter out of its line mask; the serif accent is then inked in
+   left to right, like a pen stroke, and a light runs across it every few seconds. */
+.rise .ln { display: block; overflow: hidden; padding: 0 .12em .1em 0; margin-bottom: -.1em; }
+.rise .ln > span { display: inline-block; }
+.rise-letters .w { display: inline-block; white-space: nowrap; }
+.rise-letters .ch { display: inline-block; }
+.rise-ink { display: inline-block; padding: 0 .1em .12em 0; margin: 0 -.1em -.12em 0; }
 @media (prefers-reduced-motion: no-preference) {
-  .hv-h1 .ln > .hv-letters { animation: none; }
-  .hv-letters .ch { transform-origin: 0 100%; animation: moCh 1.05s calc(.12s + var(--i) * 38ms) var(--mo-ease) both; }
+  .rise .ln-1 > span { animation: none; }
+  .rise-letters .ch { transform-origin: 0 100%; animation: moCh 1.05s calc(.12s + var(--i) * 38ms) var(--mo-ease) both; }
   @keyframes moCh { from { transform: translateY(108%) rotate(9deg); } to { transform: none; } }
-
-  .hv-h1 .ln:nth-child(3) > span { animation-delay: .5s; }
-  .hv-h1 .hv-ink {
-    background: linear-gradient(105deg, var(--peach) 0 42%, #FFE7CF 50%, var(--peach) 58% 100%) 120% 0 / 260% 100% repeat-x;
-    -webkit-background-clip: text; background-clip: text; color: transparent;
+  .rise .ln-2 > span { animation: hxLn 1.2s .5s var(--mo-ease) both; }
+  .rise .rise-ink {
+    --ink-c: currentColor;
+    background: linear-gradient(105deg, var(--ink-c) 0 42%, color-mix(in srgb, currentColor 35%, #fff) 50%, var(--ink-c) 58% 100%) 120% 0 / 260% 100% repeat-x;
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
     animation: moInk 1.3s .75s cubic-bezier(.6, .1, .2, 1) both, moShine 7s 2.2s ease-in-out infinite;
   }
   @keyframes moInk { from { clip-path: inset(-20% 100% -30% -10%); } to { clip-path: inset(-20% -10% -30% -10%); } }
@@ -247,4 +249,14 @@ body:has(.sticky-buy.on) .to-top { bottom: 104px; }
     @keyframes moOpenSm { from { clip-path: inset(3% 5% round 32px); } to { clip-path: inset(0 round 26px); } }
   }
   .gj-beans svg:nth-child(n + 4) { display: none; }
+}
+
+/* ---------- hero copy that follows a RiseTitle: eyebrow, lead and buttons fade up in turn (pure CSS, so it shows without JS) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .mo-seq > :not(.rise) { animation: moSeq .9s var(--mo-ease) both; }
+  .mo-seq > :nth-child(1):not(.rise) { animation-delay: .05s; }
+  .mo-seq > :nth-child(3) { animation-delay: .7s; }
+  .mo-seq > :nth-child(4) { animation-delay: .82s; }
+  .mo-seq > :nth-child(5) { animation-delay: .94s; }
+  @keyframes moSeq { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 }
