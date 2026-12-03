@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import Link from "next/link";
 import { Icon, type IconName } from "@/components/shared/Icon";
 import { Logo } from "@/components/shared/Logo";
@@ -97,7 +98,11 @@ export function Footer() {
         </div>
       </div>
       <div className="ftr-word" aria-hidden="true">
-        Morrow
+        {[..."Morrow"].map((ch, i) => (
+          <span key={i} style={{ "--i": i } as CSSProperties}>
+            {ch}
+          </span>
+        ))}
       </div>
       <p className="ftr-note">Design concept by Naxified. Morrow is a fictional brand; products, prices and reviews are sample content.</p>
     </footer>

@@ -277,3 +277,19 @@ body:has(.sticky-buy.on) .to-top { bottom: 104px; }
 }
 .nf .rise { margin: 0 auto 6px; text-align: center; }
 .pg-head .rise-ink, .nf .rise-ink { color: var(--accent); }
+
+/* ---------- footer: columns rise as it scrolls in, then the wordmark letters climb out of the bottom edge ---------- */
+.ftr-word span { display: inline-block; }
+@supports (animation-timeline: view()) {
+  .ftr { overflow: clip; } /* hidden would make the footer its own scroller and freeze the timelines below */
+  @media (prefers-reduced-motion: no-preference) {
+    .ftr-top > * { animation: moSeq linear both; animation-timeline: view(); animation-range: entry calc(5% + var(--c, 0) * 6%) entry calc(55% + var(--c, 0) * 6%); }
+    .ftr-top > :nth-child(2) { --c: 1; }
+    .ftr-top > :nth-child(3) { --c: 2; }
+    .ftr-top > :nth-child(4) { --c: 3; }
+    .ftr-mid { animation: moSeq linear both; animation-timeline: view(); animation-range: entry 0% entry 80%; }
+    .ftr-word { view-timeline-name: --word; }
+    .ftr-word span { animation: moWord linear both; animation-timeline: --word; animation-range: entry calc(var(--i) * 8%) entry calc(55% + var(--i) * 8%); }
+    @keyframes moWord { from { transform: translateY(70%) rotate(6deg); opacity: 0; } to { transform: none; opacity: 1; } }
+  }
+}
