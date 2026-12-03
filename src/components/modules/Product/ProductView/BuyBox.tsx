@@ -159,10 +159,7 @@ export function BuyBox({ p, buy, buyRef, onReviews }: Props) {
       </div>
       <button
         className="btn btn-line btn-xl btn-block mt-2.5"
-        onClick={() => {
-          buy.addToCart();
-          ui.say("Checkout is turned off in this design concept");
-        }}
+        onClick={buy.buyNow}
       >
         Buy it now
       </button>

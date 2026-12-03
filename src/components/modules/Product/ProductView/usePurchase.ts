@@ -1,6 +1,8 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { cartStore } from "@/components/modules/Store/cartStore";
 import { useStoreUI } from "@/components/modules/Store/StoreUI";
 import { money2, subPrice } from "@/lib/money";
 import { sizeOf } from "@/lib/sizes";
@@ -11,6 +13,7 @@ const MAX_QTY = 20;
 /** Size, grind, subscription and quantity picked on the product page, with the price they add up to. */
 export function usePurchase(p: Product) {
   const ui = useStoreUI();
+  const router = useRouter();
   const [sizeId, setSize] = useState("");
   const [grind, setGrind] = useState("Whole bean");
   const [sub, setSub] = useState(false);
@@ -41,6 +44,11 @@ export function usePurchase(p: Product) {
     /** "12 oz · Whole bean · Every 2 weeks" for the sticky bar */
     summary: size.label + (isBean ? ` · ${grind}` : "") + (sub ? ` · Every ${freq} weeks` : ""),
     addToCart: () => ui.add(p.id, { sizeId: size.id, qty, sub: sub ? freq : 0, grind: isBean ? grind : undefined }),
+    /** Adds the pick without opening the drawer and goes straight to checkout. */
+    buyNow: () => {
+      cartStore.add(p.id, { sizeId: size.id, qty, sub: sub ? freq : 0, grind: isBean ? grind : undefined });
+      router.push("/checkout");
+    },
   };
 }
 
