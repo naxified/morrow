@@ -5,6 +5,7 @@ import { useSmoothWheel } from "@/hooks/useSmoothWheel";
 import { MotionLayer } from "@/components/shared/Motion/MotionLayer";
 import { PointerFX } from "@/components/shared/Motion/PointerFX";
 import { ScrollAids } from "@/components/shared/Motion/ScrollAids";
+import { RouteSettled } from "@/components/shared/Motion/RouteSettled";
 import { StoreUIProvider } from "@/components/modules/Store/StoreUI";
 import { AnnouncementBar } from "./AnnouncementBar";
 import { CartDrawer } from "./CartDrawer";
@@ -34,6 +35,7 @@ export function StoreShell({ children }: { children: ReactNode }) {
         <MotionLayer />
         <PointerFX />
         <ScrollAids />
+        <RouteSettled />
       </div>
     </StoreUIProvider>
   );

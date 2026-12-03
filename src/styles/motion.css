@@ -394,3 +394,15 @@ body:has(.sticky-buy.on) .to-top { bottom: 104px; }
 @media (max-width: 860px) {
   .hx-tile { --drift: 0px !important; }
 }
+
+/* ---------- card to product page morph (see morph.ts) ---------- */
+.main-img { view-transition-name: pdp-hero; }
+.hdr { view-transition-name: site-hdr; } /* the header glides to its new spot instead of ghosting in the cross-fade */
+.vt-leaving .main-img { view-transition-name: none; }
+.gallery .main-img.vt-in { animation: none; }
+::view-transition-group(pdp-hero) { animation-duration: .75s; animation-timing-function: cubic-bezier(.22, 1, .36, 1); }
+::view-transition-old(pdp-hero), ::view-transition-new(pdp-hero) { animation-duration: .5s; height: 100%; object-fit: contain; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .4s; }
+@media (prefers-reduced-motion: reduce) {
+  .main-img { view-transition-name: none; }
+}

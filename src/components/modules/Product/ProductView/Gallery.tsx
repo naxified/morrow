@@ -1,12 +1,15 @@
 "use client";
 
 import { useState, type MouseEvent } from "react";
+import { isMorphArrival } from "@/components/shared/Motion/morph";
 import { Icon } from "@/components/shared/Icon";
 import type { GalleryImage } from "./productHelpers";
 
 /** Thumbnails beside a large image you can click to zoom and pan with the mouse. */
 export function Gallery({ images }: { images: GalleryImage[] }) {
   const [i, setI] = useState(0);
+  // Arriving by a card morph, the photo is already flying into place, so it skips its own unmask.
+  const [morphed] = useState(isMorphArrival);
   const [zoom, setZoom] = useState(false);
   const [origin, setOrigin] = useState("50% 50%");
   const n = images.length;
@@ -46,7 +49,7 @@ export function Gallery({ images }: { images: GalleryImage[] }) {
         ))}
       </div>
       <div
-        className={zoom ? "main-img zoom" : "main-img"}
+        className={["main-img", zoom && "zoom", morphed && "vt-in"].filter(Boolean).join(" ")}
         onClick={onMainClick}
         onMouseMove={pan}
         onMouseLeave={() => setZoom(false)}

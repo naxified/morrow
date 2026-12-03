@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { morphTo } from "@/components/shared/Motion/morph";
 import { Icon } from "@/components/shared/Icon";
 import { Stars } from "@/components/shared/Stars";
 import { useStoreUI } from "@/components/modules/Store/StoreUI";
@@ -13,6 +15,7 @@ import type { Product } from "@/types/product.types";
 /** A bag on its own colour field, with notes on hover, wishlist heart and add to cart. */
 export function ProductCard({ p }: { p: Product }) {
   const ui = useStoreUI();
+  const router = useRouter();
   const { isWished } = useCart();
   const wished = isWished(p.id);
   const added = ui.added === p.id;
@@ -21,7 +24,13 @@ export function ProductCard({ p }: { p: Product }) {
 
   return (
     <article className="jc" aria-label={p.name}>
-      <Link className="jc-media" href={href} aria-label={`${p.name}, view details`} style={{ backgroundColor: tint(p.bg, 0.8) }}>
+      <Link
+        className="jc-media"
+        href={href}
+        aria-label={`${p.name}, view details`}
+        style={{ backgroundColor: tint(p.bg, 0.8) }}
+        onClick={(e) => morphTo(e, href, e.currentTarget.querySelector<HTMLElement>(".jc-bag"), router.push) && e.preventDefault()}
+      >
         <span className="jc-floor" aria-hidden="true" />
         <img className="jc-bag" src={p.images.cut} alt={`Morrow ${p.name} ${p.tag.toLowerCase()} bag`} loading="lazy" />
         <span className="jc-notes">{p.notes.join(" · ")}</span>

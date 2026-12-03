@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { morphTo } from "@/components/shared/Motion/morph";
 import { Icon } from "@/components/shared/Icon";
 import { Stars } from "@/components/shared/Stars";
 import { useStoreUI } from "@/components/modules/Store/StoreUI";
@@ -12,6 +14,7 @@ import type { Product } from "@/types/product.types";
 /** Grid card for the shop: studio photo that swaps to the tinted shot on hover. */
 export function ShopCard({ p }: { p: Product }) {
   const ui = useStoreUI();
+  const router = useRouter();
   const { isWished } = useCart();
   const wished = isWished(p.id);
   const added = ui.added === p.id;
@@ -22,7 +25,11 @@ export function ShopCard({ p }: { p: Product }) {
   return (
     <article className="card" aria-label={p.name}>
       <div className="card-media">
-        <Link href={href} aria-label={`${p.name}, view details`}>
+        <Link
+          href={href}
+          aria-label={`${p.name}, view details`}
+          onClick={(e) => morphTo(e, href, e.currentTarget.querySelector<HTMLElement>("img.main"), router.push) && e.preventDefault()}
+        >
           <img className="main" src={p.images.img} alt={`Morrow ${p.name} ${p.tag.toLowerCase()} bag`} loading="lazy" />
           <img className="alt" src={p.images.tint} alt="" loading="lazy" />
         </Link>
