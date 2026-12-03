@@ -1081,3 +1081,21 @@
 .hx-qz-foot .pr { font-size: 18px; font-weight: 600; }
 .hx-qz-foot .row { display: flex; align-items: center; gap: 22px; }
 
+/* subscription split */
+.hx-sub { display: grid; grid-template-columns: 1fr 1fr; min-height: 860px; }
+.hx-sub-box { align-self: center; width: 100%; padding: 120px 96px 120px max(var(--gut), calc((100vw - var(--wrap)) / 2 + var(--gut))); }
+.hx-perks { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 10px 26px; }
+.hx-perks li { position: relative; padding-left: 16px; font-size: 14.5px; color: var(--ink-2); }
+.hx-perks li::before { content: ""; position: absolute; left: 0; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+.hx-field { display: block; margin: 30px 0 10px; font-size: 13px; font-weight: 600; color: var(--ink-3); }
+.hx-two { display: grid; grid-template-columns: auto 1fr; gap: 32px; }
+.hx-two .hx-opts { margin-top: 0; }
+.hx-sub .hx-opts button { background: transparent; }
+.hx-sub .hx-opts button.on { background: var(--ink); }
+.hx-calc { margin: 34px 0 18px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px; }
+.hx-calc .now { font-family: var(--display); font-size: 44px; font-weight: 600; letter-spacing: -.04em; line-height: 1; animation: hxFade .4s var(--ease) both; }
+.hx-calc s { font-size: 16px; color: var(--ink-3); }
+.hx-calc .per { font-size: 14px; color: var(--ink-3); }
+.hx-sub-media { position: relative; overflow: hidden; }
+.hx-sub-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
