@@ -10,3 +10,15 @@ export const contactSchema = z.object({
 });
 
 export type ContactInput = z.infer<typeof contactSchema>;
+
+/** The contact page also takes an optional order number, sent to the team inside the message. */
+export const contactPageSchema = contactSchema.extend({
+  orderNumber: z
+    .string()
+    .trim()
+    .max(20, "That order number looks too long. It looks like MR-AB12CD.")
+    .optional()
+    .or(z.literal("")),
+});
+
+export type ContactPageInput = z.infer<typeof contactPageSchema>;

@@ -41,7 +41,7 @@ export function MobileNav() {
         {big("/orders", "Track your order")}
         {big("/subscriptions", "Manage subscription")}
         {big("/wishlist", "Wishlist")}
-        {big("/story#contact", "Contact")}
+        {big("/contact", "Contact")}
         <p className="small mt-auto">Free US shipping on orders over $40</p>
       </nav>
     </>

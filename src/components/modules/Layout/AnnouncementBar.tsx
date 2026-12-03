@@ -39,8 +39,9 @@ export function AnnouncementBar() {
           </button>
         </div>
         <div className="ann-side r">
-          <Link href="/story">Help &amp; FAQ</Link>
-          <Link href="/story">Track order</Link>
+          <Link href="/story#faq">Help &amp; FAQ</Link>
+          <Link href="/orders">Track order</Link>
+          <Link href="/contact">Contact</Link>
         </div>
       </div>
     </div>

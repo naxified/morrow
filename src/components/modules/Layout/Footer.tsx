@@ -12,7 +12,7 @@ const HELP: [label: string, href: string][] = [
   ["Track your order", "/orders"],
   ["Manage subscription", "/subscriptions"],
   ["Your wishlist", "/wishlist"],
-  ["Contact us", "/story#contact"],
+  ["Contact us", "/contact"],
 ];
 const COMPANY = ["Our story", "Brew guides & blog", "Rewards", "Refer a friend", "Wholesale"];
 const SOCIAL: { name: IconName; label: string }[] = [
@@ -79,7 +79,7 @@ export function Footer() {
             <ul>
               {COMPANY.map((l) => (
                 <li key={l}>
-                  <Link href="/story">{l}</Link>
+                  <Link href={l === "Wholesale" ? "/contact" : "/story"}>{l}</Link>
                 </li>
               ))}
             </ul>

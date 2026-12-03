@@ -1,8 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { Icon } from "@/components/shared/Icon";
-import { ContactCard } from "@/components/modules/Story/ContactCard/ContactCard";
 import { FAQS, type FaqTopic } from "@/data/faq";
 
 export function Faq() {
@@ -31,7 +31,13 @@ export function Faq() {
               <em>answered.</em>
             </h2>
             <p className="lead mt-4">Cannot find what you need? Our team replies within one business day.</p>
-            <ContactCard />
+            <div className="contact-card">
+              <b className="text-lg">Still need a hand?</b>
+              <p>Write to the team about an order, a subscription or wholesale. We reply within one business day.</p>
+              <Link className="btn btn-ink btn-sm btn-ar mt-4" href="/contact">
+                Contact us <Icon name="arrowRight" small />
+              </Link>
+            </div>
           </div>
           <div>
             <div className="freq-row mt-0 mb-2" role="tablist" aria-label="FAQ topics">
