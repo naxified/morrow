@@ -22,7 +22,7 @@ export function OrderPlaced({ order }: { order: Order }) {
           order={order}
           actions={
             <div className="mt-6 flex flex-wrap gap-3">
-              <Link className="btn btn-ink" href="/orders">
+              <Link className="btn btn-ink" href={`/orders?n=${order.number}`}>
                 Track your order
               </Link>
               <Link className="btn btn-line" href="/shop">

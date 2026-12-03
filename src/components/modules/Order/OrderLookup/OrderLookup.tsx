@@ -9,8 +9,8 @@ import { orderLookupSchema } from "@/zod/checkout.validation";
 import { CancelOrder } from "./CancelOrder";
 
 /** Order number and email in, order card out. */
-export function OrderLookup() {
-  const [number, setNumber] = useState("");
+export function OrderLookup({ initialNumber = "" }: { initialNumber?: string }) {
+  const [number, setNumber] = useState(initialNumber);
   const [email, setEmail] = useState("");
   const [error, setError] = useState("");
   const [order, setOrder] = useState<Order | null>(null);
