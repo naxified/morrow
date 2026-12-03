@@ -7,7 +7,6 @@ import { Icon } from "@/components/shared/Icon";
 import { InkWords } from "@/components/shared/Motion/InkWords";
 import { MEDIA } from "@/data/media";
 import { FreshChart } from "./FreshChart";
-import { RoastLog } from "./RoastLog";
 
 export function Intro() {
   return (
@@ -33,7 +32,15 @@ export function Intro() {
         </div>
         <ul className="hv-proof hx-stag">
           <li className="pf-roast">
-            <RoastLog />
+            <div className="pf-ph hx-pz">
+              <img src={MEDIA["roaster-scoop"]} alt="Freshly roasted beans pouring out of a drum roaster while a hand scoops a sample" loading="lazy" />
+            </div>
+            <div className="pf-cap">
+              <b>
+                Roasted every <em>Tuesday.</em>
+              </b>
+              <span>Small batches, roasted to order. The roast date is printed on every bag.</span>
+            </div>
           </li>
           <li className="pf-fresh">
             <div className="pf-top">
