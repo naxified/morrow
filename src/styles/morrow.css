@@ -1488,3 +1488,12 @@
   .jc-top { flex-wrap: wrap; gap: 2px 8px; }
 }
 
+/* =========================================================
+   DS v6 · rounded, warm-ink system with serif italic accents
+   ========================================================= */
+:root { --ink: #15110F; --ink-2: #4B4541; --ink-3: #8A837E; --line: rgba(21, 17, 15, .1); --tile: #F3F3F4; --soft: #F3F3F4; --accent: #C2552F; --accent-2: #A8461F; --r-xl: 32px; --r-lg: 24px; --r: 16px; --frame: 20px; --serif: "Instrument Serif", Georgia, "Times New Roman", serif; --peach: #F2B48C; }
+.m { color: var(--ink); }
+.m :focus-visible { border-radius: 10px; }
+.m :is(h1, h2, h3, .h1, .h2, .dx) em, .hv-state em, .statement em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: -.012em; font-size: 1.07em; line-height: .9; }
+.mute { color: var(--ink-3); }
+
