@@ -1,0 +1,8 @@
+/* Checkout, order tracking, wishlist and subscription pages. Uses the design variables from morrow.css. */
+
+/* ---------- page head ---------- */
+.pg { padding: 56px 0 104px; }
+.pg-head { margin-bottom: 36px; }
+.pg-head .h2 { margin-top: 10px; }
+.pg-head p { margin-top: 12px; color: var(--ink-2); max-width: 56ch; }
+
