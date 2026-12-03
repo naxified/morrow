@@ -65,7 +65,8 @@ const clamp01 = (n: number) => Math.min(1, Math.max(0, n));
 /**
  * For browsers without CSS scroll timelines: marks the stage with .tb-js so the keyframes run paused, then
  * sets each animation's time from how far the stage has scrolled through view, at most once per frame.
- * The scene plays from 25% to 55% of the stage's pass through the viewport, like the CSS version.
+ * The scene plays from 14% to 44% of the stage's pass through the viewport, like the CSS version, so every bean
+ * has landed before the bag reaches the middle of the window.
  */
 function useTearFallback(ref: React.RefObject<HTMLDivElement | null>) {
   useEffect(() => {
@@ -87,7 +88,7 @@ function useTearFallback(ref: React.RefObject<HTMLDivElement | null>) {
       const r = stage.getBoundingClientRect();
       const vh = window.innerHeight;
       if (r.bottom < -200 || r.top > vh + 200) return;
-      const q = clamp01(((vh - r.top) / (vh + r.height) - 0.25) / 0.3);
+      const q = clamp01(((vh - r.top) / (vh + r.height) - 0.14) / 0.3);
       for (const [el, name] of [[".tb-spark", "tbSpark"], [".tb-cut", "tbCut"], [".tb-top", "tbPeel"], [".tb-mouth", "tbMouth"]] as const) {
         const node = slot.querySelector(el);
         if (node) scrub(node, name, q);

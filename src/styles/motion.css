@@ -279,7 +279,7 @@ body:has(.sticky-buy.on) .to-top { bottom: 104px; }
     .tb-mouth, .tb-cut, .tb-spark, .tb-pour { display: block; }
     /* one timeline for the whole scene. By default it follows the stage from a quarter of the way into view to
        just past the middle, so the bag mouth and the landing spot are both on screen while it plays. */
-    .hv-meet { --rn: cover; --r0: 25%; --rs: .3; }
+    .hv-meet { --rn: cover; --r0: 14%; --rs: .3; }
     .hv-meet-stage { view-timeline-name: --tear; }
     .tb-spark, .tb-cut, .tb-top, .tb-mouth { animation-timeline: --tear; animation-range: var(--rn) var(--r0) var(--rn) calc(var(--r0) + 100% * var(--rs)); animation-fill-mode: both; animation-timing-function: linear; }
     .tb-spark { animation-name: tbSpark; }
