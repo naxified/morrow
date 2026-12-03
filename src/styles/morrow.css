@@ -53,3 +53,31 @@
 .sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; margin-bottom: 40px; }
 .sec-head p { margin-top: 12px; color: var(--ink-2); max-width: 46ch; }
 
+/* ---------- buttons ---------- */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 52px; padding: 0 28px; border-radius: 999px; font-size: 15px; font-weight: 700; letter-spacing: .01em; white-space: nowrap; transition: background-color .25s var(--ease), color .25s var(--ease), transform .25s var(--ease), box-shadow .25s var(--ease); }
+.btn:active { transform: translateY(1px) scale(.99); }
+.btn-ink { background: var(--ink); color: #fff; }
+.btn-ink:hover { background: #2a2a2e; }
+.btn-accent { background: var(--accent); color: #fff; }
+.btn-accent:hover { background: var(--accent-2); }
+.btn-white { background: #fff; color: var(--ink); }
+.btn-white:hover { box-shadow: 0 8px 24px rgba(0, 0, 0, .14); }
+.btn-line { box-shadow: inset 0 0 0 1.5px var(--ink); color: var(--ink); }
+.btn-line:hover { background: var(--ink); color: #fff; }
+.btn-line-light { box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .7); color: #fff; }
+.btn-line-light:hover { background: #fff; color: var(--ink); }
+.btn-sm { height: 42px; padding: 0 20px; font-size: 14px; }
+.btn-block { width: 100%; }
+.link { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 15px; border-bottom: 1.5px solid currentColor; padding-bottom: 2px; }
+.link .ic { transition: transform .25s var(--ease); }
+.link:hover .ic { transform: translateX(3px); }
+.ic { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.ic-sm { width: 16px; height: 16px; }
+.round { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--line); transition: background-color .2s, color .2s, box-shadow .2s, opacity .2s; }
+.round:hover { background: var(--ink); color: #fff; box-shadow: none; }
+.chip { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 18px; border-radius: 999px; font-size: 14px; font-weight: 600; box-shadow: inset 0 0 0 1.5px var(--line); color: var(--ink); transition: box-shadow .2s, background-color .2s, color .2s; }
+.chip:hover { box-shadow: inset 0 0 0 1.5px var(--ink); }
+.chip.on { background: var(--ink); color: #fff; box-shadow: none; }
+.chip .n { color: var(--ink-3); font-weight: 500; }
+.chip.on .n { color: rgba(255, 255, 255, .6); }
+
