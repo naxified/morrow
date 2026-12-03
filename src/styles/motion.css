@@ -195,3 +195,13 @@ body:has(.sticky-buy.on) .to-top { bottom: 104px; }
 .nav-pill { position: absolute; left: 0; top: calc(50% - 21px); height: 42px; width: 0; border-radius: 999px; background: rgba(21, 17, 15, .07); opacity: 0; pointer-events: none; transition: opacity .25s var(--ease); }
 .nav-pill.on { opacity: 1; }
 .nav-pill.ready { transition: opacity .25s var(--ease), translate .45s var(--mo-ease), width .45s var(--mo-ease); }
+
+/* the logo's sun comes up over the horizon on first load and its rays draw out */
+@media (prefers-reduced-motion: no-preference) {
+  .hdr .logo .lm-sun { transform-box: fill-box; transform-origin: 50% 100%; animation: moSun 1.1s .15s var(--mo-ease) both; }
+  .hdr .logo .lm-rays { stroke-dasharray: 1 1; animation: moRays .8s .75s var(--mo-ease) both; }
+  @keyframes moSun { from { transform: translateY(55%) scale(.85); opacity: 0; } to { transform: none; opacity: 1; } }
+  @keyframes moRays { from { stroke-dashoffset: 1; opacity: 0; } 15% { opacity: 1; } to { stroke-dashoffset: 0; opacity: 1; } }
+  .hdr .logo:hover .lm-rays { animation: moRays .8s var(--mo-ease) both, moRayPulse .9s var(--mo-ease); transform-box: fill-box; transform-origin: 50% 100%; }
+  @keyframes moRayPulse { 40% { transform: scale(1.12); } }
+}
