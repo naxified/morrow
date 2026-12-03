@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Archivo, Instrument_Serif, Schibsted_Grotesk } from "next/font/google";
 import "./globals.css";
 import "@/styles/morrow.css";
+import "@/styles/checkout.css";
 import { StoreShell } from "@/components/modules/Layout/StoreShell";
 
 const sans = Schibsted_Grotesk({ variable: "--font-schibsted", subsets: ["latin"] });
