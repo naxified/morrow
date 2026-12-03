@@ -1249,3 +1249,56 @@
 .jx-h2 { font-size: 72px; line-height: 1; letter-spacing: -.042em; font-weight: 600; margin-top: 18px; }
 .jx-lead { font-size: 19px; line-height: 1.55; color: var(--ink-2); max-width: 46ch; margin-top: 22px; }
 
+/* hero (pinned while the bag spins) */
+.jx-pin { position: relative; background: var(--esp); }
+.jr-on .jx-pin { height: calc(max(620px, var(--jvh) - var(--jhdr)) + 760px); }
+.jx-hero { position: relative; height: 860px; overflow: hidden; color: var(--on-dark); background: radial-gradient(ellipse 62% 78% at 74% 52%, #5C2412 0%, #2B1A12 46%, #16100D 82%); }
+.jr-on .jx-hero { position: sticky; top: var(--jhdr); height: max(620px, calc(var(--jvh) - var(--jhdr))); }
+.jx-hero::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .14; mix-blend-mode: overlay; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.jx-glow { position: absolute; right: 6%; top: 50%; width: 820px; height: 820px; margin-top: -410px; border-radius: 50%; background: radial-gradient(circle, rgba(232, 116, 63, .5) 0%, rgba(194, 85, 47, .2) 38%, rgba(194, 85, 47, 0) 66%); animation: jxGlow 7s ease-in-out infinite; }
+.jx-hero-in { position: relative; z-index: 2; height: 100%; display: grid; grid-template-columns: 1.06fr 1fr; align-items: center; gap: 40px; }
+.jx-copy { max-width: 660px; }
+.jx-kick { display: inline-flex; align-items: center; gap: 10px; height: 36px; padding: 0 16px 0 14px; border-radius: 999px; font-size: 13.5px; font-weight: 500; color: rgba(247, 238, 232, .82); background: rgba(255, 255, 255, .06); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14); animation: jxIn .9s .1s var(--ease) both; }
+.jx-h1 { font-size: 108px; line-height: .95; letter-spacing: -.05em; font-weight: 600; margin: 30px 0 26px; color: #fff; }
+.jx-h1 .ln { display: block; overflow: hidden; padding-bottom: .06em; }
+.jx-h1 .ln > span { display: block; animation: jxLine 1.1s var(--ease) both; }
+.jx-h1 .ln:nth-child(2) > span { animation-delay: .12s; }
+.jx-h1 em { font-style: normal; color: var(--ember-hi); }
+.jx-sub { font-size: 19px; line-height: 1.55; color: rgba(247, 238, 232, .72); max-width: 44ch; animation: jxIn .9s .35s var(--ease) both; }
+.jx-ctas { display: flex; gap: 12px; margin-top: 36px; animation: jxIn .9s .45s var(--ease) both; }
+.jx-proof { display: flex; gap: 44px; margin-top: 56px; padding-top: 26px; border-top: 1px solid rgba(255, 255, 255, .12); animation: jxIn .9s .55s var(--ease) both; }
+.jx-proof b { display: block; font-size: 28px; font-weight: 600; letter-spacing: -.02em; color: #fff; }
+.jx-proof span { display: block; margin-top: 2px; font-size: 13px; color: rgba(247, 238, 232, .58); }
+.jx-stage { position: relative; height: 100%; display: grid; place-items: center; }
+.jx-slot { position: relative; height: 560px; aspect-ratio: 771 / 1298; }
+.jx-hero .jx-slot { height: min(560px, calc((var(--jvh, 1000px) - var(--jhdr, 0px)) * .66)); }
+.jx-static { position: absolute; inset: 0; }
+.jx-hero .jx-static { animation: jxDrop 1.4s .15s var(--ease) both; }
+.jx-hero .jx-static .jx-bag { animation: jxFloat 6s ease-in-out infinite; }
+.jx-bag { position: relative; display: block; width: 100%; height: 100%; filter: drop-shadow(0 28px 36px rgba(0, 0, 0, .32)); }
+.jx-shadow { position: absolute; left: 50%; top: 95%; width: 92%; height: 8%; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(ellipse at center, rgba(0, 0, 0, .55), rgba(0, 0, 0, 0) 70%); filter: blur(6px); }
+.jx-meet .jx-shadow { opacity: .45; }
+.jx-orbit, .jx-pile { position: absolute; inset: 0; pointer-events: none; }
+.jx-bn { position: absolute; height: auto; filter: drop-shadow(0 10px 12px rgba(0, 0, 0, .3)); }
+.jx-orbit .jx-bn { animation: jxBean 7s ease-in-out infinite; }
+.jx-orbit .jx-bn:nth-child(2n) { animation-duration: 8.5s; animation-delay: -2s; }
+.jx-orbit .jx-bn:nth-child(3n) { animation-duration: 9.5s; animation-delay: -4s; }
+.jx-chip { position: absolute; z-index: 3; display: inline-flex; align-items: center; gap: 10px; height: 42px; padding: 0 18px 0 12px; border-radius: 999px; font-size: 14px; font-weight: 500; color: #fff; background: rgba(255, 255, 255, .08); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .16); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); animation: jxIn .9s var(--ease) both, jxBob 6s ease-in-out infinite; }
+.jx-chip i { width: 18px; height: 18px; border-radius: 50%; box-shadow: inset 0 -3px 6px rgba(0, 0, 0, .25), inset 0 2px 4px rgba(255, 255, 255, .25); }
+.jx-chip.c1 { left: 0; top: 20%; animation-delay: .9s, 0s; }
+.jx-chip.c2 { right: -2%; top: 44%; animation-delay: 1.05s, -2s; }
+.jx-chip.c3 { left: 6%; bottom: 17%; animation-delay: 1.2s, -4s; }
+.jx-cue { position: absolute; left: 50%; bottom: 26px; z-index: 2; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 10px; font-size: 12px; color: rgba(247, 238, 232, .55); }
+.jx-cue span { width: 1px; height: 40px; background: linear-gradient(rgba(255, 255, 255, 0), rgba(255, 255, 255, .6)); animation: jxCue 2.2s ease-in-out infinite; transform-origin: top; }
+.jx-drifts { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 1; }
+.jx-drift { position: absolute; }
+.jx-drift img { display: block; height: auto; filter: drop-shadow(0 12px 14px rgba(0, 0, 0, .35)); animation: jxSway 9s ease-in-out infinite; }
+.jx-drift.d2 img { animation-duration: 11s; animation-delay: -3s; }
+.jx-drift.d3 img { animation-duration: 13s; animation-delay: -6s; }
+.jx-hero .jx-drift.d1 { transform: translate3d(0, calc(var(--hy, 0) * -.12px), 0); }
+.jx-hero .jx-drift.d2 { transform: translate3d(0, calc(var(--hy, 0) * -.28px), 0); }
+.jx-hero .jx-drift.d3 { transform: translate3d(0, calc(var(--hy, 0) * -.5px), 0); }
+.jx-guji .jx-drift.d1 { transform: translate3d(0, calc(var(--gy, 0) * .1px), 0); }
+.jx-guji .jx-drift.d2 { transform: translate3d(0, calc(var(--gy, 0) * .22px), 0); }
+.jx-guji .jx-drift.d3 { transform: translate3d(0, calc(var(--gy, 0) * .38px), 0); }
+
