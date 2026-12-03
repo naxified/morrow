@@ -6,7 +6,7 @@ import { useEffect } from "react";
 const FINE_POINTER = "(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)";
 
 const MAGNET = "[data-magnet]";
-const TILT = ".jc-media";
+const TILT = ".jc-media, .card-media";
 const VIEW = ".jc-media, .card-media > a, .hv-card-img";
 const SPOT_FRAME = ".hv-frame";
 

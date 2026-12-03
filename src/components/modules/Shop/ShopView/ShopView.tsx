@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import { Icon } from "@/components/shared/Icon";
 import { ShopCard } from "@/components/modules/Catalog/ShopCard/ShopCard";
 import { COLLECTION_LABEL, COLLECTIONS, countIn, inCollection } from "@/data/collections";
@@ -56,7 +56,7 @@ export function ShopView({ initial }: { initial: Collection }) {
 
         <CollectionHero coll={coll} />
 
-        <div className="coll-pills" role="tablist" aria-label="Collections">
+        <div className="coll-pills mo-rise" style={{ "--d": 0.45 } as CSSProperties} role="tablist" aria-label="Collections">
           {COLLECTIONS.map((c) => (
             <button key={c.id} role="tab" className={c.id === coll ? "chip on" : "chip"} aria-selected={c.id === coll} onClick={() => pickColl(c.id)}>
               {c.label} <span className="n">{countIn(c.id)}</span>
@@ -64,7 +64,7 @@ export function ShopView({ initial }: { initial: Collection }) {
           ))}
         </div>
 
-        <div className="shop">
+        <div className="shop mo-rise" style={{ "--d": 0.6 } as CSSProperties}>
           <FilterPanel products={inColl} filters={filters} onToggle={toggle} />
           <div>
             <div className="toolbar">
@@ -109,7 +109,7 @@ export function ShopView({ initial }: { initial: Collection }) {
               </div>
             )}
 
-            <div className="grid3">
+            <div className="grid3 mo-grid">
               {visible.slice(0, cut).map((p) => (
                 <ShopCard key={p.id} p={p} />
               ))}
