@@ -139,3 +139,29 @@
   @keyframes moKnock { 0% { transform: none; } 30% { transform: translateY(3px) scale(1.2, .82); } 60% { transform: translateY(-3px) rotate(-8deg); } 100% { transform: none; } }
   .cart-hit .badge-n { animation: pop .5s var(--ease); }
 }
+
+/* ---------- review wall: two rows of short reviews drifting in opposite directions ---------- */
+.rw { margin-top: 72px; display: grid; gap: 16px; overflow: clip; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.rw-row { display: flex; width: max-content; }
+.rw-track { display: flex; gap: 16px; padding-right: 16px; }
+.rw-card { width: 340px; flex: none; padding: 22px 24px; border-radius: 22px; background: var(--tile); display: flex; flex-direction: column; gap: 10px; }
+.rw-card p { font-size: 17px; line-height: 1.4; font-weight: 500; letter-spacing: -.01em; color: var(--ink); }
+.rw-who { font-size: 13px; color: var(--ink-3); }
+.rw-toggle { margin-top: 18px; font-size: 13px; color: var(--ink-3); text-decoration: underline; text-underline-offset: 3px; }
+.rw-toggle:hover { color: var(--ink); }
+@media (prefers-reduced-motion: no-preference) {
+  .rw-row { animation: moWall 46s linear infinite; }
+  .rw-row.back { animation-direction: reverse; animation-duration: 52s; }
+  .rw:hover .rw-row, .rw:focus-within .rw-row, .rw.paused .rw-row { animation-play-state: paused; }
+  @keyframes moWall { to { transform: translateX(-50%); } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rw { overflow-x: auto; }
+  .rw-toggle { display: none; }
+}
+@media (max-width: 860px) {
+  .rw { margin-top: 48px; gap: 12px; }
+  .rw-track { gap: 12px; padding-right: 12px; }
+  .rw-card { width: 270px; padding: 18px; }
+  .rw-card p { font-size: 15px; }
+}

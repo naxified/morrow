@@ -4,7 +4,22 @@ import { useEffect, useState } from "react";
 import { Eyebrow } from "@/components/shared/Eyebrow";
 import { Icon } from "@/components/shared/Icon";
 import { Stars } from "@/components/shared/Stars";
-import { HOME_REVIEWS } from "@/data/reviews";
+import { HOME_REVIEWS, REVIEW_WALL } from "@/data/reviews";
+
+const HALF = Math.ceil(REVIEW_WALL.length / 2);
+const ROWS = [REVIEW_WALL.slice(0, HALF), REVIEW_WALL.slice(HALF)];
+
+function WallCard({ r }: { r: (typeof REVIEW_WALL)[number] }) {
+  return (
+    <li className="rw-card">
+      <span aria-label={`Rated ${r.rating} out of 5`}>
+        <Stars rating={r.rating} />
+      </span>
+      <p>{r.text}</p>
+      <span className="rw-who">{r.name}</span>
+    </li>
+  );
+}
 
 const N = HOME_REVIEWS.length;
 
@@ -12,6 +27,7 @@ export function Reviews() {
   const [i, setI] = useState(0);
   // Bumped on every manual pick so the auto-rotate timer starts over.
   const [k, setK] = useState(0);
+  const [paused, setPaused] = useState(false);
 
   useEffect(() => {
     const t = setInterval(() => setI((n) => (n + 1) % N), 7000);
@@ -55,6 +71,28 @@ export function Reviews() {
             <Icon name="arrowRight" />
           </button>
         </div>
+      </div>
+      <div className={paused ? "rw paused" : "rw"}>
+        {ROWS.map((row, n) => (
+          <div className={n ? "rw-row back" : "rw-row"} key={n}>
+            <ul className="rw-track" aria-label={n ? undefined : "More sample reviews"}>
+              {row.map((r) => (
+                <WallCard key={r.name} r={r} />
+              ))}
+            </ul>
+            {/* the same cards again, so the loop has no seam */}
+            <ul className="rw-track" aria-hidden="true">
+              {row.map((r) => (
+                <WallCard key={r.name} r={r} />
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <div className="wrap">
+        <button className="rw-toggle" aria-pressed={paused} onClick={() => setPaused((v) => !v)}>
+          {paused ? "Play moving reviews" : "Pause moving reviews"}
+        </button>
         <p className="sample-note">Sample reviews written for this design concept. A live store would show verified customer reviews only.</p>
       </div>
     </section>
