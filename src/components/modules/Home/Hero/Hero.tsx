@@ -10,12 +10,9 @@ import { useStoreUI } from "@/components/modules/Store/StoreUI";
 import { MEDIA } from "@/data/media";
 import { PRODUCT_BY_ID } from "@/data/products";
 import { money } from "@/lib/money";
-import { roastDate } from "@/lib/roast";
-import { useNow } from "@/hooks/useNow";
 
 export function Hero() {
   const { add } = useStoreUI();
-  const now = useNow();
   const db = PRODUCT_BY_ID.daybreak;
 
   return (
@@ -25,10 +22,6 @@ export function Hero() {
         <div className="hv-shade" aria-hidden="true" />
         <div className="hv-spot" aria-hidden="true" />
         <div className="hv-in">
-          <p className="hv-kick">
-            <i className="live" aria-hidden="true" />
-            <span>{now ? roastDate(now) : "Roasted every Tuesday"}</span>
-          </p>
           <RiseTitle id="hx-h1" className="hv-h1" text="Coffee worth" accent="waking up" after=" for." />
           <p className="hv-sub">Small-batch coffee roasted in Portland every Tuesday and at your door the same week. Real farms, real dates, nothing stale.</p>
           <div className="hv-ctas">

@@ -1,12 +1,5 @@
 const TUESDAY = 2;
 
-/** "This week's roast: Tuesday, Dec 1" for the most recent Tuesday. */
-export function roastDate(now: number): string {
-  const d = new Date(now);
-  d.setDate(d.getDate() - ((d.getDay() - TUESDAY + 7) % 7));
-  return "This week's roast: " + d.toLocaleDateString("en-US", { weekday: "long", month: "short", day: "numeric" });
-}
-
 /** Time until the next Tuesday 7 a.m. roast, like "4d 13h". */
 export function nextRoast(now: number): string {
   const d = new Date(now);
