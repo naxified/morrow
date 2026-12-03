@@ -51,9 +51,6 @@ export const MEDIA = {
   // cup: Marissa Hebert (@mhcreative), https://unsplash.com/photos/a-cup-of-coffee-on-a-table-mcDaMj9GV70
   // (Unsplash License; cropped, warmed slightly, Morrow mark printed onto the cup)
   cup: "/images/media/cup-photo.webp",
-  // a faint sprinkle of ground coffee behind the Daybreak bag (generated, dark grains on white for a multiply blend)
-  "grounds-800": "/images/media/grounds-800.webp",
-  "grounds-1400": "/images/media/grounds-1400.webp",
 } as const;
 
 export type MediaKey = keyof typeof MEDIA;

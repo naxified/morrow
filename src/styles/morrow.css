@@ -1647,10 +1647,6 @@
 /* meet Daybreak */
 .hv-meet-box { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 48px; padding: 88px 96px 88px 48px; background: linear-gradient(160deg, #F6E4DC 0%, #EFCFC1 100%); }
 .hv-meet-stage { position: relative; height: 660px; display: grid; place-items: center; }
-/* ground coffee under the bag: the grains' densest band sits 60% down the image, lined up with the bag's base
-   (the bag slot is --sh tall and centred in the stage) */
-.hv-meet-stage { --sh: 500px; }
-.hv-grounds { position: absolute; left: 50%; top: 50%; width: calc(var(--sh) * 1.8); max-width: none; height: auto; translate: -50% calc(var(--sh) / 2 - 60%); mix-blend-mode: multiply; opacity: .42; pointer-events: none; }
 .hv-glow { position: absolute; left: 50%; top: 50%; width: 640px; height: 640px; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(circle, rgba(255, 255, 255, .92) 0%, rgba(255, 255, 255, .32) 42%, rgba(255, 255, 255, 0) 68%); }
 .hv-slot { position: relative; height: 500px; aspect-ratio: 771 / 1298; }
 .hv-shadow { position: absolute; left: 50%; top: 95%; width: 88%; height: 8%; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(ellipse at center, rgba(70, 25, 10, .42), rgba(70, 25, 10, 0) 70%); filter: blur(6px); }
@@ -1742,7 +1738,6 @@
   .hv-card-img { height: 100px; }
   .hv-meet-box, .hv-guji-box { padding: 72px 48px; gap: 24px; }
   .hv-slot { height: 440px; }
-  .hv-meet-stage { --sh: 440px; }
   .hv-roast-copy, .hv-sub-box .hx-sub-box { padding: 72px 56px; }
   .hv-seg button { padding: 0 14px; font-size: 14px; }
 }
@@ -1801,8 +1796,6 @@
 @media (max-width: 860px) {
   .jx-shop .hv-head { align-items: flex-start; }
   .hv-slot { height: 300px; }
-  .hv-meet-stage { --sh: 300px; }
-  .hv-grounds { opacity: .3; }
 }
 
 /* Full-bleed boxes keep their rounded frame, but their content lines up with the content box.
