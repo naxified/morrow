@@ -308,3 +308,18 @@
 .rev-by b + span { font-size: 13px; color: var(--ink-3); }
 .sample-note { margin-top: 18px; font-size: 13px; color: var(--ink-3); }
 
+/* ---------- newsletter ---------- */
+.news { position: relative; border-radius: var(--r-xl); background: var(--accent); color: #fff; padding: 72px 64px; overflow: hidden; display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center; isolation: isolate; }
+.news .sunbig { position: absolute; right: -120px; top: -240px; width: 560px; height: 560px; border-radius: 50%; background: #FF8655; z-index: -1; }
+.news .dx { font-size: 44px; }
+.news p { margin-top: 16px; font-size: 17px; opacity: .92; max-width: 40ch; }
+.news-form { display: flex; gap: 10px; background: #fff; border-radius: 999px; padding: 6px; }
+.news-form input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; padding: 0 20px; height: 52px; font-size: 16px; color: var(--ink); }
+.news-form input::placeholder { color: var(--ink-3); }
+.news .fine { margin-top: 12px; font-size: 13px; opacity: .85; }
+.news .err { margin-top: 10px; font-size: 14px; font-weight: 600; background: rgba(0, 0, 0, .18); display: inline-block; padding: 6px 12px; border-radius: 8px; }
+.ok-box { background: #fff; color: var(--ink); border-radius: var(--r-lg); padding: 24px 26px; animation: copyIn .5s var(--ease) both; }
+.ok-box b { font-size: 18px; display: block; }
+.ok-box p { color: var(--ink-2); font-size: 15px; margin-top: 6px; opacity: 1; }
+.code { display: inline-flex; margin-top: 12px; font-family: var(--display); font-weight: 600; font-size: 24px; letter-spacing: -.035em; padding: 8px 14px; border-radius: 10px; background: var(--soft); border: 1.5px dashed var(--ink); }
+
