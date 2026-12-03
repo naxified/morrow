@@ -175,7 +175,9 @@ export function BuyBox({ p, buy, buyRef, onReviews }: Props) {
         <div>
           <Icon name="truck" />
           <p>
-            <b>{sub ? "Free shipping on every subscription" : freeLeft > 0 ? `Free shipping over $40. Add ${money2(freeLeft)} more` : "This order ships free"}</b>
+            <b>
+              {sub ? "Free shipping on every subscription" : freeLeft > 0 ? `Free shipping over $40. Add ${money2(freeLeft)} more` : "This order ships free"}
+            </b>
             <span>Arrives in 2 to 4 business days across the US.</span>
           </p>
         </div>

@@ -33,12 +33,26 @@ export function Gallery({ images }: { images: GalleryImage[] }) {
     <div className="gallery">
       <div className="thumbs" role="tablist" aria-label="Product images">
         {images.map((g, k) => (
-          <button key={g.src} role="tab" className={k === i ? "on" : ""} aria-selected={k === i} aria-label={`Show image ${k + 1}: ${g.label}`} onClick={() => show(k)}>
+          <button
+            key={g.src}
+            role="tab"
+            className={k === i ? "on" : ""}
+            aria-selected={k === i}
+            aria-label={`Show image ${k + 1}: ${g.label}`}
+            onClick={() => show(k)}
+          >
             <img src={g.src} alt="" style={{ objectFit: g.fit, background: g.bg, padding: g.fit === "contain" ? "10%" : 0 }} />
           </button>
         ))}
       </div>
-      <div className={zoom ? "main-img zoom" : "main-img"} onClick={onMainClick} onMouseMove={pan} onMouseLeave={() => setZoom(false)} role="img" aria-label={main.label}>
+      <div
+        className={zoom ? "main-img zoom" : "main-img"}
+        onClick={onMainClick}
+        onMouseMove={pan}
+        onMouseLeave={() => setZoom(false)}
+        role="img"
+        aria-label={main.label}
+      >
         <img
           key={i}
           src={main.src}

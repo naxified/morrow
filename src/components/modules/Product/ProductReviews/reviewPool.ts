@@ -36,7 +36,11 @@ export function ago(d: number): string {
 
 /** Sample reviews for a product with its name and notes filled in. */
 export function reviewsFor(p: Product): ShownReview[] {
-  const fill = (t: string) => t.replace(/{n}/g, p.name).replace(/{note}/g, p.notes[0].toLowerCase()).replace(/{note2}/g, p.notes[1].toLowerCase());
+  const fill = (t: string) =>
+    t
+      .replace(/{n}/g, p.name)
+      .replace(/{note}/g, p.notes[0].toLowerCase())
+      .replace(/{note2}/g, p.notes[1].toLowerCase());
   const bought = p.unit === "pods" ? "Bought a box" : p.unit === "tea" ? "Bought a tin" : "Bought a bag";
   return (p.unit === "tea" ? REVIEWS_TEA : REVIEWS_COFFEE).map((r, i) => ({
     ...r,
