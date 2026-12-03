@@ -46,7 +46,7 @@ Scroll motion is plain CSS (`animation-timeline: view()`) in `src/styles/morrow.
 
 ## Deploy on Vercel
 
-Import this repository in Vercel. The default Next.js settings work as they are. Optionally set `NEXT_PUBLIC_SITE_URL` to your custom domain so share images use it.
+Import this repository in Vercel. The default Next.js settings work as they are. Set `API_URL` to the deployed API. Optionally set `NEXT_PUBLIC_SITE_URL` to your custom domain so share images use it.
 
 ## Project layout
 
