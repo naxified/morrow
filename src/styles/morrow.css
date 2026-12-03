@@ -1646,11 +1646,18 @@
 .hv-card-txt .k { display: block; font-size: 12px; color: var(--ink-3); }
 .hv-card-txt .n { display: block; margin-top: 2px; font-size: 20px; font-weight: 600; letter-spacing: -.02em; }
 .hv-card-txt .d { display: block; margin-top: 2px; font-size: 13px; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.hv-card-buy { display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
-.hv-card-buy .pr { font-size: 16px; font-weight: 600; }
-.hv-plus { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: var(--ink); color: #fff; transition: transform .3s var(--ease), background-color .2s; }
-.hv-plus:hover { transform: rotate(90deg); background: var(--accent); }
-.hv-plus .ic { width: 18px; height: 18px; }
+.hv-card { transition: box-shadow .4s var(--ease), translate .4s var(--ease); }
+.hv-card:hover { translate: 0 -2px; }
+.hv-card:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+.hv-card-go { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+.hv-card-go .pr { font-size: 16px; font-weight: 600; }
+.hv-card-go .go { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 600; color: var(--accent); }
+.hv-card-go .go .ic { width: 14px; height: 14px; transition: transform .3s var(--ease); }
+.hv-card:hover .go .ic { transform: translateX(3px); }
+/* loose beans around the card: they drop in and settle once the card is in */
+.hv-beans { position: absolute; inset: 0; pointer-events: none; }
+.hv-beans img { position: absolute; height: auto; translate: -50% -50%; rotate: var(--r); filter: drop-shadow(0 5px 5px rgba(0, 0, 0, .35)); animation: hvBean .9s calc(1.35s + var(--i) * 70ms) cubic-bezier(.3, 1.4, .5, 1) both; }
+@keyframes hvBean { from { opacity: 0; transform: translateY(-26px) rotate(-40deg) scale(.8); } to { opacity: 1; transform: none; } }
 /* hero copy, stats and product card sit on the content box edges; the photo stays full-bleed.
    100% is the frame width, which is already inset by --frame on each side. */
 @media (min-width: 861px) {
@@ -1787,6 +1794,7 @@
   .hv-card-img { height: 88px; border-radius: 14px; }
   .hv-cup { left: -12px; bottom: 26px; width: 104px; }
   .hv-card-txt .n { font-size: 17px; }
+  .hv-beans img:nth-child(n + 5) { display: none; }
   .hv-intro { padding: 88px 0 72px; }
   .hv-state { font-size: 28px; line-height: 1.22; margin-top: 18px; }
   .hv-facts { margin-top: 44px; grid-template-columns: 1fr; gap: 10px; }

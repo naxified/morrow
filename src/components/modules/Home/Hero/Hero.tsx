@@ -3,16 +3,15 @@
 import Link from "next/link";
 import { ArrowIn } from "@/components/shared/ArrowIn";
 import { CountUp } from "@/components/shared/Motion/CountUp";
-import { RiseTitle } from "@/components/shared/Motion/RiseTitle";
 import { Icon } from "@/components/shared/Icon";
+import { RiseTitle } from "@/components/shared/Motion/RiseTitle";
 import { CupSteam } from "./CupSteam";
-import { useStoreUI } from "@/components/modules/Store/StoreUI";
+import { HeroBeans } from "./HeroBeans";
 import { MEDIA } from "@/data/media";
 import { PRODUCT_BY_ID } from "@/data/products";
 import { money } from "@/lib/money";
 
 export function Hero() {
-  const { add } = useStoreUI();
   const db = PRODUCT_BY_ID.daybreak;
 
   return (
@@ -54,28 +53,27 @@ export function Hero() {
             <span>US shipping over $40</span>
           </li>
         </ul>
-        <div className="hv-card">
-          <Link className="hv-card-img" href="/product/daybreak">
+        {/* An info card, not a buy button: the whole card opens the Daybreak page. */}
+        <Link className="hv-card" href="/product/daybreak">
+          <span className="hv-card-img">
             <span className="hv-cup">
               <CupSteam />
-              {/* Photo by Kostas Vourou on Unsplash, background removed */}
-              <img src={MEDIA.cup} alt="A fresh cup of Morrow Daybreak" width={759} height={600} />
+              <img src={MEDIA.cup} alt="A Morrow mug of Daybreak" width={760} height={640} />
             </span>
-          </Link>
-          <div className="hv-card-txt">
+          </span>
+          <span className="hv-card-txt">
             <span className="k">No. 01 · House blend</span>
-            <Link className="n" href="/product/daybreak">
-              Daybreak
-            </Link>
+            <span className="n">Daybreak</span>
             <span className="d">Milk chocolate, toffee, orange</span>
-          </div>
-          <div className="hv-card-buy">
+          </span>
+          <span className="hv-card-go">
             <span className="pr">{money(db.price)}</span>
-            <button className="hv-plus" data-magnet aria-label="Add Daybreak to cart" onClick={(e) => add("daybreak", undefined, e.currentTarget.closest(".hv-card")?.querySelector(".hv-cup img"))}>
-              <Icon name="plus" />
-            </button>
-          </div>
-        </div>
+            <span className="go">
+              Shop <Icon name="arrowRight" small />
+            </span>
+          </span>
+          <HeroBeans />
+        </Link>
       </div>
     </section>
   );
