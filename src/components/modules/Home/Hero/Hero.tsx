@@ -7,6 +7,7 @@ import { Icon } from "@/components/shared/Icon";
 import { RiseTitle } from "@/components/shared/Motion/RiseTitle";
 import { MEDIA } from "@/data/media";
 import { CupSteam } from "./CupSteam";
+import { CupVariantPreview } from "./CupVariantPreview";
 import { PRODUCT_BY_ID } from "@/data/products";
 import { money } from "@/lib/money";
 
@@ -56,7 +57,7 @@ export function Hero() {
           <span className="hv-card-img">
             <span className="hv-cup">
               <CupSteam />
-              <img src={MEDIA.cup} alt="A cream Morrow cup of milky Daybreak coffee on its saucer" width={880} height={554} />
+              <CupVariantPreview alt="A Morrow cup of milky Daybreak coffee on its saucer" />
             </span>
           </span>
           <span className="hv-card-txt">
