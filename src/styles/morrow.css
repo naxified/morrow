@@ -508,7 +508,6 @@
 .conf b { display: block; font-size: 14.5px; }
 .conf p > span { color: var(--ink-3); font-size: 13.5px; }
 .conf .pay-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 20px; border-top: 1px solid var(--line); font-size: 13px; color: var(--ink-3); }
-.conf .pay span { background: var(--soft); color: var(--ink); }
 .acc { margin-top: 28px; border-top: 1px solid var(--line); }
 .acc-item { border-bottom: 1px solid var(--line); }
 .acc-btn { width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 20px 0; font-size: 16px; font-weight: 700; text-align: left; }
