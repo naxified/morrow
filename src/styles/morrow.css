@@ -1561,3 +1561,25 @@
   .ftr-note { border-radius: 0 0 24px 24px; }
 }
 
+/* =========================================================
+   HOME v6 (hv-)
+   ========================================================= */
+.hv-eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 500; color: var(--ink-2); }
+.hv-eyebrow .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); flex: none; }
+.hv-eyebrow.light { color: rgba(255, 255, 255, .78); }
+.hv-eyebrow.light .dot { background: var(--peach); }
+.hv-h2 { margin-top: 18px; font-size: 72px; line-height: 1; letter-spacing: -.045em; font-weight: 600; }
+.hv-h2 em { color: var(--accent); }
+.hv-lead { margin-top: 22px; font-size: 18px; line-height: 1.6; color: var(--ink-2); max-width: 46ch; }
+.hv-sec { padding: 128px 0; }
+.hv-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; margin-bottom: 48px; }
+.hv-head .hv-lead { margin-top: 0; max-width: 40ch; font-size: 16px; }
+.hv-box { position: relative; overflow: hidden; border-radius: 36px; }
+.hv-meet, .hv-roast, .hv-guji, .hv-subw, .hv-newsw { padding: 0 var(--frame); }
+.hv-roast + .hv-guji, .hv-subw, .hv-newsw { margin-top: var(--frame); }
+.hv-box .hv-h2 em, .hv-hero em { color: var(--peach); }
+.hv-meet-box .hv-h2 em { color: var(--accent); }
+.hv-box .mute { color: rgba(255, 255, 255, .5); }
+.hv-meet-box .mute, .hv-sub-box .mute { color: var(--ink-3); }
+.hv-sub-box .hv-h2 em { color: var(--accent); }
+
