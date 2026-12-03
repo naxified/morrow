@@ -43,7 +43,7 @@ export function usePurchase(p: Product) {
     addLabel: added ? "Added to cart" : `${sub ? "Subscribe" : "Add to cart"} · ${money2(total)}`,
     /** "12 oz · Whole bean · Every 2 weeks" for the sticky bar */
     summary: size.label + (isBean ? ` · ${grind}` : "") + (sub ? ` · Every ${freq} weeks` : ""),
-    addToCart: () => ui.add(p.id, { sizeId: size.id, qty, sub: sub ? freq : 0, grind: isBean ? grind : undefined }),
+    addToCart: () => ui.add(p.id, { sizeId: size.id, qty, sub: sub ? freq : 0, grind: isBean ? grind : undefined }, document.querySelector(".main-img img")),
     /** Adds the pick without opening the drawer and goes straight to checkout. */
     buyNow: () => {
       cartStore.add(p.id, { sizeId: size.id, qty, sub: sub ? freq : 0, grind: isBean ? grind : undefined });

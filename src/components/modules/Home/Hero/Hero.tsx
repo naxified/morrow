@@ -105,7 +105,7 @@ export function Hero() {
           </div>
           <div className="hv-card-buy">
             <span className="pr">{money(db.price)}</span>
-            <button className="hv-plus" data-magnet aria-label="Add Daybreak to cart" onClick={() => add("daybreak")}>
+            <button className="hv-plus" data-magnet aria-label="Add Daybreak to cart" onClick={(e) => add("daybreak", undefined, e.currentTarget.closest(".hv-card")?.querySelector(".hv-card-img img"))}>
               <Icon name="plus" />
             </button>
           </div>

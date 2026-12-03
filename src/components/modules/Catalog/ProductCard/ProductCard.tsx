@@ -52,7 +52,7 @@ export function ProductCard({ p }: { p: Product }) {
             {p.rating.toFixed(1)} ({p.reviews})
           </span>
         </div>
-        <button className={added ? "jc-add done" : "jc-add"} onClick={() => ui.add(p.id)}>
+        <button className={added ? "jc-add done" : "jc-add"} onClick={(e) => ui.add(p.id, undefined, e.currentTarget.closest(".jc")?.querySelector(".jc-bag"))}>
           {added ? "Added to cart" : `Add to cart · ${money(p.price)}`}
         </button>
       </div>

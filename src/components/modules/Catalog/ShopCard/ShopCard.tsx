@@ -50,7 +50,7 @@ export function ShopCard({ p }: { p: Product }) {
             {p.rating.toFixed(1)} ({p.reviews})
           </span>
         </div>
-        <button className={added ? "add done" : "add"} onClick={() => ui.add(p.id)}>
+        <button className={added ? "add done" : "add"} onClick={(e) => ui.add(p.id, undefined, e.currentTarget.closest(".card")?.querySelector(".card-media img.main"))}>
           {added ? "Added to cart" : `Add to cart · ${money(p.price)}`}
         </button>
       </div>

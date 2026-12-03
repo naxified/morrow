@@ -61,7 +61,7 @@ export function Header() {
             <Icon name="heart" />
             {wishCount > 0 && <span className="badge-n ink">{wishCount}</span>}
           </button>
-          <button className="icon-btn" aria-label={`Cart, ${count} ${count === 1 ? "item" : "items"}`} onClick={() => ui.openDrawer("cart")}>
+          <button className="icon-btn" data-cart-target aria-label={`Cart, ${count} ${count === 1 ? "item" : "items"}`} onClick={() => ui.openDrawer("cart")}>
             <Icon name="bag" />
             {count > 0 && (
               <span className="badge-n pop" key={bump}>

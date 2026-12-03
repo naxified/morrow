@@ -130,3 +130,12 @@
     27%, 100% { opacity: 0; transform: translateY(-70%) rotateX(70deg); }
   }
 }
+
+/* ---------- add to cart: the bag flies into the header cart, which takes a little knock ---------- */
+.fly { position: fixed; z-index: 120; pointer-events: none; will-change: transform; }
+.fly img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 14px 18px rgba(0, 0, 0, .25)); will-change: transform; }
+@media (prefers-reduced-motion: no-preference) {
+  .cart-hit .ic { animation: moKnock .55s var(--mo-ease); }
+  @keyframes moKnock { 0% { transform: none; } 30% { transform: translateY(3px) scale(1.2, .82); } 60% { transform: translateY(-3px) rotate(-8deg); } 100% { transform: none; } }
+  .cart-hit .badge-n { animation: pop .5s var(--ease); }
+}

@@ -82,7 +82,7 @@ export function MeetDaybreak() {
               {money(db.price)}
               <small>12 oz · whole bean or ground</small>
             </span>
-            <button className="btn btn-ink btn-ar" onClick={() => add("daybreak")}>
+            <button className="btn btn-ink btn-ar" onClick={() => add("daybreak", undefined, document.querySelector(".hv-meet .hv-bag"))}>
               Add to cart <ArrowIn />
             </button>
             <a className="link" href="#subscribe">

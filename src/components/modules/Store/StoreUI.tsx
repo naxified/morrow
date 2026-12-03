@@ -3,6 +3,7 @@
 import { createContext, useCallback, useContext, useMemo, useRef, useState, type ReactNode } from "react";
 import type { AddOptions } from "@/types/cart.types";
 import { PRODUCT_BY_ID } from "@/data/products";
+import { flyToCart } from "@/components/shared/Motion/flyToCart";
 import { cartStore } from "./cartStore";
 
 export type DrawerTab = "cart" | "wish";
@@ -19,7 +20,8 @@ interface StoreUI {
   say: (text: string) => void;
   /** Product id that was just added, so its button can say "Added" */
   added: string;
-  add: (id: string, opts?: AddOptions) => void;
+  /** Adds to the cart. Pass the product image the visitor clicked from and it flies into the cart first. */
+  add: (id: string, opts?: AddOptions, from?: Element | null) => void;
   toggleWish: (id: string) => void;
 }
 
@@ -40,12 +42,15 @@ export function StoreUIProvider({ children }: { children: ReactNode }) {
     toastTimer.current = setTimeout(() => setToast(null), 2600);
   }, []);
 
-  const add = useCallback((id: string, opts?: AddOptions) => {
+  const add = useCallback((id: string, opts?: AddOptions, from?: Element | null) => {
     cartStore.add(id, opts);
     clearTimeout(addedTimer.current);
     setAdded(id);
     addedTimer.current = setTimeout(() => setAdded(""), 1600);
-    setDrawer("cart");
+    // When a bag flies to the cart, open the drawer as it lands so the drawer does not cover its flight.
+    const flight = flyToCart(from);
+    if (flight) setTimeout(() => setDrawer("cart"), flight + 120);
+    else setDrawer("cart");
   }, []);
 
   const toggleWish = useCallback(
