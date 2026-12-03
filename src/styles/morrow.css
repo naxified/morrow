@@ -1506,7 +1506,7 @@
 .m { --acc-a: var(--accent); --acc-b: color-mix(in srgb, var(--accent) 62%, var(--peach)); }
 .hv-hero, .hv-box, .pf-cap, .pf-promise, .m .hero, .cta-band { --acc-a: var(--peach); --acc-b: #fff; }
 .hv-meet-box, .hv-sub-box { --acc-a: var(--accent); --acc-b: color-mix(in srgb, var(--accent) 62%, var(--peach)); }
-.m :is(h1, h2, h3, .h1, .h2, .dx) em, .hv-state em, .statement em, .pf-cap > b em, .pf-promise > b em,
+.m :is(h1, h2, h3, .h1, .h2, .dx) em, .hv-state em, .statement em, .pf-cap > b em, .pf-promise > b em, .dg-us em,
 .m em :is(.ink-w, .rot-w) {
   font: inherit; font-style: normal; color: var(--acc-a);
   background-image: linear-gradient(100deg, var(--acc-a) 8%, var(--acc-b) 96%);
@@ -1872,48 +1872,48 @@
 .pf-val { font-size: 15px; font-weight: 600; text-align: right; white-space: nowrap; }
 .pf-row.us .pf-val { color: var(--accent); }
 
-/* Days from roast: split axis (days 0 to 30 wide, then a break, then months 1 to 9 squeezed) */
-.fc { --fc-lab: 170px; --fc-val: 120px; position: relative; margin-top: auto; padding-top: 40px; display: grid; grid-template-columns: var(--fc-lab) minmax(0, 1fr) var(--fc-val); align-items: center; gap: 24px 18px; }
-.fc-lab { font-size: 14.5px; color: var(--ink-2); }
-.fc-lab.us { font-weight: 600; color: var(--ink); }
-.fc-val { font-size: 15px; font-weight: 600; text-align: right; white-space: nowrap; }
-.fc-val.us { color: var(--accent); }
-.fc-track { position: relative; height: 16px; }
-.fc-seg { position: absolute; top: 0; bottom: 0; border-radius: 999px; background: #E3E3E6; }
-.fc-break { position: absolute; top: 50%; height: 2px; margin-top: -1px; background: repeating-linear-gradient(90deg, #C9C9CD 0 3px, transparent 3px 6px); }
-.fc-bar { position: absolute; top: 0; bottom: 0; z-index: 2; border-radius: 999px; transform-origin: left center; }
-.fc-bar.us { left: 0; min-width: 16px; background: var(--accent); }
-.fc-bar.shelf { background: repeating-linear-gradient(135deg, #9E9893 0 5px, #C6C1BD 5px 10px); }
-.fc-dot { position: absolute; top: 50%; z-index: 3; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px #fff, 0 0 0 7px rgba(194, 85, 47, .22); }
-.fc-note { position: absolute; left: 0; bottom: calc(100% + 7px); font-size: 12.5px; font-weight: 600; color: var(--accent-2); white-space: nowrap; }
-.fc-past { position: absolute; right: 0; bottom: calc(100% + 6px); font-size: 11.5px; color: var(--ink-3); white-space: nowrap; }
-.fc-axis { grid-column: 2; position: relative; height: 18px; border-top: 1px dashed rgba(21, 17, 15, .16); }
-.fc-axis span { position: absolute; top: 6px; transform: translateX(-50%); font-size: 12px; color: var(--ink-3); white-space: nowrap; }
-.fc-axis span.first { transform: none; }
-.fc-axis span.last { transform: translateX(-100%); }
-.fc-zig { position: absolute; top: -8px; width: 9px; height: 15px; transform: translateX(-50%) skewX(-22deg); border-left: 1.5px solid var(--ink-3); border-right: 1.5px solid var(--ink-3); background: var(--soft); }
+/* Days from roast: one dot per day for nine months, a row per month. Morrow's three days are rust, the
+   supermarket shelf months (6 to 9) are filled grey, everything between stays pale. */
+.dg { --dot: 7px; --cols: 30; --row: 16.5px; margin-top: auto; display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 0 30px; align-items: end; }
+.dg-stats { display: flex; flex-direction: column; justify-content: space-between; align-self: stretch; padding: 22px 0 0; }
+.dg-stats p { display: flex; flex-direction: column; }
+.dg-stats b { font-size: 36px; line-height: 1; font-weight: 500; letter-spacing: -.04em; white-space: nowrap; }
+.dg-stats span { margin-top: 6px; font-size: 13.5px; color: var(--ink-3); }
+.dg-shelf b { color: #8F8882; }
+.dg-us em { font: inherit; }
+.dg-note { display: flex; align-items: flex-end; gap: 6px; height: 26px; margin-left: 40px; font-size: 12.5px; font-weight: 600; color: var(--accent-2); }
+.dg-arrow { width: 30px; height: 20px; margin-bottom: -6px; scale: -1 1; fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.dg-grid { display: grid; grid-template-columns: 34px minmax(0, 1fr); margin-top: 4px; }
+.dg-rows { display: grid; grid-auto-rows: var(--row); font-size: 10.5px; line-height: var(--row); color: var(--ink-3); white-space: nowrap; }
+.dg-dots { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); grid-auto-rows: var(--row); }
+.dg-dots i { justify-self: center; align-self: center; width: var(--dot); height: var(--dot); border-radius: 50%; background: rgba(21, 17, 15, .13); }
+.dg-dots i.us { width: 9px; height: 9px; background: var(--accent); box-shadow: 0 0 0 3px rgba(194, 85, 47, .16); }
+.dg-dots i.shelf { background: #A39C96; }
 @media (prefers-reduced-motion: no-preference) {
-  .fc .fc-past { opacity: 0; transition: opacity .9s var(--ease) .35s; }
-  .fc .fc-bar { transform: scaleX(0); transition: transform 1.2s cubic-bezier(.16, .8, .2, 1); }
-  .fc .fc-bar.shelf { transition-delay: .2s; }
-  .fc .fc-dot { transform: scale(0); transition: transform .55s cubic-bezier(.34, 1.56, .64, 1) .8s; }
-  .fc .fc-note { opacity: 0; transform: translateY(6px); transition: opacity .6s var(--ease) 1.05s, transform .6s var(--ease) 1.05s; }
-  .fc.on .fc-past, .fc.on .fc-note { opacity: 1; }
-  .fc.on .fc-bar, .fc.on .fc-dot { transform: none; }
-  .fc.on .fc-note { transform: none; }
+  /* the dots ripple in day by day, Morrow's three pop in rust, then the shelf months fill grey */
+  .dg .dg-dots i { opacity: 0; scale: .3; transition: opacity .35s var(--ease) calc(var(--d) * 3ms), scale .35s var(--ease) calc(var(--d) * 3ms); }
+  .dg.on .dg-dots i { opacity: 1; scale: 1; }
+  .dg .dg-dots i.us { transition: opacity .3s ease calc(1s + var(--d) * 110ms), scale .55s cubic-bezier(.34, 1.7, .64, 1) calc(1s + var(--d) * 110ms); }
+  .dg .dg-dots i.shelf { background: rgba(21, 17, 15, .13); transition: opacity .35s var(--ease) calc(var(--d) * 3ms), scale .35s var(--ease) calc(var(--d) * 3ms), background-color .4s ease calc(1.5s + (var(--d) - 180) * 6ms); }
+  .dg.on .dg-dots i.shelf { background: #A39C96; }
+  .dg .dg-note, .dg .dg-shelf { opacity: 0; transition: opacity .6s var(--ease) 1.35s; }
+  .dg .dg-shelf { transition-delay: 2s; }
+  .dg.on .dg-note, .dg.on .dg-shelf { opacity: 1; }
 }
+@media (max-width: 1180px) {
+  .dg { --row: 13px; grid-template-columns: 170px minmax(0, 1fr); gap: 0 26px; }
+}
+/* phones: the two numbers side by side on top, then two rows per month */
 @media (max-width: 860px) {
-  .fc { grid-template-columns: minmax(0, 1fr) auto; gap: 8px 12px; padding-top: 6px; }
-  .fc .r1 { grid-row: 1; } .fc .r2 { grid-row: 3; }
-  .fc-track.r1 { grid-row: 2; } .fc-track.r2 { grid-row: 4; }
-  .fc-track { grid-column: 1 / -1; margin-bottom: 14px; }
-  .fc-axis { grid-column: 1 / -1; grid-row: 5; }
-  .fc-axis span.wide { display: none; }
-  .fc-note { font-size: 11.5px; bottom: auto; top: calc(100% + 7px); }
-  .fc-track.r1 { margin-bottom: 34px; }
-  .fc-past { display: none; }
+  .dg { --cols: 15; --dot: 7px; grid-template-columns: minmax(0, 1fr); margin-top: 22px; }
+  .dg-stats { flex-direction: row; gap: 18px; padding: 0 0 8px; }
+  .dg-stats p { flex: 1; }
+  .dg-stats b { font-size: 30px; }
+  .dg-stats span { font-size: 12.5px; }
+  .dg { --row: 15px; }
+  .dg-rows { grid-auto-rows: 30px; line-height: 15px; }
 }
-.pf-foot { margin-top: 22px; font-size: 13px; color: var(--ink-3); }
+.pf-cap-s { font-size: 13px; color: var(--ink-3); }
 
 .pf-farm .pf-cap { bottom: 28px; }
 .pf-num { font-size: 76px !important; line-height: .9 !important; letter-spacing: -.05em !important; }

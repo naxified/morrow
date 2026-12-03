@@ -1,46 +1,27 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef, type CSSProperties } from "react";
 
 /*
- * A split timeline: the first 30 days get most of the width so the first weeks are readable,
- * then the axis breaks and months one to nine are squeezed into the rest.
+ * Days from roast to your cup, one dot per day: nine months laid out like a calendar, a row per month
+ * (two rows per month on phones). Morrow's bag is in your cup by day 3; a typical supermarket bag
+ * has been on the shelf from month 6 to month 9. On the way into view the dots ripple in, Morrow's
+ * three days pop, then the shelf months fill in.
  */
-const DAY_SPAN = 58; // % of the track for days 0 to 30
-const MONTH_FROM = 62; // % where month 1 starts, after the break
+const DAYS = 270;
+const MORROW = 3;
+const SHELF_FROM = 180;
 
-const atDay = (d: number) => (d / 30) * DAY_SPAN;
-const atMonth = (m: number) => MONTH_FROM + ((m - 1) / 8) * (100 - MONTH_FROM);
-const pct = (n: number) => `${n.toFixed(2)}%`;
-
-const SHELF = { from: atMonth(6), to: atMonth(9) };
-
-const TICKS = [
-  { at: 0, label: "Roast" },
-  { at: atDay(7), label: "7d", wide: true },
-  { at: atDay(14), label: "14d" },
-  { at: atDay(30), label: "30d" },
-  { at: atMonth(3), label: "3 mo" },
-  { at: atMonth(6), label: "6 mo", wide: true },
-  { at: atMonth(9), label: "9 mo" },
-];
-
-function Track({ row, children }: { row: string; children: ReactNode }) {
-  return (
-    <div className={`fc-track ${row}`}>
-      <span className="fc-seg" style={{ left: 0, width: pct(DAY_SPAN) }} />
-      <span className="fc-break" style={{ left: pct(DAY_SPAN), width: pct(MONTH_FROM - DAY_SPAN) }} />
-      <span className="fc-seg" style={{ left: pct(MONTH_FROM), right: 0 }} />
-      {children}
-    </div>
-  );
+function kind(day: number) {
+  if (day < MORROW) return "us";
+  if (day >= SHELF_FROM) return "shelf";
+  return "";
 }
 
 export function FreshChart() {
   const ref = useRef<HTMLDivElement>(null);
 
-  // Play the build-up once, when the chart is mostly in view. The class is set on the node directly
-  // so the chart never re-renders for an animation flag.
+  // Play once, when the chart is mostly in view; reduced motion shows it finished straight away.
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
@@ -61,39 +42,45 @@ export function FreshChart() {
     return () => io.disconnect();
   }, []);
 
-  const morrowEnd = atDay(3);
-
   return (
-    <div
-      ref={ref}
-      className="fc"
-      role="img"
-      aria-label="Morrow coffee arrives 3 days after roasting and stays fresh for weeks. A typical supermarket bag is 6 to 9 months past roasting."
-    >
-      <span className="fc-lab us r1">Morrow</span>
-      <Track row="r1">
-        <span className="fc-bar us" style={{ width: pct(morrowEnd) }} />
-        <span className="fc-dot" style={{ left: pct(morrowEnd) }} />
-        <span className="fc-note">Arrives in 3 days, fresh for weeks</span>
-      </Track>
-      <b className="fc-val us r1">3 days</b>
+    <div ref={ref} className="dg">
+      <div className="dg-stats">
+        <p className="dg-us">
+          <b>
+            <em>3 days</em>
+          </b>
+          <span>Morrow, in your cup</span>
+        </p>
+        <p className="dg-shelf">
+          <b>6–9 months</b>
+          <span>Supermarket shelf</span>
+        </p>
+      </div>
 
-      <span className="fc-lab r2">Typical supermarket bag</span>
-      <Track row="r2">
-        <span className="fc-bar shelf" style={{ left: pct(SHELF.from), width: pct(SHELF.to - SHELF.from) }} />
-        <span className="fc-past">
-          Past peak
-        </span>
-      </Track>
-      <b className="fc-val r2">6 to 9 months</b>
-
-      <div className="fc-axis" aria-hidden="true">
-        {TICKS.map((t, i) => (
-          <span key={t.label} className={[i === 0 && "first", i === TICKS.length - 1 && "last", "wide" in t && "wide"].filter(Boolean).join(" ")} style={{ left: pct(t.at) }}>
-            {t.label}
-          </span>
-        ))}
-        <i className="fc-zig" style={{ left: pct((DAY_SPAN + MONTH_FROM) / 2) }} />
+      <div className="dg-plot">
+        <p className="dg-note" aria-hidden="true">
+          <svg viewBox="0 0 34 22" className="dg-arrow">
+            <path d="M31 3c-9 1-17 4-22 11" />
+            <path d="M6 9.5 8.6 15l5.6-1.6" />
+          </svg>
+          Morrow · in your cup by day 3
+        </p>
+        <div className="dg-grid">
+          <ol className="dg-rows" aria-hidden="true">
+            {Array.from({ length: 9 }, (_, m) => (
+              <li key={m}>Mo {m + 1}</li>
+            ))}
+          </ol>
+          <div
+          className="dg-dots"
+          role="img"
+          aria-label="Nine months of days, one dot each. Morrow coffee is in your cup by day 3; a typical supermarket bag is 6 to 9 months past roasting."
+        >
+          {Array.from({ length: DAYS }, (_, d) => (
+            <i key={d} className={kind(d)} style={{ "--d": d } as CSSProperties} />
+          ))}
+          </div>
+        </div>
       </div>
     </div>
   );

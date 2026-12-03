@@ -47,9 +47,9 @@ export function Intro() {
               <b>
                 Days from roast <span className="mute">to your cup</span>
               </b>
+              <span className="pf-cap-s">Every dot is one day after roasting. Shelf ages are typical estimates.</span>
             </div>
             <FreshChart />
-            <p className="pf-foot">Your bag arrives days after roasting, while the coffee tastes its best. Typical shelf age is an estimate for this concept.</p>
           </li>
           <li className="pf-farm">
             <div className="pf-ph hx-pz">
