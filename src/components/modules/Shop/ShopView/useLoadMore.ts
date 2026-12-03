@@ -18,16 +18,16 @@ export function useLoadMore(resetKey: string) {
     setShown(PAGE);
   }
 
+  const busy = useRef(false);
   const loadMore = useCallback(() => {
-    setLoading((busy) => {
-      if (busy) return busy;
-      clearTimeout(timer.current);
-      timer.current = setTimeout(() => {
-        setShown((n) => n + STEP);
-        setLoading(false);
-      }, 700);
-      return true;
-    });
+    if (busy.current) return;
+    busy.current = true;
+    setLoading(true);
+    timer.current = setTimeout(() => {
+      busy.current = false;
+      setShown((n) => n + STEP);
+      setLoading(false);
+    }, 700);
   }, []);
 
   useEffect(() => () => clearTimeout(timer.current), []);
