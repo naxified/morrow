@@ -1,26 +1,61 @@
 @import "tailwindcss";
 
+/*
+ * Morrow Coffee Roasters design tokens.
+ * A white store where all the colour comes from the coffee. Components use these tokens only, never raw hex.
+ */
+@theme {
+  /* surfaces */
+  --color-paper: #ffffff;
+  --color-tile: #f3f3f4;
+  --color-dark: #16161c;
+  --color-roast: #1c130f;
+  --color-roast-2: #2a1d17;
+
+  /* text */
+  --color-ink: #15110f;
+  --color-ink-2: #4b4541;
+  --color-ink-3: #8a837e;
+  --color-line: rgb(21 17 15 / 0.1);
+
+  /* brand */
+  --color-accent: #c2552f;
+  --color-accent-2: #a8461f;
+  --color-peach: #f2b48c;
+  --color-sun: #ffb547;
+  --color-ok: #1f6e52;
+
+  /* radii */
+  --radius-sm: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --radius-box: 36px;
+
+  /* layout */
+  --container-wrap: 1440px;
+  --spacing-frame: 20px;
+
+  /* motion */
+  --ease-brand: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --gut: 56px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+@media (max-width: 1180px) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --gut: 32px;
+  }
+}
+
+@media (max-width: 860px) {
+  :root {
+    --gut: 20px;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-paper);
+  color: var(--color-ink);
 }
