@@ -305,6 +305,31 @@ body:has(.sticky-buy.on) .to-top { bottom: 104px; }
   .tb-bn { width: calc(var(--w) * 1.25); }
 }
 
+/* ---------- hero cup steam: soft wisps curl up off the cup, drift and fade, each on its own clock ---------- */
+.cup-steam { position: absolute; left: 51%; bottom: 95%; width: 96px; height: 170px; translate: -50% 0; pointer-events: none; }
+.cup-steam .wisp { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; stroke-width: 11; stroke-linecap: round; opacity: 0; transform-origin: 50% 100%; }
+/* still frame for reduced motion: one faint wisp */
+.cup-steam .wisp:first-child { opacity: .4; }
+@media (prefers-reduced-motion: no-preference) {
+  .cup-steam .wisp { will-change: transform, opacity; animation: moWisp 5.6s cubic-bezier(.37, 0, .63, 1) infinite both; }
+  .cup-steam .wisp:nth-child(1) { --sx: -6px; --ex: 10px; --rt: 5deg; animation-delay: -.4s; }
+  .cup-steam .wisp:nth-child(2) { --sx: 8px; --ex: -12px; --rt: -6deg; left: -18px; animation-delay: -1.8s; animation-duration: 6.2s; }
+  .cup-steam .wisp:nth-child(3) { --sx: -2px; --ex: 14px; --rt: 4deg; left: 18px; animation-delay: -3.3s; animation-duration: 5.2s; }
+  .cup-steam .wisp:nth-child(4) { --sx: 4px; --ex: -8px; --rt: -3deg; left: 2px; animation-delay: -4.6s; animation-duration: 6.6s; }
+  .cup-steam.off .wisp { animation-play-state: paused; }
+  @keyframes moWisp {
+    0% { opacity: 0; transform: translate(var(--sx), 34px) scale(.7, .55); }
+    22% { opacity: .75; }
+    55% { opacity: .45; transform: translate(calc((var(--sx) + var(--ex)) / 2), 2px) scale(1, .95) rotate(calc(var(--rt) * -.5)); }
+    100% { opacity: 0; transform: translate(var(--ex), -34px) scale(1.5, 1.15) rotate(var(--rt)); }
+  }
+}
+/* phones get two wisps */
+@media (max-width: 860px) {
+  .cup-steam { width: 60px; height: 112px; }
+  .cup-steam .wisp:nth-child(n + 3) { display: none; }
+}
+
 /* ---------- Ethiopia Guji: the panel opens from a card to full width, and a few beans drift through it ---------- */
 .gj-beans { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: clip; }
 .hv-guji-box { position: relative; }

@@ -48,9 +48,9 @@ export const MEDIA = {
   "steam-mug": "/images/media/steam-mug.jpg",
   "roaster-scoop": "/images/media/roaster-scoop.jpg",
   "ppl-bed": "/images/media/ppl-bed.jpg",
-  // cup: Marissa Hebert (@mhcreative), https://unsplash.com/photos/a-cup-of-coffee-on-a-table-mcDaMj9GV70
-  // (Unsplash License; cropped, warmed slightly, Morrow mark printed onto the cup)
-  cup: "/images/media/cup-photo.webp",
+  // cup: Mike Kenneally (@asthetik), https://unsplash.com/photos/white-ceramic-mug-and-saucer-with-coffee-beans-on-brown-textile-tNALoIZhqVM
+  // (Unsplash License; cup, saucer and its beans cut out, Morrow mark printed onto the cup)
+  cup: "/images/media/cup-saucer.webp",
 } as const;
 
 export type MediaKey = keyof typeof MEDIA;
