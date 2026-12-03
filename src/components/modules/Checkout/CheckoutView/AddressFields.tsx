@@ -35,7 +35,7 @@ export function AddressFields({ form, invalid, set }: Props) {
       <div className="co-card">
         <h3>Contact</h3>
         <div className="form">{field("email", "Email address", "email", "email")}</div>
-        <p className="co-note">We send your receipt and tracking link here.</p>
+        <p className="co-note">You will use this email with your order number to track it.</p>
       </div>
       <div className="co-card">
         <h3>Shipping address</h3>
