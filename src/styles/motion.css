@@ -31,3 +31,33 @@
   .mo-img:not(.mo-in) { clip-path: inset(10% 7% 10% 7% round 28px); transform: scale(.985); }
   .mo-img.mo-in { clip-path: inset(0 0 0 0 round 0); }
 }
+
+/* ---------- scroll-driven scenes (browsers with scroll timelines; others simply skip them) ---------- */
+@supports (animation-timeline: view()) {
+  /* view() follows the nearest scroll container, and overflow: hidden makes one. These rounded frames only need
+     to clip, so clip without becoming a scroller; the parallax inside them then tracks the page as intended. */
+  .hv-box, .hx-pz, .pf-ph, .hx-tile, .hv-proof > li, .hv-roast-media { overflow: clip; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* Meet Daybreak: the bag rises out of the bean pile and turns as the section scrolls past */
+    .hv-meet .hv-par { animation: moBagRise linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
+    @keyframes moBagRise {
+      0% { transform: translateY(120px) rotate(-11deg) scale(.9); }
+      45% { transform: translateY(0) rotate(-2deg) scale(1); }
+      100% { transform: translateY(-80px) rotate(7deg) scale(1.04); }
+    }
+
+    /* Roasted on Tuesday: each day's rule draws across and its label slides in, one day after another */
+    .hv-roast .hx-days li { position: relative; border-top-color: transparent; view-timeline-name: --day; }
+    .hv-roast .hx-days li::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 1px; background: rgba(255, 255, 255, .42); transform-origin: left; animation: moDraw linear both; animation-timeline: --day; animation-range: entry 5% cover 45%; }
+    .hv-roast .hx-days li > span { animation: moDay linear both; animation-timeline: --day; animation-range: entry 15% cover 45%; }
+    @keyframes moDraw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    @keyframes moDay { from { opacity: 0; transform: translateX(-22px); } to { opacity: 1; transform: none; } }
+  }
+}
+@media (max-width: 860px) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .hv-meet .hv-par { animation-name: moBagRiseSm; }
+    @keyframes moBagRiseSm { from { transform: translateY(60px) rotate(-6deg); } to { transform: translateY(-40px) rotate(4deg); } }
+  }
+}
