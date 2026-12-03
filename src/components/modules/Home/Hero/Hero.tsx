@@ -5,8 +5,6 @@ import { ArrowIn } from "@/components/shared/ArrowIn";
 import { CountUp } from "@/components/shared/Motion/CountUp";
 import { Icon } from "@/components/shared/Icon";
 import { RiseTitle } from "@/components/shared/Motion/RiseTitle";
-import { CupSteam } from "./CupSteam";
-import { HeroBeans } from "./HeroBeans";
 import { MEDIA } from "@/data/media";
 import { PRODUCT_BY_ID } from "@/data/products";
 import { money } from "@/lib/money";
@@ -56,10 +54,7 @@ export function Hero() {
         {/* An info card, not a buy button: the whole card opens the Daybreak page. */}
         <Link className="hv-card" href="/product/daybreak">
           <span className="hv-card-img">
-            <span className="hv-cup">
-              <CupSteam />
-              <img src={MEDIA.cup} alt="A Morrow mug of Daybreak" width={760} height={640} />
-            </span>
+            <img src={MEDIA.cup} alt="A Morrow cup of Daybreak with roasted beans scattered around it" width={480} height={480} />
           </span>
           <span className="hv-card-txt">
             <span className="k">No. 01 · House blend</span>
@@ -72,7 +67,6 @@ export function Hero() {
               Shop <Icon name="arrowRight" small />
             </span>
           </span>
-          <HeroBeans />
         </Link>
       </div>
     </section>

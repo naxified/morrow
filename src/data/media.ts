@@ -48,9 +48,9 @@ export const MEDIA = {
   "steam-mug": "/images/media/steam-mug.jpg",
   "roaster-scoop": "/images/media/roaster-scoop.jpg",
   "ppl-bed": "/images/media/ppl-bed.jpg",
-  // cup: Bec R. (@pixelcolours), https://unsplash.com/photos/a-white-coffee-mug-sitting-on-top-of-a-table-6TjDbd5PNTU
-  // (Unsplash License; background removed, flipped, Morrow mark and band printed on)
-  cup: "/images/media/cup-morrow.webp",
+  // cup: Marissa Hebert (@mhcreative), https://unsplash.com/photos/a-cup-of-coffee-on-a-table-mcDaMj9GV70
+  // (Unsplash License; cropped, warmed slightly, Morrow mark printed onto the cup)
+  cup: "/images/media/cup-photo.webp",
   // a faint sprinkle of ground coffee behind the Daybreak bag (generated, dark grains on white for a multiply blend)
   "grounds-800": "/images/media/grounds-800.webp",
   "grounds-1400": "/images/media/grounds-1400.webp",
