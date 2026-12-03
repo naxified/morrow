@@ -883,6 +883,7 @@
 }
 
 /* ---------- audit polish (v1) ---------- */
+.m { overflow-x: clip; }
 /* older Safari has no overflow: clip; there the body hides any stray sideways overflow instead */
 @supports not (overflow: clip) { html, body { overflow-x: hidden; } }
 .m :is(h1, h2, h3, .h1, .h2, .dx) { text-wrap: balance; }
@@ -1517,6 +1518,15 @@
 /* words that animate on their own carry the gradient themselves, so their fades and slides still show */
 .m em:has(.ink-w, .rot-w) { background-image: none; }
 .mute { color: var(--ink-3); }
+/* Inputs that sit inside a pill (newsletter, search): the pill shows focus as a whole instead of the input
+   drawing its own box. The ring follows keyboard focus only, so it stays clearly visible for keyboard users. */
+.m :is(.hx-form, .search-bar) { transition: box-shadow .25s var(--ease), background-color .25s var(--ease); }
+.m :is(.hx-form, .search-bar) input:focus-visible { outline: 0; }
+.m .hx-form:has(input:focus-visible) { background: rgba(255, 255, 255, .16); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .55), 0 0 0 3px rgba(242, 180, 140, .35); }
+.m .search-bar:has(input:focus-visible) { box-shadow: inset 0 0 0 1px rgba(21, 17, 15, .18), 0 0 0 3px rgba(194, 85, 47, .22); }
+/* browser autofill keeps the pill's own background and text colour instead of painting a yellow or white box */
+.m :is(.hx-form, .search-bar, .ct-field, .form, .code-row) input:-webkit-autofill { -webkit-text-fill-color: currentColor; caret-color: currentColor; transition: background-color 9999s 0s; }
+.m .hx-form input:-webkit-autofill { -webkit-text-fill-color: #fff; -webkit-box-shadow: 0 0 0 40px transparent inset; }
 
 /* buttons */
 .btn { height: 52px; padding: 0 26px; border-radius: 999px; font-size: 15px; font-weight: 600; letter-spacing: -.005em; gap: 10px; }
@@ -1664,8 +1674,6 @@
 .hv-glow { position: absolute; left: 50%; top: 50%; width: 640px; height: 640px; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(circle, rgba(255, 255, 255, .92) 0%, rgba(255, 255, 255, .32) 42%, rgba(255, 255, 255, 0) 68%); }
 .hv-slot { position: relative; height: 500px; aspect-ratio: 771 / 1298; }
 .hv-shadow { position: absolute; left: 50%; top: 95%; width: 88%; height: 8%; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(ellipse at center, rgba(70, 25, 10, .42), rgba(70, 25, 10, 0) 70%); filter: blur(6px); }
-.hv-pile { position: absolute; inset: 0; pointer-events: none; }
-.hv-bn { position: absolute; height: auto; filter: drop-shadow(0 8px 10px rgba(60, 20, 8, .3)); }
 .hv-meet-copy { max-width: 620px; }
 .hv-meet .jx-notes li { border-radius: 20px; background: rgba(255, 255, 255, .62); }
 

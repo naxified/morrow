@@ -245,20 +245,20 @@ body:has(.sticky-buy.on) .to-top { bottom: 104px; }
   /* 46% on: the bag tips toward the pile as it pours */
   @keyframes tbTilt { 0%, 44% { transform: none; } 66%, 100% { transform: rotate(-10deg); } }
   /* beans: steady sideways drift, a rise then a fall for the arc, and a spin all the way down */
-  @keyframes tbX { from { transform: translateX(0); animation-timing-function: cubic-bezier(.2, .75, .4, 1); } to { transform: translateX(var(--dx)); } }
+  @keyframes tbX { from { transform: translateX(0); animation-timing-function: cubic-bezier(.2, .75, .4, 1); } to { transform: translateX(calc(var(--dx) * var(--spread, 1))); } }
   @keyframes tbY {
     0% { opacity: 0; transform: translateY(0) rotate(0) scale(.5); animation-timing-function: cubic-bezier(.2, .6, .4, 1); }
     8% { opacity: 1; }
     30% { transform: translateY(-8cqh) rotate(calc(var(--r) * .3)) scale(1); animation-timing-function: cubic-bezier(.55, 0, .9, .55); }
-    100% { opacity: 1; transform: translateY(var(--dy)) rotate(var(--r)) scale(1); }
+    100% { opacity: 1; transform: translateY(var(--dy)) rotate(var(--r)) scale(var(--s), calc(var(--s) * var(--f))); }
   }
   @keyframes tbYb {
     0% { opacity: 0; transform: translateY(0) rotate(0) scale(.5); animation-timing-function: cubic-bezier(.2, .6, .4, 1); }
     8% { opacity: 1; }
     28% { transform: translateY(-8cqh) rotate(calc(var(--r) * .3)) scale(1); animation-timing-function: cubic-bezier(.55, 0, .9, .55); }
-    80% { transform: translateY(var(--dy)) rotate(calc(var(--r) * .85)) scale(1); animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
-    90% { transform: translateY(calc(var(--dy) - 4cqh)) rotate(calc(var(--r) * .95)) scale(1); animation-timing-function: cubic-bezier(.6, 0, .9, .5); }
-    100% { opacity: 1; transform: translateY(var(--dy)) rotate(var(--r)) scale(1); }
+    80% { transform: translateY(var(--dy)) rotate(calc(var(--r) * .85)) scale(var(--s), calc(var(--s) * var(--f))); animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
+    90% { transform: translateY(calc(var(--dy) - 4cqh)) rotate(calc(var(--r) * .95)) scale(var(--s), calc(var(--s) * var(--f))); animation-timing-function: cubic-bezier(.6, 0, .9, .5); }
+    100% { opacity: 1; transform: translateY(var(--dy)) rotate(var(--r)) scale(var(--s), calc(var(--s) * var(--f))); }
   }
 }
 /* Browsers without scroll-driven animations: TornBag adds .tb-js and scrubs these paused animations itself */
@@ -287,8 +287,8 @@ body:has(.sticky-buy.on) .to-top { bottom: 104px; }
     .tb-top { animation-name: tbPeel; }
     .tb-mouth { animation-name: tbMouth; }
     .tb-set { animation: jxFloat 6s ease-in-out infinite, tbTilt linear both; animation-timeline: auto, --tear; animation-range: normal, var(--rn) var(--r0) var(--rn) calc(var(--r0) + 100% * var(--rs)); }
-    .tb-bn { animation: tbX linear both; animation-timeline: --tear; animation-range: var(--rn) calc(var(--r0) + (44% + var(--k) * 2.2%) * var(--rs)) var(--rn) calc(var(--r0) + (68% + var(--k) * 1.5%) * var(--rs)); }
-    .tb-bn img { animation: tbY linear both; animation-timeline: --tear; animation-range: var(--rn) calc(var(--r0) + (44% + var(--k) * 2.2%) * var(--rs)) var(--rn) calc(var(--r0) + (68% + var(--k) * 1.5%) * var(--rs)); }
+    .tb-bn { animation: tbX linear both; animation-timeline: --tear; animation-range: var(--rn) calc(var(--r0) + (42% + var(--k) * 1.6%) * var(--rs)) var(--rn) calc(var(--r0) + (60% + var(--k) * 1.2%) * var(--rs)); }
+    .tb-bn img { animation: tbY linear both; animation-timeline: --tear; animation-range: var(--rn) calc(var(--r0) + (42% + var(--k) * 1.6%) * var(--rs)) var(--rn) calc(var(--r0) + (60% + var(--k) * 1.2%) * var(--rs)); }
     .tb-bn.bounce img { animation-name: tbYb; }
 
     /* Wide, tall screens: the section holds still while the bag is opened, so the whole scene plays in view */
@@ -304,7 +304,9 @@ body:has(.sticky-buy.on) .to-top { bottom: 104px; }
 }
 /* phones pour fewer beans */
 @media (max-width: 860px) {
-  .tb-bn:nth-child(n + 11) { display: none; }
+  .tb-bn.tb-more { display: none; }
+  .tb-pour { --spread: .72; }
+  .tb-bn { width: calc(var(--w) * 1.25); }
 }
 
 /* ---------- hero cup steam: soft wisps curl up off the cup, drift and fade, each on its own clock ---------- */

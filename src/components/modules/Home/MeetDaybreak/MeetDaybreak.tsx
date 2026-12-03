@@ -5,7 +5,6 @@ import { Eyebrow } from "@/components/shared/Eyebrow";
 import { useStoreUI } from "@/components/modules/Store/StoreUI";
 import { PRODUCT_BY_ID } from "@/data/products";
 import { money } from "@/lib/money";
-import { BeanPile } from "./BeanPile";
 import { TornBag } from "./TornBag";
 
 // Note swatches are illustration colours for each flavour, like the bag artwork.
@@ -33,7 +32,6 @@ export function MeetDaybreak() {
           <div className="hv-slot hv-par">
             <span className="hv-shadow" aria-hidden="true" />
             <TornBag src={db.images.cutx} alt="A bag of Morrow Daybreak house blend" />
-            <BeanPile />
           </div>
         </div>
         <div className="hv-meet-copy">
