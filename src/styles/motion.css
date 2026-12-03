@@ -293,3 +293,19 @@ body:has(.sticky-buy.on) .to-top { bottom: 104px; }
     @keyframes moWord { from { transform: translateY(70%) rotate(6deg); opacity: 0; } to { transform: none; opacity: 1; } }
   }
 }
+
+/* ---------- menus and drawer: their contents arrive one after another each time they open ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .mega-list a, .mega-card, .mnav > a, .mnav .sub a, .drawer .line { animation: moItem .55s var(--mo-ease) both; }
+  .mega-list a:nth-child(2), .mnav > a:nth-of-type(2), .mnav .sub a:nth-child(2), .drawer .line:nth-child(2) { animation-delay: .04s; }
+  .mega-list a:nth-child(3), .mnav > a:nth-of-type(3), .mnav .sub a:nth-child(3), .drawer .line:nth-child(3) { animation-delay: .08s; }
+  .mega-list a:nth-child(4), .mnav > a:nth-of-type(4), .mnav .sub a:nth-child(4), .drawer .line:nth-child(4) { animation-delay: .12s; }
+  .mega-list a:nth-child(5), .mnav > a:nth-of-type(5), .mnav .sub a:nth-child(5), .drawer .line:nth-child(n + 5) { animation-delay: .16s; }
+  .mega-list a:nth-child(n + 6), .mnav > a:nth-of-type(n + 6), .mnav .sub a:nth-child(n + 6) { animation-delay: .2s; }
+  .mega-card { animation-name: moCardIn; animation-duration: .7s; animation-delay: .1s; }
+  .mega-card + .mega-card { animation-delay: .18s; }
+  .mega-card img { animation: moBagIn .9s .2s var(--mo-ease) both; }
+  @keyframes moItem { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  @keyframes moCardIn { from { opacity: 0; transform: translateY(18px) scale(.97); } to { opacity: 1; transform: none; } }
+  @keyframes moBagIn { from { opacity: 0; translate: 0 40px; } to { opacity: 1; translate: 0 0; } }
+}
