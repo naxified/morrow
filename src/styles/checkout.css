@@ -28,3 +28,9 @@
 .co-tot .save { color: var(--ok); font-weight: 600; }
 .co-tot .grand { font-size: 18px; font-weight: 700; padding-top: 12px; margin-top: 4px; border-top: 1px solid var(--line); }
 
+/* ---------- welcome code ---------- */
+.code-row { display: grid; grid-template-columns: 1fr auto; gap: 10px; margin-top: 14px; }
+.code-row input { width: 100%; height: 52px; border-radius: 12px; border: 1.5px solid var(--line); padding: 0 16px; font-size: 15px; background: #fff; text-transform: uppercase; outline: 0; }
+.code-row input:focus { border-color: var(--ink); }
+.code-ok { font-size: 14px; font-weight: 600; color: var(--ok); margin-top: 8px; }
+
