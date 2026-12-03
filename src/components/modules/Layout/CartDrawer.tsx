@@ -157,6 +157,11 @@ function WishTab() {
           </div>
         );
       })}
+      {wishIds.length > 0 && (
+        <Link className="btn btn-line btn-block mt-6" href="/wishlist" onClick={ui.closeDrawer}>
+          See all saved
+        </Link>
+      )}
     </div>
   );
 }
