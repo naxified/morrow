@@ -1133,3 +1133,109 @@
 .hx-ok span { display: block; margin-top: 6px; font-size: 15px; color: rgba(255, 255, 255, .8); }
 .hx-ok em { font-style: normal; font-weight: 700; color: #fff; letter-spacing: .04em; }
 
+/* scroll-linked motion (play mode / real scrolling) */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .hx-up { animation: hxUp linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+    @keyframes hxUp { from { opacity: 0; transform: translateY(36px); } to { opacity: 1; transform: none; } }
+    .hx-stag > * { animation: hxUp linear both; animation-timeline: view(); }
+    .hx-stag > :nth-child(1) { animation-range: entry 0% entry 70%; }
+    .hx-stag > :nth-child(2) { animation-range: entry 10% entry 80%; }
+    .hx-stag > :nth-child(3) { animation-range: entry 20% entry 90%; }
+    .hx-stag > :nth-child(4) { animation-range: entry 30% entry 100%; }
+    .hx-stag > :nth-child(5) { animation-range: entry 40% entry 100%; }
+    .hx-pz > img { animation: hxPz linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
+    @keyframes hxPz { from { transform: scale(1.14) translateY(-4%); } to { transform: scale(1.02) translateY(4%); } }
+    .hx-reveal { animation: hxClip linear both; animation-timeline: view(); animation-range: entry 0% cover 40%; }
+    .hx-reveal img { animation: hxSettle linear both; animation-timeline: view(); animation-range: entry 0% cover 50%; }
+    @keyframes hxClip { from { clip-path: inset(14% 10% 0 10%); } to { clip-path: inset(0); } }
+    @keyframes hxSettle { from { transform: scale(1.16); } to { transform: none; } }
+    .hx-roast-media, .hx-sub-media { animation: hxWipe linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
+    @keyframes hxWipe { from { clip-path: inset(8% 0 8% 0); } to { clip-path: inset(0); } }
+    .hx-facts li { border-top-color: transparent; background: linear-gradient(var(--ink), var(--ink)) top left / 0% 1px no-repeat; animation: hxRule linear both; animation-timeline: view(); animation-range: entry 10% cover 40%; }
+    @keyframes hxRule { to { background-size: 100% 1px; } }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hx-hero-media img, .hx-h1 .ln > span, .hx-kick, .hx-hero-row, .hx-hero-bar { animation: none; }
+}
+
+@media (max-width: 1180px) {
+  .hx-hero { height: 820px; }
+  .hx-h1 { font-size: 76px; }
+  .hx-hero-copy { width: 54%; }
+  .hx-statement { font-size: 38px; }
+  .hx-h2 { font-size: 46px; }
+  .hx-roast-copy, .hx-sub-box { padding: 88px 56px; }
+  .hx-spot-in, .hx-qz { gap: 56px; }
+  .hx-quote blockquote { font-size: 40px; }
+}
+@media (max-width: 860px) {
+  .vm { padding: 16px; }
+  .hx-sec { padding: 88px 0; }
+  .hx-h2, .hx-news .hx-h2, .hx-roast .hx-h2 { font-size: 36px; letter-spacing: -.035em; }
+  .hx-lead { font-size: 16px; margin-top: 16px; }
+  .hx-head { flex-direction: column; align-items: flex-start; gap: 16px; margin-bottom: 28px; }
+  .hx-hero { height: 720px; }
+  .hx-hero-media img { object-position: 64% 40%; }
+  .hx-hero-shade { background: linear-gradient(to top, rgba(14, 9, 6, .8) 0%, rgba(14, 9, 6, .35) 45%, rgba(14, 9, 6, 0) 70%); }
+  .hx-hero-in { align-items: flex-end; padding-bottom: 76px; }
+  .hx-hero-copy { width: 100%; }
+  .hx-kick { font-size: 13px; }
+  .hx-h1 { font-size: 50px; letter-spacing: -.045em; margin-top: 12px; }
+  .hx-hero-row { margin-top: 20px; flex-direction: column; align-items: stretch; gap: 22px; }
+  .hx-hero-sub { font-size: 15.5px; }
+  .hx-ctas { flex-direction: column; }
+  .hx-ctas .btn { width: 100%; }
+  .hx-hero-bar .wrap { height: 52px; font-size: 12.5px; }
+  .hx-hero-bar .wrap > span:nth-child(n+2) { display: none; }
+  .hx-intro { padding: 88px 0 72px; }
+  .hx-statement { font-size: 27px; line-height: 1.22; margin-top: 18px; }
+  .hx-facts { margin-top: 48px; grid-template-columns: 1fr; gap: 28px; }
+  .hx-facts span { font-size: 14px; }
+  .hx-shop { padding-top: 16px; }
+  .hx-tabs { width: calc(100% + var(--gut) * 2); margin: 0 calc(var(--gut) * -1); padding: 0 var(--gut); gap: 22px; overflow-x: auto; scrollbar-width: none; }
+  .hx-tabs::-webkit-scrollbar { display: none; }
+  .hx-tabs button { flex: none; font-size: 14px; }
+  .hx-grid.grid4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 12px; }
+  .hx-grid .card-top { flex-direction: column; gap: 2px; }
+  .hx-grid .card-name, .hx-grid .card-price { font-size: 14.5px; }
+  .hx-grid .card-sub { font-size: 12.5px; }
+  .hx-grid .rating { display: none; }
+  .hx-grid .card .add { height: 40px; font-size: 13px; margin-top: 12px; padding: 0 8px; white-space: nowrap; overflow: hidden; }
+  .hx-grid .card-badge { left: 8px; top: 8px; height: 22px; padding: 0 8px; font-size: 11px; }
+  .hx-more { margin-top: 36px; }
+  .hx-roast, .hx-sub { grid-template-columns: 1fr; min-height: 0; }
+  .hx-roast-media, .hx-sub-media { aspect-ratio: 4 / 5; }
+  .hx-roast-copy, .hx-sub-box { padding: 64px var(--gut) 72px; max-width: none; }
+  .hx-days li { grid-template-columns: 48px 1fr; }
+  .hx-days em { grid-column: 2; margin-top: -10px; }
+  .hx-spot-in { grid-template-columns: 1fr; gap: 36px; }
+  .hx-spec div { grid-template-columns: 110px 1fr; }
+  .hx-buy { flex-wrap: wrap; gap: 18px 24px; }
+  .hx-buy .btn { flex: 1; }
+  .hx-life { padding-top: 0; }
+  .hx-mosaic { grid-template-columns: 1fr 1fr; gap: 14px; }
+  .hx-tile.a { grid-column: 1 / -1; }
+  .hx-tile.b { grid-column: 1; margin-top: 0; }
+  .hx-tile.c { grid-column: 2; margin-top: 48px; }
+  .hx-tile .cap { flex-direction: column; gap: 2px; margin-top: 10px; }
+  .hx-tile .cap > span { font-size: 12.5px; }
+  .hx-tile .cap b { font-size: 13.5px; }
+  .hx-qz { grid-template-columns: 1fr; gap: 36px; }
+  .hx-qz-res { position: static; padding: 20px; }
+  .hx-qz-txt h3 { font-size: 28px; }
+  .hx-qz-foot { flex-direction: column; align-items: stretch; }
+  .hx-qz-foot .row { justify-content: space-between; }
+  .hx-sub-media { order: -1; }
+  .hx-two { grid-template-columns: 1fr; gap: 0; }
+  .hx-calc .now { font-size: 36px; }
+  .hx-rev-top { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .hx-quote { margin-top: 40px; min-height: 0; }
+  .hx-quote blockquote { font-size: 27px; line-height: 1.2; }
+  .hx-quote figcaption { flex-direction: column; gap: 2px; margin-top: 24px; }
+  .hx-news-in { padding: 104px var(--gut); }
+  .hx-news-sub { font-size: 15.5px; }
+  .hx-form button { font-size: 14px; }
+}
+
