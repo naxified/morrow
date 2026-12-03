@@ -7,26 +7,7 @@ import { Icon } from "@/components/shared/Icon";
 import { MEDIA } from "@/data/media";
 import { useNow } from "@/hooks/useNow";
 import { nextRoast } from "@/lib/roast";
-
-const TICKS = [
-  { left: "0", label: "Roast day" },
-  { left: "33.3%", label: "3 mo" },
-  { left: "66.6%", label: "6 mo" },
-  { left: "100%", label: "9 mo" },
-];
-
-function FreshRow({ label, width, value, us }: { label: string; width: string; value: string; us?: boolean }) {
-  return (
-    <div className={us ? "pf-row us" : "pf-row"}>
-      <span className="pf-lab">{label}</span>
-      <div className="pf-track">
-        <span className="pf-peak" aria-hidden="true" />
-        <span className="pf-bar" style={{ width }} />
-      </div>
-      <b className="pf-val">{value}</b>
-    </div>
-  );
-}
+import { FreshChart } from "./FreshChart";
 
 export function Intro() {
   const now = useNow();
@@ -75,21 +56,7 @@ export function Intro() {
                 Peak flavor, days 4 to 30
               </span>
             </div>
-            <div className="pf-rows">
-              <FreshRow us label="Morrow" width="1.6%" value="3 days" />
-              <FreshRow label="Typical supermarket bag" width="100%" value="6 to 9 months" />
-              <div className="pf-row pf-axis" aria-hidden="true">
-                <span />
-                <div className="pf-ticks">
-                  {TICKS.map((t) => (
-                    <span key={t.label} style={{ left: t.left }}>
-                      {t.label}
-                    </span>
-                  ))}
-                </div>
-                <span />
-              </div>
-            </div>
+            <FreshChart />
             <p className="pf-foot">Your bag arrives inside the window when coffee tastes its best. Typical shelf age is an estimate for this concept.</p>
           </li>
           <li className="pf-farm">
