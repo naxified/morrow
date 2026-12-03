@@ -63,7 +63,7 @@ export function SubscriptionManager() {
         </div>
       )}
       {subs && subs.length > 0 && (
-        <div className="subs mt-10 max-w-[900px]">
+        <div className="sub-list mt-10 max-w-[900px]">
           {subs.map((s) => (
             <SubscriptionCard key={s.id} sub={s} onChange={replace} />
           ))}
