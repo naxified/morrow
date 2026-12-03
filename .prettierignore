@@ -2,3 +2,5 @@
 node_modules
 pnpm-lock.yaml
 public
+# Ported line for line from the Morrow design file; keep its layout so diffs against the design stay readable.
+src/styles/morrow.css
