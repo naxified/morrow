@@ -214,6 +214,84 @@ body:has(.sticky-buy.on) .to-top { bottom: 104px; }
   @keyframes moRayPulse { 40% { transform: scale(1.12); } }
 }
 
+/* ---------- Meet Daybreak tear: scrolling through the section cuts the bag open and beans pour out ---------- */
+/* Closed by default: the two halves of the photo meet, and the opening, cut and poured beans stay hidden. */
+.hv-slot { container-type: size; }
+.tb-set { position: absolute; inset: 0; filter: drop-shadow(0 30px 34px rgba(70, 25, 10, .26)); animation: jxFloat 6s ease-in-out infinite; transform-origin: 50% 72%; }
+.tb-img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.tb-top { transform-origin: 97% var(--cut); }
+.tb-mouth, .tb-cut, .tb-spark, .tb-pour { display: none; }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .tb-mouth, .tb-cut, .tb-spark, .tb-pour { display: block; }
+    /* the inside of the bag: a dark well behind a thin foil rim, which opens upward from the tear */
+    .tb-mouth { position: absolute; left: 3%; right: 3%; top: calc(var(--cut) - 5.5%); height: 6%; border-radius: 50% 50% 0 0 / 100% 100% 0 0; background: radial-gradient(ellipse 60% 110% at 50% 100%, #120804 0 40%, #2c140a 70%, #5a2a14 100%); box-shadow: inset 0 2px 0 rgba(236, 230, 224, .85), inset 0 5px 6px rgba(255, 255, 255, .18); transform-origin: 50% 100%; }
+    .tb-cut { position: absolute; left: 1%; right: 1%; top: calc(var(--cut) - 1%); height: 2%; }
+    .tb-cut svg { display: block; width: 100%; height: 100%; overflow: visible; fill: none; stroke: rgba(255, 244, 236, .9); stroke-width: 1.4; vector-effect: non-scaling-stroke; }
+    .tb-spark { position: absolute; left: 0; top: var(--cut); width: 16%; height: 3%; translate: -50% -50%; border-radius: 50%; background: radial-gradient(closest-side, #fff 0 22%, rgba(255, 236, 214, .7) 45%, rgba(255, 220, 190, 0)); }
+    .tb-pour { position: absolute; inset: 0; pointer-events: none; }
+    .tb-bn { position: absolute; left: var(--sx); top: 17%; width: var(--w); translate: -50% -50%; }
+    .tb-bn img { display: block; width: 100%; height: auto; filter: drop-shadow(0 6px 7px rgba(60, 22, 8, .32)); }
+
+    /* one timeline for the whole scene. By default it follows the stage from a quarter of the way into view to
+       just past the middle, so the bag mouth and the landing spot are both on screen while it plays. */
+    .hv-meet { --rn: cover; --r0: 25%; --rs: .3; }
+    .hv-meet-stage { view-timeline-name: --tear; }
+    .tb-spark, .tb-cut, .tb-top, .tb-mouth { animation-timeline: --tear; animation-range: var(--rn) var(--r0) var(--rn) calc(var(--r0) + 100% * var(--rs)); animation-fill-mode: both; animation-timing-function: linear; }
+    .tb-spark { animation-name: tbSpark; }
+    .tb-cut { animation-name: tbCut; }
+    .tb-top { animation-name: tbPeel; }
+    .tb-mouth { animation-name: tbMouth; }
+    .tb-set { animation: jxFloat 6s ease-in-out infinite, tbTilt linear both; animation-timeline: auto, --tear; animation-range: normal, var(--rn) var(--r0) var(--rn) calc(var(--r0) + 100% * var(--rs)); }
+    .tb-bn { animation: tbX linear both; animation-timeline: --tear; animation-range: var(--rn) calc(var(--r0) + (44% + var(--k) * 2.2%) * var(--rs)) var(--rn) calc(var(--r0) + (68% + var(--k) * 1.5%) * var(--rs)); }
+    .tb-bn img { animation: tbY linear both; animation-timeline: --tear; animation-range: var(--rn) calc(var(--r0) + (44% + var(--k) * 2.2%) * var(--rs)) var(--rn) calc(var(--r0) + (68% + var(--k) * 1.5%) * var(--rs)); }
+    .tb-bn.bounce img { animation-name: tbYb; }
+
+    /* 0 to 30%: a bright point runs along the line and the ragged cut appears behind it */
+    @keyframes tbSpark { 0% { opacity: 0; transform: translateX(0); } 3% { opacity: 1; } 27% { opacity: 1; transform: translateX(98cqw); } 31%, 100% { opacity: 0; transform: translateX(98cqw); } }
+    @keyframes tbCut { 0%, 2% { clip-path: inset(-50% 100% -50% 0); opacity: 1; } 27% { clip-path: inset(-50% 0 -50% 0); opacity: 1; } 38%, 100% { clip-path: inset(-50% 0 -50% 0); opacity: 0; } }
+    /* 30 to 56%: the strip lifts, tips over and folds back toward the right, showing the opening */
+    @keyframes tbPeel {
+      0%, 30% { transform: none; }
+      40% { transform: translate(0, -2.5cqh) rotate(-4deg); }
+      56%, 100% { transform: perspective(900px) translate(9cqw, -7cqh) rotate(-12deg) rotateY(-38deg) rotateX(48deg); }
+    }
+    @keyframes tbMouth { 0%, 33% { opacity: 0; transform: scaleY(0); } 50%, 100% { opacity: 1; transform: none; } }
+    /* 46% on: the bag tips toward the pile as it pours */
+    @keyframes tbTilt { 0%, 44% { transform: none; } 66%, 100% { transform: rotate(-10deg); } }
+    /* beans: steady sideways drift, a rise then a fall for the arc, and a spin all the way down */
+    @keyframes tbX { from { transform: translateX(0); animation-timing-function: cubic-bezier(.2, .75, .4, 1); } to { transform: translateX(var(--dx)); } }
+    @keyframes tbY {
+      0% { opacity: 0; transform: translateY(0) rotate(0) scale(.5); animation-timing-function: cubic-bezier(.2, .6, .4, 1); }
+      8% { opacity: 1; }
+      30% { transform: translateY(-8cqh) rotate(calc(var(--r) * .3)) scale(1); animation-timing-function: cubic-bezier(.55, 0, .9, .55); }
+      100% { opacity: 1; transform: translateY(var(--dy)) rotate(var(--r)) scale(1); }
+    }
+    @keyframes tbYb {
+      0% { opacity: 0; transform: translateY(0) rotate(0) scale(.5); animation-timing-function: cubic-bezier(.2, .6, .4, 1); }
+      8% { opacity: 1; }
+      28% { transform: translateY(-8cqh) rotate(calc(var(--r) * .3)) scale(1); animation-timing-function: cubic-bezier(.55, 0, .9, .55); }
+      80% { transform: translateY(var(--dy)) rotate(calc(var(--r) * .85)) scale(1); animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
+      90% { transform: translateY(calc(var(--dy) - 4cqh)) rotate(calc(var(--r) * .95)) scale(1); animation-timing-function: cubic-bezier(.6, 0, .9, .5); }
+      100% { opacity: 1; transform: translateY(var(--dy)) rotate(var(--r)) scale(1); }
+    }
+
+    /* Wide, tall screens: the section holds still while the bag is opened, so the whole scene plays in view */
+    @media (min-width: 1024px) and (min-height: 820px) {
+      .hv-meet { height: 210vh; view-timeline-name: --tear; --rn: contain; --r0: 4%; --rs: .88; }
+      .hv-meet-stage { view-timeline-name: none; }
+      .hv-meet .hv-meet-box { position: sticky; top: max(16px, calc(50vh - 430px)); }
+      /* the bag rises into place as the section arrives, then stays put for the tear */
+      .hv-meet .hv-par { animation: tbRise linear both; animation-timeline: --tear; animation-range: entry 0% entry 100%; }
+      @keyframes tbRise { from { transform: translateY(120px) rotate(-11deg) scale(.9); } to { transform: none; } }
+    }
+  }
+}
+/* phones pour fewer beans */
+@media (max-width: 860px) {
+  .tb-bn:nth-child(n + 11) { display: none; }
+}
+
 /* ---------- hero cup steam: soft wisps curl up off the cup, drift and fade, each on its own clock ---------- */
 .cup-steam { position: absolute; left: 62%; bottom: 82%; width: 96px; height: 170px; translate: -50% 0; pointer-events: none; }
 .cup-steam .wisp { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; stroke-width: 11; stroke-linecap: round; opacity: 0; transform-origin: 50% 100%; }

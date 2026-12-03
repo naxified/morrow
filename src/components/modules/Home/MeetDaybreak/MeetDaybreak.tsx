@@ -6,6 +6,7 @@ import { useStoreUI } from "@/components/modules/Store/StoreUI";
 import { PRODUCT_BY_ID } from "@/data/products";
 import { money } from "@/lib/money";
 import { BeanPile } from "./BeanPile";
+import { TornBag } from "./TornBag";
 
 // Note swatches are illustration colours for each flavour, like the bag artwork.
 const NOTES = [
@@ -31,7 +32,7 @@ export function MeetDaybreak() {
           <div className="hv-glow" aria-hidden="true" />
           <div className="hv-slot hv-par">
             <span className="hv-shadow" aria-hidden="true" />
-            <img className="hv-bag" src={db.images.cutx} alt="A bag of Morrow Daybreak house blend" loading="lazy" />
+            <TornBag src={db.images.cutx} alt="A bag of Morrow Daybreak house blend" />
             <BeanPile />
           </div>
         </div>
@@ -82,7 +83,7 @@ export function MeetDaybreak() {
               {money(db.price)}
               <small>12 oz · whole bean or ground</small>
             </span>
-            <button className="btn btn-ink btn-ar" onClick={() => add("daybreak", undefined, document.querySelector(".hv-meet .hv-bag"))}>
+            <button className="btn btn-ink btn-ar" onClick={() => add("daybreak", undefined, document.querySelector(".hv-meet .tb-body"))}>
               Add to cart <ArrowIn />
             </button>
             <a className="link" href="#subscribe">
