@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 
 /*
  * A split timeline: the first 30 days get most of the width so the peak window is readable,
@@ -44,20 +44,21 @@ function Track({ row, children }: { row: string; children: ReactNode }) {
 
 export function FreshChart() {
   const ref = useRef<HTMLDivElement>(null);
-  const [on, setOn] = useState(false);
 
-  // Play the build-up once, when the chart is mostly in view.
+  // Play the build-up once, when the chart is mostly in view. The class is set on the node directly
+  // so the chart never re-renders for an animation flag.
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+    const show = () => el.classList.add("on");
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) {
-      setOn(true);
+      show();
       return;
     }
     const io = new IntersectionObserver(
       ([e]) => {
         if (!e.isIntersecting) return;
-        setOn(true);
+        show();
         io.disconnect();
       },
       { threshold: 0.45 },
@@ -71,7 +72,7 @@ export function FreshChart() {
   return (
     <div
       ref={ref}
-      className={on ? "fc on" : "fc"}
+      className="fc"
       role="img"
       aria-label="Morrow coffee arrives 3 days after roasting, just before its peak flavor window of days 4 to 30. A typical supermarket bag is 6 to 9 months past roasting."
     >
