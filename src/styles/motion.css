@@ -376,3 +376,21 @@ body:has(.sticky-buy.on) .to-top { bottom: 104px; }
     @keyframes moStepImg { from { clip-path: inset(14% 10% 14% 10% round 28px); } to { clip-path: inset(0 round 0); } }
   }
 }
+
+/* ---------- home photos: every major photo unmasks as it arrives, while the image inside keeps its slower parallax ---------- */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .hx-tile .ph, .pf-ph { animation: moMask linear both; animation-timeline: view(); animation-range: entry 0% cover 32%; }
+    .hv-roast-media { animation: moMaskSide linear both; animation-timeline: view(); animation-range: entry 0% cover 38%; }
+    @keyframes moMask { from { clip-path: inset(12% 9% 12% 9% round 32px); } to { clip-path: inset(0 round 0); } }
+    @keyframes moMaskSide { from { clip-path: inset(0 38% 0 0 round 0 40px 40px 0); } to { clip-path: inset(0 round 0); } }
+    /* layered depth on the lifestyle mosaic: the tiles drift at three different speeds */
+    .hx-tile { animation: moDrift linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
+    .hx-tile.b { --drift: -40px; }
+    .hx-tile.c { --drift: 24px; }
+    @keyframes moDrift { from { translate: 0 calc(var(--drift, 0px) * -1); } to { translate: 0 var(--drift, 0px); } }
+  }
+}
+@media (max-width: 860px) {
+  .hx-tile { --drift: 0px !important; }
+}
