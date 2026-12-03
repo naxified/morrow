@@ -2,8 +2,8 @@ import { MEDIA } from "@/data/media";
 
 export function Process() {
   return (
-    <section aria-labelledby="proc-h">
-      <div className="wrap">
+    <section aria-labelledby="proc-h" className="proc-scene">
+      <div className="wrap proc-stick">
         <div className="sec-head">
           <div>
             <p className="eyebrow">From farm to cup</p>
@@ -12,6 +12,9 @@ export function Process() {
             </h2>
           </div>
           <p className="max-w-[40ch]">Three steps, no shortcuts. Every bag is traceable to the farm region and roasted the week it ships.</p>
+        </div>
+        <div className="proc-line" aria-hidden="true">
+          <i />
         </div>
         <div className="proc">
           <div className="rv">

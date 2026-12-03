@@ -344,3 +344,35 @@ body:has(.sticky-buy.on) .to-top { bottom: 104px; }
     .dist .track i, .pr-row .track i { transform-origin: left; animation: moDraw linear both; animation-timeline: view(); animation-range: entry 20% cover 40%; }
   }
 }
+
+/* ---------- story ---------- */
+/* FAQ answers open with a height morph instead of popping in */
+.acc-wrap { display: grid; grid-template-rows: 0fr; }
+.acc-wrap > .acc-body { overflow: hidden; min-height: 0; padding-bottom: 0; animation: none; opacity: 0; }
+.acc-item.open .acc-wrap { grid-template-rows: 1fr; }
+.acc-item.open .acc-wrap > .acc-body { padding-bottom: 22px; opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .acc-wrap { transition: grid-template-rows .5s var(--mo-ease); }
+  .acc-wrap > .acc-body { transition: opacity .35s var(--ease), padding-bottom .5s var(--mo-ease); }
+  .acc-item.open .acc-wrap > .acc-body { transition-delay: .08s, 0s; }
+}
+
+/* How we do it: on wide screens the section pins while a line draws across and the three steps light up in turn */
+.proc-line { display: none; }
+@supports (animation-timeline: view()) {
+  @media (min-width: 1024px) and (min-height: 700px) and (prefers-reduced-motion: no-preference) {
+    .proc-scene { height: 190vh; view-timeline-name: --proc; }
+    .proc-stick { position: sticky; top: max(96px, calc(50vh - 380px)); }
+    .proc-line { display: block; position: relative; height: 2px; margin: 0 0 28px; background: var(--line); border-radius: 2px; overflow: hidden; }
+    .proc-line i { position: absolute; inset: 0; background: var(--accent); transform-origin: left; animation: moDraw linear both; animation-timeline: --proc; animation-range: contain 0% contain 85%; }
+    .proc-scene .proc > div { animation: moStep linear both; animation-timeline: --proc; }
+    .proc-scene .proc > div:nth-child(1) { animation-range: contain -10% contain 18%; }
+    .proc-scene .proc > div:nth-child(2) { animation-range: contain 22% contain 48%; }
+    .proc-scene .proc > div:nth-child(3) { animation-range: contain 52% contain 78%; }
+    .proc-scene .proc > div:nth-child(1) figure { animation-range: contain -10% contain 18%; }
+    .proc-scene .proc > div:nth-child(2) figure { animation-range: contain 22% contain 48%; }
+    .proc-scene .proc > div:nth-child(3) figure { animation-range: contain 52% contain 78%; }
+    @keyframes moStep { from { opacity: .22; transform: translateY(36px); } to { opacity: 1; transform: none; } }
+    @keyframes moStepImg { from { clip-path: inset(14% 10% 14% 10% round 28px); } to { clip-path: inset(0 round 0); } }
+  }
+}

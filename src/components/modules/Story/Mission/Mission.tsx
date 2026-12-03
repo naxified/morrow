@@ -1,4 +1,5 @@
 import { CountUp } from "@/components/shared/Motion/CountUp";
+import { InkWords } from "@/components/shared/Motion/InkWords";
 
 const STATS = [
   { value: "48 h", count: 48, suffix: " h", label: "From our roaster to your door, every week" },
@@ -14,9 +15,12 @@ export function Mission() {
         <p className="eyebrow" id="mis-h">
           Why we exist
         </p>
-        <p className="statement rv mt-[18px]">
-          We started Morrow because great coffee should not need a <em>barista degree.</em> Just fresh beans, honest prices and a bag that arrives right on
-          time.
+        <p className="statement ink mt-[18px]">
+          <InkWords text="We started Morrow because great coffee should not need a" />{" "}
+          <em>
+            <InkWords text="barista degree." from={10} />
+          </em>{" "}
+          <InkWords text="Just fresh beans, honest prices and a bag that arrives right on time." from={12} />
         </p>
         <div className="stats">
           {STATS.map((s) => (

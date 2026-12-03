@@ -67,11 +67,12 @@ export function Faq() {
                         <Icon name="plus" />
                       </span>
                     </button>
-                    {on && (
+                    {/* always rendered so it can open with a height morph; inert keeps a closed answer out of reach */}
+                    <div className="acc-wrap" inert={!on}>
                       <div className="acc-body">
                         <p>{a}</p>
                       </div>
-                    )}
+                    </div>
                   </div>
                 );
               })}
