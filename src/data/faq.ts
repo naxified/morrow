@@ -10,7 +10,10 @@ export const FAQS: FaqTopic[] = [
     id: "orders",
     label: "Orders and shipping",
     items: [
-      ["When will my order ship?", "We roast every Tuesday. Orders placed by Monday night ship with that roast, within 48 hours. Most US orders arrive in 2 to 4 business days."],
+      [
+        "When will my order ship?",
+        "We roast every Tuesday. Orders placed by Monday night ship with that roast, within 48 hours. Most US orders arrive in 2 to 4 business days.",
+      ],
       ["Do you offer free shipping?", "Yes. Shipping is free on US orders over $40 and on every subscription delivery."],
       ["Can I track my order?", "Yes. You get a tracking link by email the moment your order ships."],
       ["Do you ship outside the US?", "Not yet. We ship to all 50 states, including Alaska and Hawaii."],

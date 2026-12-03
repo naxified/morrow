@@ -13,7 +13,8 @@ export function Mission() {
           Why we exist
         </p>
         <p className="statement rv mt-[18px]">
-          We started Morrow because great coffee should not need a <em>barista degree.</em> Just fresh beans, honest prices and a bag that arrives right on time.
+          We started Morrow because great coffee should not need a <em>barista degree.</em> Just fresh beans, honest prices and a bag that arrives right on
+          time.
         </p>
         <div className="stats">
           {STATS.map((s) => (
