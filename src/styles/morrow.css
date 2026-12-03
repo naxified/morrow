@@ -174,3 +174,17 @@
 .trust b { display: block; font-size: 15px; font-weight: 700; line-height: 1.25; }
 .trust span { font-size: 13.5px; color: var(--ink-3); }
 
+/* ---------- category tiles ---------- */
+.cats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+.cat { position: relative; height: 380px; border-radius: var(--r-lg); overflow: hidden; padding: 24px; display: flex; flex-direction: column; isolation: isolate; }
+.cat b { font-family: var(--display); font-weight: 600; font-size: 26px; line-height: 1; letter-spacing: -.035em; }
+.cat > span { margin-top: 8px; font-size: 14px; font-weight: 600; opacity: .7; }
+.cat .packs { position: absolute; left: 0; right: 0; bottom: -30px; height: 270px; z-index: -1; }
+.cat .packs img { position: absolute; bottom: 0; height: 250px; width: auto; max-width: none; transition: transform .5s var(--ease); }
+.cat .packs img.a { left: 50%; transform: translateX(-78%) rotate(-7deg); }
+.cat .packs img.b { left: 50%; transform: translateX(-22%) rotate(6deg); height: 232px; }
+.cat:hover .packs img.a { transform: translateX(-84%) rotate(-10deg) translateY(-14px); }
+.cat:hover .packs img.b { transform: translateX(-16%) rotate(9deg) translateY(-8px); }
+.cat .go { position: absolute; right: 18px; top: 18px; width: 40px; height: 40px; border-radius: 50%; background: #fff; color: var(--ink); display: grid; place-items: center; transition: transform .3s var(--ease); }
+.cat:hover .go { transform: rotate(-45deg); }
+
