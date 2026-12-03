@@ -14,7 +14,7 @@ export function OrderPlaced({ order }: { order: Order }) {
         </div>
         <h1 className="h2">Thank you, {first}.</h1>
         <p>
-          Order {order.number} is in. A receipt is on its way to {order.email}. Keep the order number to track it any time.
+          Order {order.number} is in. Keep the number and {order.email} handy to track it any time.
         </p>
       </div>
       <div className="mx-auto max-w-[760px]">
