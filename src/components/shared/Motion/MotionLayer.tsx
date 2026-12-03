@@ -20,6 +20,14 @@ const GROUPS: [selector: string, effect: string][] = [
 const SKIP = ".hv-hero, .hdr, .mega, .drawer, .sr, [role='dialog']";
 const EFFECTS = GROUPS.map(([, effect]) => effect);
 
+/** True when more words follow the element inside its heading, so a late entrance would break reading order. */
+function wordsAfter(el: Element) {
+  for (let n: Element | null = el; n && !n.matches("h1, h2, .dx, .statement, .hv-state"); n = n.parentElement) {
+    for (let s = n.nextSibling; s; s = s.nextSibling) if (s.textContent?.trim()) return true;
+  }
+  return false;
+}
+
 /** React marks every node it has hydrated with an internal fiber key. */
 const isHydrated = (el: Element) => Object.keys(el).some((k) => k.startsWith("__reactFiber$"));
 
@@ -66,6 +74,7 @@ export function MotionLayer() {
           if (el.closest(SKIP) || getComputedStyle(el).animationName !== "none") return;
           // Only content still below the fold gets an entrance; anything on screen or already scrolled past stays as it is.
           if (el.getBoundingClientRect().top < window.innerHeight) return;
+          if (effect === "mo-em" && wordsAfter(el)) return;
           if (effect === "mo-card" && el.parentElement) {
             el.style.setProperty("--mo-i", String([...el.parentElement.children].indexOf(el) % 4));
           }
