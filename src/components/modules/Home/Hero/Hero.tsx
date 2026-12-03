@@ -1,0 +1,84 @@
+"use client";
+
+import Link from "next/link";
+import { ArrowIn } from "@/components/shared/ArrowIn";
+import { Icon } from "@/components/shared/Icon";
+import { useStoreUI } from "@/components/modules/Store/StoreUI";
+import { MEDIA } from "@/data/media";
+import { PRODUCT_BY_ID } from "@/data/products";
+import { money } from "@/lib/money";
+import { tint } from "@/lib/tint";
+
+export function Hero({ roastLine }: { roastLine: string }) {
+  const { add } = useStoreUI();
+  const db = PRODUCT_BY_ID.daybreak;
+
+  return (
+    <section className="hv-hero" aria-labelledby="hx-h1">
+      <div className="hv-frame">
+        <video className="hv-video" src={MEDIA["v-beans"]} poster={MEDIA["v-beans-poster"]} autoPlay muted loop playsInline aria-hidden="true" />
+        <div className="hv-shade" aria-hidden="true" />
+        <div className="hv-in">
+          <p className="hv-kick">
+            <i className="live" aria-hidden="true" />
+            <span suppressHydrationWarning>{roastLine}</span>
+          </p>
+          <h1 id="hx-h1" className="hv-h1">
+            <span className="ln">
+              <span>Coffee worth</span>
+            </span>
+            <span className="ln">
+              <span>
+                <em>waking up</em> for.
+              </span>
+            </span>
+          </h1>
+          <p className="hv-sub">Small-batch coffee roasted in Portland every Tuesday and at your door the same week. Real farms, real dates, nothing stale.</p>
+          <div className="hv-ctas">
+            <Link className="btn btn-white btn-ar" href="/shop">
+              Shop coffee <ArrowIn />
+            </Link>
+            <a className="btn btn-glass" href="#finder">
+              Find your coffee
+            </a>
+          </div>
+        </div>
+        <ul className="hv-stats" aria-label="Why Morrow">
+          <li>
+            <b>
+              4.8
+              <i className="st" aria-hidden="true" />
+            </b>
+            <span>1,240 sample reviews</span>
+          </li>
+          <li>
+            <b>48 h</b>
+            <span>roaster to your door</span>
+          </li>
+          <li>
+            <b>Free</b>
+            <span>US shipping over $40</span>
+          </li>
+        </ul>
+        <div className="hv-card">
+          <Link className="hv-card-img" href="/product/daybreak" style={{ backgroundColor: tint(db.bg, 0.8) }}>
+            <img src={db.images.cut} alt="A bag of Morrow Daybreak" />
+          </Link>
+          <div className="hv-card-txt">
+            <span className="k">No. 01 · House blend</span>
+            <Link className="n" href="/product/daybreak">
+              Daybreak
+            </Link>
+            <span className="d">Milk chocolate, toffee, orange</span>
+          </div>
+          <div className="hv-card-buy">
+            <span className="pr">{money(db.price)}</span>
+            <button className="hv-plus" aria-label="Add Daybreak to cart" onClick={() => add("daybreak")}>
+              <Icon name="plus" />
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
