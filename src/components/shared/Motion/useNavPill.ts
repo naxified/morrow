@@ -22,8 +22,9 @@ export function useNavPill(ref: RefObject<HTMLElement | null>, deps: DependencyL
     const home = () => moveTo(nav.querySelector<HTMLElement>(":scope > .on"));
     const enter = (e: Event) => moveTo(e.currentTarget as HTMLElement);
 
-    home();
+    // The nav must be the pill's positioning parent before anything is measured against it.
     nav.classList.add("has-pill");
+    home();
     // Place it without sliding the first time, then let later moves glide.
     const frame = requestAnimationFrame(() => pill.classList.add("ready"));
     items.forEach((i) => {
