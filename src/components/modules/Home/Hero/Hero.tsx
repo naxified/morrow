@@ -93,6 +93,12 @@ export function Hero() {
           </li>
         </ul>
         <div className="hv-card">
+          {/* warmth rising off a fresh roast */}
+          <svg className="hv-steam" viewBox="0 0 80 90" aria-hidden="true">
+            <path d="M22 86c-8-12 8-20 0-32s8-22 0-34" />
+            <path d="M40 86c-8-12 8-20 0-32s8-22 0-34" />
+            <path d="M58 86c-8-12 8-20 0-32s8-22 0-34" />
+          </svg>
           <Link className="hv-card-img" href="/product/daybreak" style={{ backgroundColor: tint(db.bg, 0.8) }}>
             <img src={db.images.cut} alt="A bag of Morrow Daybreak" />
           </Link>
