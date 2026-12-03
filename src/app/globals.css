@@ -59,3 +59,9 @@ body {
   background: var(--color-paper);
   color: var(--color-ink);
 }
+
+@theme inline {
+  --font-sans: var(--font-schibsted), "Helvetica Neue", Arial, sans-serif;
+  --font-logo: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
+  --font-serif: var(--font-instrument), Georgia, "Times New Roman", serif;
+}
