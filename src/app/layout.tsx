@@ -3,6 +3,7 @@ import { Archivo, Instrument_Serif, Schibsted_Grotesk } from "next/font/google";
 import "./globals.css";
 import "@/styles/morrow.css";
 import "@/styles/checkout.css";
+import "@/styles/motion.css";
 import { StoreShell } from "@/components/modules/Layout/StoreShell";
 import { SITE_URL } from "@/lib/site";
 

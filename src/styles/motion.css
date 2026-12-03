@@ -1,0 +1,30 @@
+/* =========================================================
+   Motion layer. Every effect here moves only transform, opacity
+   (and clip-path for image reveals), and none of it runs when the
+   visitor asks for reduced motion.
+   ========================================================= */
+
+:root { --mo-ease: cubic-bezier(.16, .8, .2, 1); --mo-y: 32px; }
+@media (max-width: 860px) { :root { --mo-y: 20px; } }
+
+/* ---------- entrances on scroll (classes set by MotionLayer) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .mo { transition: opacity .9s var(--mo-ease), transform 1s var(--mo-ease), clip-path 1.2s var(--mo-ease), filter .9s var(--mo-ease); transition-delay: calc(var(--mo-i, 0) * 90ms); }
+  .mo:not(.mo-in) { opacity: 0; }
+
+  /* headings rise into place; their serif accent word follows with a soft blur-in */
+  .mo-h { transition-duration: 1s, 1.15s; }
+  .mo-h:not(.mo-in) { transform: translateY(calc(var(--mo-y) * 1.1)); }
+  .mo-em { transition-delay: .28s; }
+  .mo-em:not(.mo-in) { filter: blur(10px); }
+
+  /* small text and controls fade up */
+  .mo-up:not(.mo-in) { transform: translateY(var(--mo-y)); }
+
+  /* cards come in one after another along a row */
+  .mo-card:not(.mo-in) { transform: translateY(calc(var(--mo-y) * 1.6)) scale(.97); }
+
+  /* image panels unmask from the middle out */
+  .mo-img:not(.mo-in) { clip-path: inset(10% 7% 10% 7% round 28px); transform: scale(.985); }
+  .mo-img.mo-in { clip-path: inset(0 0 0 0 round 0); }
+}

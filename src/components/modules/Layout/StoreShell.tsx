@@ -2,6 +2,7 @@
 
 import type { ReactNode } from "react";
 import { useSmoothWheel } from "@/hooks/useSmoothWheel";
+import { MotionLayer } from "@/components/shared/Motion/MotionLayer";
 import { StoreUIProvider } from "@/components/modules/Store/StoreUI";
 import { AnnouncementBar } from "./AnnouncementBar";
 import { CartDrawer } from "./CartDrawer";
@@ -28,6 +29,7 @@ export function StoreShell({ children }: { children: ReactNode }) {
         <CartDrawer />
         <MobileNav />
         <Toast />
+        <MotionLayer />
       </div>
     </StoreUIProvider>
   );
