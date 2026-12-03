@@ -6,3 +6,14 @@
 .pg-head .h2 { margin-top: 10px; }
 .pg-head p { margin-top: 12px; color: var(--ink-2); max-width: 56ch; }
 
+/* ---------- checkout grid ---------- */
+.co { display: grid; grid-template-columns: minmax(0, 1fr) 420px; gap: 48px; align-items: start; }
+.co-card { border-radius: var(--r-lg); background: var(--soft); padding: 28px; }
+.co-card + .co-card { margin-top: 16px; }
+.co-card h3 { font-size: 18px; font-weight: 700; }
+.co-card .form { margin-top: 14px; }
+.co-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.co-row-3 { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 12px; }
+.co .sel { height: 52px; font-weight: 500; }
+.co-note { font-size: 14px; color: var(--ink-3); margin-top: 14px; }
+
