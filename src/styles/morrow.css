@@ -1528,3 +1528,23 @@
 .vm-box { border-radius: 24px; }
 .mega-card { border-radius: 20px; }
 
+/* header: floating pill */
+.announce { background: transparent; color: var(--ink-2); height: 38px; font-size: 13px; }
+.ann-side { color: var(--ink-3); }
+.ann-side a:hover { color: var(--ink); }
+.ann-btn { color: var(--ink-3); }
+.ann-btn:hover { color: var(--ink); background: var(--soft); }
+.hdr { top: 10px; padding: 0 var(--frame); background: none; -webkit-backdrop-filter: none; backdrop-filter: none; border: 0; pointer-events: none; }
+.hdr-in { pointer-events: auto; position: relative; max-width: 1320px; height: 68px; margin: 0 auto; padding: 0 10px 0 26px; border-radius: 999px; background: rgba(255, 255, 255, .9); -webkit-backdrop-filter: saturate(1.6) blur(14px); backdrop-filter: saturate(1.6) blur(14px); box-shadow: 0 0 0 1px rgba(21, 17, 15, .07), 0 14px 34px -16px rgba(21, 17, 15, .28); }
+.nav { gap: 2px; }
+.nav > a, .nav > button { height: 42px; padding: 0 18px; border-radius: 999px; font-size: 15px; font-weight: 500; }
+.nav > a::after, .nav > button::after { display: none; }
+.nav > a:hover, .nav > button:hover { background: rgba(21, 17, 15, .05); }
+.nav > .on { background: rgba(21, 17, 15, .07); }
+.tools { gap: 4px; }
+.icon-btn:hover { background: rgba(21, 17, 15, .06); }
+.hdr-cta { height: 48px; padding: 0 22px; font-size: 14.5px; margin-left: 6px; }
+.mega { pointer-events: auto; left: 0; right: 0; top: calc(100% + 10px); width: calc(100% - var(--frame) * 2); max-width: 1320px; margin: 0 auto; border: 0; border-radius: 28px; box-shadow: 0 0 0 1px rgba(21, 17, 15, .07), 0 40px 80px -30px rgba(21, 17, 15, .35); }
+.mega::before { content: ""; position: absolute; left: 0; right: 0; top: -12px; height: 12px; }
+.mega-in { padding: 32px 32px 32px 40px; max-width: none; }
+
