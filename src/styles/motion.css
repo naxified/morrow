@@ -208,20 +208,6 @@ body:has(.sticky-buy.on) .to-top { bottom: 104px; }
   @keyframes moRayPulse { 40% { transform: scale(1.12); } }
 }
 
-/* ---------- hero card steam: three thin wisps rise off the fresh bag and fade ---------- */
-.hv-steam { position: absolute; left: 26px; bottom: calc(100% - 4px); width: 84px; height: 100px; pointer-events: none; overflow: visible; fill: none; stroke: rgba(255, 255, 255, .7); stroke-width: 2.2; stroke-linecap: round; opacity: 0; }
-@media (prefers-reduced-motion: no-preference) and (min-width: 861px) {
-  .hv-steam { opacity: 1; }
-  .hv-steam path { stroke-dasharray: 60 140; stroke-dashoffset: 60; opacity: 0; animation: moSteam 4.2s ease-in-out infinite; }
-  .hv-steam path:nth-child(2) { animation-delay: 1.4s; }
-  .hv-steam path:nth-child(3) { animation-delay: 2.8s; }
-  @keyframes moSteam {
-    0% { stroke-dashoffset: 60; opacity: 0; transform: translateY(6px); }
-    25% { opacity: .9; }
-    100% { stroke-dashoffset: -110; opacity: 0; transform: translateY(-18px); }
-  }
-}
-
 /* ---------- Ethiopia Guji: the panel opens from a card to full width, and a few beans drift through it ---------- */
 .gj-beans { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: clip; }
 .hv-guji-box { position: relative; }

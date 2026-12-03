@@ -48,6 +48,8 @@ export const MEDIA = {
   "steam-mug": "/images/media/steam-mug.jpg",
   "roaster-scoop": "/images/media/roaster-scoop.jpg",
   "ppl-bed": "/images/media/ppl-bed.jpg",
+  // cup: Kostas Vourou, https://unsplash.com/photos/a-yellow-coffee-cup-sitting-on-top-of-a-white-table-sNTa1i1Vb5w (background removed)
+  cup: "/images/media/cup.webp",
 } as const;
 
 export type MediaKey = keyof typeof MEDIA;

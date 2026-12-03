@@ -10,7 +10,6 @@ import { MEDIA } from "@/data/media";
 import { PRODUCT_BY_ID } from "@/data/products";
 import { money } from "@/lib/money";
 import { roastDate } from "@/lib/roast";
-import { tint } from "@/lib/tint";
 import { useNow } from "@/hooks/useNow";
 
 export function Hero() {
@@ -62,14 +61,11 @@ export function Hero() {
           </li>
         </ul>
         <div className="hv-card">
-          {/* warmth rising off a fresh roast */}
-          <svg className="hv-steam" viewBox="0 0 80 90" aria-hidden="true">
-            <path d="M22 86c-8-12 8-20 0-32s8-22 0-34" />
-            <path d="M40 86c-8-12 8-20 0-32s8-22 0-34" />
-            <path d="M58 86c-8-12 8-20 0-32s8-22 0-34" />
-          </svg>
-          <Link className="hv-card-img" href="/product/daybreak" style={{ backgroundColor: tint(db.bg, 0.8) }}>
-            <img src={db.images.cut} alt="A bag of Morrow Daybreak" />
+          <Link className="hv-card-img" href="/product/daybreak">
+            <span className="hv-cup">
+              {/* Photo by Kostas Vourou on Unsplash, background removed */}
+              <img src={MEDIA.cup} alt="A fresh cup of Morrow Daybreak" width={759} height={600} />
+            </span>
           </Link>
           <div className="hv-card-txt">
             <span className="k">No. 01 · House blend</span>
@@ -80,7 +76,7 @@ export function Hero() {
           </div>
           <div className="hv-card-buy">
             <span className="pr">{money(db.price)}</span>
-            <button className="hv-plus" data-magnet aria-label="Add Daybreak to cart" onClick={(e) => add("daybreak", undefined, e.currentTarget.closest(".hv-card")?.querySelector(".hv-card-img img"))}>
+            <button className="hv-plus" data-magnet aria-label="Add Daybreak to cart" onClick={(e) => add("daybreak", undefined, e.currentTarget.closest(".hv-card")?.querySelector(".hv-cup img"))}>
               <Icon name="plus" />
             </button>
           </div>

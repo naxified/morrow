@@ -1620,10 +1620,13 @@
 .hv-stats b { display: flex; align-items: center; gap: 6px; font-size: 22px; font-weight: 600; letter-spacing: -.02em; }
 .hv-stats .st { width: 16px; height: 16px; background: var(--peach); -webkit-mask: var(--star) center / contain no-repeat; mask: var(--star) center / contain no-repeat; }
 .hv-stats li > span { display: block; margin-top: 2px; font-size: 13px; color: rgba(255, 255, 255, .62); }
-.hv-card { position: absolute; right: 28px; bottom: 28px; width: 400px; display: grid; grid-template-columns: 104px 1fr auto; align-items: center; gap: 18px; padding: 12px 18px 12px 12px; border-radius: 26px; background: rgba(255, 255, 255, .96); color: var(--ink); box-shadow: 0 30px 60px -24px rgba(0, 0, 0, .55); animation: hxFade 1s 1s var(--ease) both; }
-.hv-card-img { height: 120px; border-radius: 18px; display: grid; place-items: center; overflow: hidden; }
-.hv-card-img img { height: 86%; width: auto; transition: transform .6s var(--ease); }
-.hv-card:hover .hv-card-img img { transform: translateY(-4px) rotate(-4deg); }
+.hv-card { position: absolute; right: 28px; bottom: 28px; width: 420px; display: grid; grid-template-columns: 118px 1fr auto; align-items: center; gap: 18px; padding: 12px 18px 12px 12px; border-radius: 26px; background: rgba(255, 255, 255, .96); color: var(--ink); box-shadow: 0 30px 60px -24px rgba(0, 0, 0, .55); animation: hxFade 1s 1s var(--ease) both; }
+.hv-card-img { position: relative; height: 120px; border-radius: 18px; display: block; }
+/* the cup stands in the tile and rises past the top of the card, handle hanging over the left edge */
+.hv-cup { position: absolute; left: -40px; bottom: 24px; width: 168px; aspect-ratio: 759 / 600; transition: transform .6s var(--ease); }
+.hv-cup::before { content: ""; position: absolute; left: 28%; right: 2%; bottom: -5%; height: 16%; border-radius: 50%; background: radial-gradient(closest-side, rgba(58, 30, 12, .32), rgba(58, 30, 12, 0)); }
+.hv-cup img { display: block; width: 100%; height: auto; filter: drop-shadow(0 14px 14px rgba(58, 30, 12, .3)) drop-shadow(0 3px 3px rgba(58, 30, 12, .25)); }
+.hv-card:hover .hv-cup { transform: translateY(-4px) rotate(-2deg); }
 .hv-card-txt { min-width: 0; }
 .hv-card-txt .k { display: block; font-size: 12px; color: var(--ink-3); }
 .hv-card-txt .n { display: block; margin-top: 2px; font-size: 20px; font-weight: 600; letter-spacing: -.02em; }
@@ -1745,8 +1748,9 @@
   .hv-h1 { font-size: 84px; }
   .hv-h2 { font-size: 56px; }
   .hv-state { font-size: 40px; }
-  .hv-card { width: 340px; grid-template-columns: 84px 1fr auto; }
+  .hv-card { width: 384px; grid-template-columns: 96px 1fr auto; }
   .hv-card-img { height: 100px; }
+  .hv-cup { left: -32px; bottom: 20px; width: 140px; }
   .hv-meet-box, .hv-guji-box { padding: 72px 48px; gap: 24px; }
   .hv-slot { height: 440px; }
   .hv-roast-copy, .hv-sub-box .hx-sub-box { padding: 72px 56px; }
@@ -1769,8 +1773,9 @@
   .hv-ctas .btn { width: 100%; justify-content: space-between; }
   .hv-ctas .btn-glass { justify-content: center; }
   .hv-stats { display: none; }
-  .hv-card { position: relative; right: auto; bottom: auto; width: auto; margin-top: 22px; grid-template-columns: 76px 1fr auto; gap: 14px; padding: 8px 14px 8px 8px; border-radius: 20px; }
+  .hv-card { position: relative; right: auto; bottom: auto; width: auto; margin-top: 22px; grid-template-columns: 92px 1fr auto; gap: 12px; padding: 8px 14px 8px 8px; border-radius: 20px; }
   .hv-card-img { height: 88px; border-radius: 14px; }
+  .hv-cup { left: -12px; bottom: 26px; width: 104px; }
   .hv-card-txt .n { font-size: 17px; }
   .hv-intro { padding: 88px 0 72px; }
   .hv-state { font-size: 28px; line-height: 1.22; margin-top: 18px; }
