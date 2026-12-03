@@ -42,10 +42,9 @@ export function MegaMenu({ onPick }: { onPick: () => void }) {
         </div>
         <div className="mega-feat">
           {feat.map((f) => (
-            <Link key={f.title} className="mega-card" href={f.href} onClick={onPick} style={{ background: f.bg }}>
+            <Link key={f.title} className="mega-card" href={f.href} onClick={onPick} style={{ background: f.bg, color: "var(--ink)" }}>
               <b>{f.title}</b>
               <span>{f.sub}</span>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={f.img} alt="" />
             </Link>
           ))}
