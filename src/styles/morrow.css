@@ -17,9 +17,9 @@
   --r: 14px;
   --wrap: 1360px;
   --gut: 40px;
-  --sans: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
-  --display: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
-  --logo: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --sans: var(--font-schibsted), "Helvetica Neue", Arial, sans-serif;
+  --display: var(--font-schibsted), "Helvetica Neue", Arial, sans-serif;
+  --logo: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
   --roast: #1C130F;
   --roast-2: #2A1D17;
   --sun: #FFB547;
