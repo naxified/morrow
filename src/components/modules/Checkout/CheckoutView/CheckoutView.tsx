@@ -5,6 +5,7 @@ import { useState } from "react";
 import { useCart } from "@/components/modules/Store/useCart";
 import { Eyebrow } from "@/components/shared/Eyebrow";
 import { Icon } from "@/components/shared/Icon";
+import { useHydrated } from "@/hooks/useHydrated";
 import { money2 } from "@/lib/money";
 import { AddressFields } from "./AddressFields";
 import { checkoutTotals } from "./checkoutTotals";
@@ -18,8 +19,12 @@ export function CheckoutView() {
   const [code, setCode] = useState<string | null>(null);
   const co = useCheckout(cart, code);
   const totals = checkoutTotals(cart, !!code);
+  const hydrated = useHydrated();
 
   if (co.placed) return <OrderPlaced order={co.placed} />;
+
+  // The cart lives in the browser, so wait for it instead of flashing "empty"
+  if (!hydrated) return <div className="min-h-[60vh]" aria-busy="true" />;
 
   if (count === 0) {
     return (
