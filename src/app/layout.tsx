@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Archivo, Instrument_Serif, Schibsted_Grotesk } from "next/font/google";
 import "./globals.css";
+import "@/styles/morrow.css";
+import { StoreShell } from "@/components/modules/Layout/StoreShell";
 
 const sans = Schibsted_Grotesk({ variable: "--font-schibsted", subsets: ["latin"] });
 
@@ -15,8 +17,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${sans.variable} ${logo.variable} ${serif.variable} h-full antialiased`}>
-      <body className="flex min-h-full flex-col font-sans">{children}</body>
+    <html lang="en" className={`${sans.variable} ${logo.variable} ${serif.variable}`}>
+      <body>
+        <StoreShell>{children}</StoreShell>
+      </body>
     </html>
   );
 }
