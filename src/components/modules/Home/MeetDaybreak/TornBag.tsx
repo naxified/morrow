@@ -1,12 +1,14 @@
-import type { CSSProperties } from "react";
+"use client";
+
+import { useEffect, useRef, type CSSProperties } from "react";
 import { MEDIA } from "@/data/media";
 
 /*
  * The Daybreak bag, ready to be torn open as the section scrolls (styles in motion.css, "Meet Daybreak tear").
  * The photo is drawn twice and split along a ragged line just above the label: the strip above it peels
  * back, a dark opening with a foil rim shows behind it, and beans pour out in an arc.
- * Without scroll-driven animation support, or with reduced motion, the two halves simply meet and the
- * bag looks untouched.
+ * Browsers with scroll-driven animations run it all in CSS. Elsewhere a small scroll listener scrubs the
+ * same keyframes (see useTearFallback). With reduced motion the two halves simply meet and the bag looks untouched.
  */
 
 /** Height of the tear, as a share of the bag from its top edge. */
@@ -44,10 +46,70 @@ const POUR = [
   { sx: 26, x: -18, y: 105, r: 260, w: 12, b: 0 },
 ];
 
+/** Scene progress where each bean starts and lands; matches the CSS ranges. */
+const beanSpan = (k: number) => [0.44 + k * 0.022, 0.68 + k * 0.015] as const;
+const clamp01 = (n: number) => Math.min(1, Math.max(0, n));
+
+/**
+ * For browsers without CSS scroll timelines: marks the stage with .tb-js so the keyframes run paused, then
+ * sets each animation's time from how far the stage has scrolled through view, at most once per frame.
+ * The scene plays from 25% to 55% of the stage's pass through the viewport, like the CSS version.
+ */
+function useTearFallback(ref: React.RefObject<HTMLDivElement | null>) {
+  useEffect(() => {
+    const set = ref.current;
+    const stage = set?.closest<HTMLElement>(".hv-meet-stage");
+    if (!set || !stage) return;
+    if (CSS.supports("animation-timeline: view()") || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    stage.classList.add("tb-js");
+    const slot = set.parentElement!;
+    const scrub = (el: Element, name: string, t: number) => {
+      for (const a of el.getAnimations()) {
+        if (a.timeline === document.timeline && (a as CSSAnimation).animationName === name) a.currentTime = t * 1000;
+      }
+    };
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const r = stage.getBoundingClientRect();
+      const vh = window.innerHeight;
+      if (r.bottom < -200 || r.top > vh + 200) return;
+      const q = clamp01(((vh - r.top) / (vh + r.height) - 0.25) / 0.3);
+      for (const [el, name] of [[".tb-spark", "tbSpark"], [".tb-cut", "tbCut"], [".tb-top", "tbPeel"], [".tb-mouth", "tbMouth"]] as const) {
+        const node = slot.querySelector(el);
+        if (node) scrub(node, name, q);
+      }
+      scrub(set, "tbTilt", q);
+      slot.querySelectorAll<HTMLElement>(".tb-bn").forEach((bn, k) => {
+        const [a, b] = beanSpan(k);
+        const t = clamp01((q - a) / (b - a));
+        scrub(bn, "tbX", t);
+        const img = bn.firstElementChild;
+        if (img) scrub(img, bn.classList.contains("bounce") ? "tbYb" : "tbY", t);
+      });
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      stage.classList.remove("tb-js");
+    };
+  }, [ref]);
+}
+
 export function TornBag({ src, alt }: { src: string; alt: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useTearFallback(ref);
   return (
     <>
-      <div className="tb-set" style={{ "--cut": `${CUT}%` } as CSSProperties}>
+      <div ref={ref} className="tb-set" style={{ "--cut": `${CUT}%` } as CSSProperties}>
         <img className="tb-img tb-body" src={src} alt={alt} loading="lazy" style={{ clipPath: BODY_CLIP }} />
         <span className="tb-mouth" aria-hidden="true" />
         <img className="tb-img tb-top" src={src} alt="" aria-hidden="true" loading="lazy" style={{ clipPath: TOP_CLIP }} />
