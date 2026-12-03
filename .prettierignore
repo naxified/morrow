@@ -2,5 +2,6 @@
 node_modules
 pnpm-lock.yaml
 public
-# Ported line for line from the Morrow design file; keep its layout so diffs against the design stay readable.
+# Written in the same one-rule-per-line style as the Morrow design file so diffs against the design stay readable.
 src/styles/morrow.css
+src/styles/checkout.css
