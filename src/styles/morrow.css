@@ -293,3 +293,18 @@
 .why b { display: block; font-size: 19px; font-weight: 700; letter-spacing: -0.01em; }
 .why p { margin-top: 8px; font-size: 15px; color: var(--ink-2); }
 
+/* ---------- reviews ---------- */
+.rev-head { display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: end; margin-bottom: 40px; }
+.rev-score { display: flex; align-items: center; gap: 16px; }
+.rev-score .big { font-family: var(--display); font-weight: 600; font-size: 46px; line-height: 1;  letter-spacing: -.035em;}
+.revs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.rev { border-radius: var(--r-lg); box-shadow: inset 0 0 0 1px var(--line); padding: 28px; display: flex; flex-direction: column; gap: 14px; }
+.rev h4 { font-size: 17px; font-weight: 700; line-height: 1.3; }
+.rev p { font-size: 15px; color: var(--ink-2); flex: 1; }
+.rev-by { display: flex; align-items: center; gap: 12px; padding-top: 16px; border-top: 1px solid var(--line); }
+.rev-by .av { width: 44px; height: 54px; border-radius: 8px; background: var(--tile); overflow: hidden; flex: none; }
+.rev-by .av img { width: 100%; height: 100%; object-fit: cover; }
+.rev-by b { display: block; font-size: 14.5px; }
+.rev-by b + span { font-size: 13px; color: var(--ink-3); }
+.sample-note { margin-top: 18px; font-size: 13px; color: var(--ink-3); }
+
