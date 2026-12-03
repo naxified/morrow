@@ -97,16 +97,11 @@
 .pfx [data-magnet].mg-on { transition-duration: .18s, .25s, .25s, .25s, .25s; }
 
 /* product cards tilt toward the pointer, the bag lifts off its colour field and a glare follows */
-.pfx :is(.jc-media, .card-media) { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .7s var(--mo-ease), box-shadow .5s var(--ease); cursor: none; }
+.pfx :is(.jc-media, .card-media) { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .7s var(--mo-ease), box-shadow .5s var(--ease); }
 .pfx :is(.jc-media, .card-media).tilt-on { transition-duration: .15s, .5s; }
 .pfx :is(.jc-media, .card-media)::after { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; opacity: 0; background: radial-gradient(circle at var(--gx, 50%) var(--gy, 30%), rgba(255, 255, 255, .42), rgba(255, 255, 255, 0) 46%); transition: opacity .5s var(--ease); }
 .pfx :is(.jc-media, .card-media).tilt-on::after { opacity: 1; }
 .pfx .jc-media .jc-bag { translate: var(--bx, 0) var(--by, 0); transition: transform .7s var(--ease), translate .25s var(--mo-ease); }
-.pfx .card-media > a { cursor: none; }
-
-/* the "View" bubble that replaces the cursor over product images */
-.view-cur { position: fixed; left: -42px; top: -42px; z-index: 90; width: 84px; height: 84px; border-radius: 50%; display: grid; place-items: center; pointer-events: none; background: var(--ink); color: #fff; font-size: 13px; font-weight: 600; letter-spacing: .02em; scale: 0; transition: scale .35s var(--mo-ease), translate .12s linear; }
-.view-cur.on { scale: 1; }
 
 /* ---------- words ---------- */
 /* Intro statement: words go from faint to full ink, one after another, as the heading scrolls up the screen */

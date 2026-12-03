@@ -7,7 +7,6 @@ const FINE_POINTER = "(hover: hover) and (pointer: fine) and (prefers-reduced-mo
 
 const MAGNET = "[data-magnet]";
 const TILT = ".jc-media, .card-media";
-const VIEW = ".jc-media, .card-media > a";
 
 /** How far a magnetic button follows the pointer, as a share of the pointer's offset from its centre. */
 const PULL = 0.28;
@@ -28,7 +27,7 @@ function clearTilt(el: HTMLElement) {
 
 /**
  * One pointer listener for every mouse-follow effect on the site:
- * magnetic buttons, product card tilt with glare, and the "View" cursor.
+ * magnetic buttons and product card tilt with glare.
  * Work happens at most once per frame and only writes CSS variables, transforms and classes.
  */
 export function PointerFX() {
@@ -37,12 +36,6 @@ export function PointerFX() {
 
     const root = document.documentElement;
     root.classList.add("pfx");
-
-    const bubble = document.createElement("div");
-    bubble.className = "view-cur";
-    bubble.setAttribute("aria-hidden", "true");
-    bubble.textContent = "View";
-    document.body.appendChild(bubble);
 
     let x = 0;
     let y = 0;
@@ -90,9 +83,6 @@ export function PointerFX() {
         t.classList.add("tilt-on");
       }
 
-      const showView = !!el?.closest(VIEW);
-      bubble.classList.toggle("on", showView);
-      bubble.style.translate = `${x}px ${y}px`;
     };
 
     const onMove = (e: PointerEvent) => {
@@ -115,7 +105,6 @@ export function PointerFX() {
       root.removeEventListener("pointerleave", onLeave);
       if (magnet) clearMagnet(magnet);
       if (tilt) clearTilt(tilt);
-      bubble.remove();
       root.classList.remove("pfx");
     };
   }, []);
