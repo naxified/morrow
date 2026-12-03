@@ -1548,3 +1548,16 @@
 .mega::before { content: ""; position: absolute; left: 0; right: 0; top: -12px; height: 12px; }
 .mega-in { padding: 32px 32px 32px 40px; max-width: none; }
 
+/* footer */
+.ftr { margin: var(--frame); border-radius: 36px; }
+.ftr-note { border-radius: 0 0 36px 36px; }
+
+@media (max-width: 860px) {
+  :root { --frame: 10px; }
+  .hdr { top: 8px; }
+  .hdr-in { height: 58px; padding: 0 6px; }
+  .hdr-cta { display: none; }
+  .ftr { border-radius: 24px; }
+  .ftr-note { border-radius: 0 0 24px 24px; }
+}
+
