@@ -877,3 +877,25 @@
   .promo-tile { grid-column: 1 / -1; min-height: 300px; }
 }
 
+/* ---------- audit polish (v1) ---------- */
+.m { overflow-x: clip; }
+.m :is(h1, h2, h3, .h1, .h2, .dx) { text-wrap: balance; }
+.m p { text-wrap: pretty; }
+.h1 + .lead, .h2 + .lead, .h2 + p, .dx + p { margin-top: 18px; }
+.cat b { padding-right: 52px; }
+.cat:hover .packs img.a { transform: translateX(-80%) rotate(-9deg) translateY(-8px); }
+.cat:hover .packs img.b { transform: translateX(-20%) rotate(8deg) translateY(-14px); }
+.why .wi { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); margin-bottom: 28px; }
+.why > div { transition: background-color .3s var(--ease), transform .3s var(--ease); }
+.why > div:hover { background: #EBEBEB; }
+.band-copy .lead { margin-top: 18px; }
+@media (min-width: 861px) {
+  .sun-disc { right: -150px; bottom: -250px; }
+  .rail { margin-right: calc(50% - 50vw); padding-right: calc(50vw - 50%); grid-auto-columns: 296px; }
+}
+@media (max-width: 860px) {
+  .cat b { padding-right: 0; }
+  .why .wi { margin: 0; }
+}
+
+
