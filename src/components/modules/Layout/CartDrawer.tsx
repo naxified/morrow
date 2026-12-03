@@ -108,10 +108,10 @@ function CartTab() {
             <span>{money2(subtotal)}</span>
           </div>
           <p className="small">Taxes and shipping calculated at checkout.</p>
-          <button className="btn btn-ink btn-block btn-xl" onClick={() => ui.say("Checkout is turned off in this design concept")}>
+          <Link className="btn btn-ink btn-block btn-xl" href="/checkout" onClick={ui.closeDrawer}>
             <Icon name="lock" small />
             <span>Checkout · {money2(subtotal)}</span>
-          </button>
+          </Link>
           <PayRow />
         </div>
       )}
