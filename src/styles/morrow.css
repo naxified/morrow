@@ -113,3 +113,18 @@
 @keyframes pop { 0% { transform: scale(.4); } 60% { transform: scale(1.18); } 100% { transform: scale(1); } }
 .menu-btn { display: none; }
 
+/* mega menu */
+.mega { position: absolute; left: 0; right: 0; top: 100%; background: #fff; border-bottom: 1px solid var(--line); box-shadow: 0 24px 48px rgba(17, 17, 18, .08); animation: megaIn .3s var(--ease) both; }
+@keyframes megaIn { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+.mega-in { display: grid; grid-template-columns: 220px 220px 1fr; gap: 48px; padding: 36px 0 44px; }
+.mega h4 { font-size: 12px; font-weight: 700; letter-spacing: 0; color: var(--ink-3); margin-bottom: 12px; }
+.mega-list a { display: flex; justify-content: space-between; padding: 8px 0; font-size: 16px; font-weight: 600; }
+.mega-list a .n { color: var(--ink-3); font-weight: 500; font-size: 14px; }
+.mega-list a:hover { color: var(--accent); }
+.mega-feat { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.mega-card { position: relative; border-radius: var(--r-lg); overflow: hidden; height: 240px; padding: 22px; display: flex; flex-direction: column; }
+.mega-card img { position: absolute; right: 18px; bottom: -48px; height: 250px; width: auto; transform: rotate(6deg); transition: transform .4s var(--ease); }
+.mega-card:hover img { transform: rotate(2deg) translateY(-10px); }
+.mega-card b { position: relative; font-family: var(--display); font-weight: 600; font-size: 24px; line-height: 1; max-width: 9ch;  letter-spacing: -.035em;}
+.mega-card > span { position: relative; margin-top: 8px; font-size: 14px; font-weight: 600; }
+
