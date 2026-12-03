@@ -860,3 +860,20 @@
 .scene figcaption { position: absolute; left: 16px; bottom: 16px; right: 16px; background: rgba(255, 255, 255, .94); border-radius: 12px; padding: 10px 14px; font-size: 13.5px; font-weight: 600; }
 .lineup { grid-template-columns: repeat(7, 1fr); }
 
+/* ---------- mobile product grid: two up ---------- */
+@media (max-width: 860px) {
+  .grid4, .grid3 { grid-template-columns: 1fr 1fr; gap: 28px 10px; }
+  .card-media { border-radius: 14px; }
+  .card-badge { left: 8px; top: 8px; height: 24px; padding: 0 9px; font-size: 11px; }
+  .wish { right: 8px; top: 8px; width: 32px; height: 32px; }
+  .wish .ic { width: 16px; height: 16px; }
+  .card-body { padding-top: 10px; }
+  .card-top { flex-direction: column; gap: 1px; align-items: flex-start; }
+  .card-name, .card-price { font-size: 15px; }
+  .card-sub { font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .rating { font-size: 12px; gap: 4px; }
+  .card .stars i { width: 12px; height: 12px; }
+  .card .add { height: 40px; font-size: 13px; margin-top: 12px; }
+  .promo-tile { grid-column: 1 / -1; min-height: 300px; }
+}
+
