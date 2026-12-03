@@ -187,3 +187,11 @@ body:has(.sticky-buy.on) .to-top { bottom: 104px; }
 @media (prefers-reduced-motion: reduce) {
   .to-top { transition: opacity .2s; transform: none; }
 }
+
+/* ---------- header ---------- */
+/* one pill slides between nav items instead of each item lighting up on its own */
+.nav.has-pill { position: relative; }
+.nav.has-pill > a, .nav.has-pill > button { position: relative; z-index: 1; background: none !important; }
+.nav-pill { position: absolute; left: 0; top: calc(50% - 21px); height: 42px; width: 0; border-radius: 999px; background: rgba(21, 17, 15, .07); opacity: 0; pointer-events: none; transition: opacity .25s var(--ease); }
+.nav-pill.on { opacity: 1; }
+.nav-pill.ready { transition: opacity .25s var(--ease), translate .45s var(--mo-ease), width .45s var(--mo-ease); }

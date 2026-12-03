@@ -2,9 +2,10 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Icon } from "@/components/shared/Icon";
 import { Logo } from "@/components/shared/Logo";
+import { useNavPill } from "@/components/shared/Motion/useNavPill";
 import { useCart } from "@/components/modules/Store/useCart";
 import { useStoreUI } from "@/components/modules/Store/StoreUI";
 import { MegaMenu } from "./MegaMenu";
@@ -15,6 +16,8 @@ export function Header() {
   const ui = useStoreUI();
   const { count, wishIds, bump } = useCart();
   const wishCount = wishIds.length;
+  const navRef = useRef<HTMLElement>(null);
+  useNavPill(navRef, [path, mega]);
 
   return (
     <header className="hdr" onMouseLeave={() => setMega(false)}>
@@ -23,7 +26,8 @@ export function Header() {
           <Icon name="menu" />
         </button>
         <Logo />
-        <nav className="nav" aria-label="Main">
+        <nav className="nav" aria-label="Main" ref={navRef}>
+          <span className="nav-pill" aria-hidden="true" />
           <Link href="/" className={path === "/" ? "on" : ""}>
             Home
           </Link>
