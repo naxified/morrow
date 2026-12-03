@@ -1239,3 +1239,13 @@
   .hx-form button { font-size: 14px; }
 }
 
+/* ================= HOME v5 · scroll journey (jx- / jr- / jc-) ================= */
+.m { --esp: #16100D; --esp-2: #241913; --ember: #C2552F; --ember-hi: #E8743F; --blush: #F3DDD5; --on-dark: #F7EEE8; }
+.btn-ember { background: var(--ember); color: #fff; }
+.btn-ember:hover { background: #A8461F; box-shadow: 0 12px 28px rgba(194, 85, 47, .35); }
+.link.light { color: #fff; }
+.jx-label { font-size: 14px; font-weight: 600; color: var(--ember); letter-spacing: 0; }
+.jx-label.light { color: rgba(255, 255, 255, .72); }
+.jx-h2 { font-size: 72px; line-height: 1; letter-spacing: -.042em; font-weight: 600; margin-top: 18px; }
+.jx-lead { font-size: 19px; line-height: 1.55; color: var(--ink-2); max-width: 46ch; margin-top: 22px; }
+
