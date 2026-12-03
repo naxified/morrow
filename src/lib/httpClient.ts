@@ -37,7 +37,11 @@ export async function http<T>(method: Method, path: string, body?: unknown): Pro
 
   const json = (await res.json().catch(() => null)) as ApiResponse<T> | null;
   if (!res.ok || !json?.success) {
-    throw new ApiError(json?.message ?? "Something went wrong on our side. Please try again.", res.status, json?.requestId ?? res.headers.get("x-request-id") ?? undefined);
+    throw new ApiError(
+      json?.message ?? "Something went wrong on our side. Please try again.",
+      res.status,
+      json?.requestId ?? res.headers.get("x-request-id") ?? undefined,
+    );
   }
   return json.data as T;
 }

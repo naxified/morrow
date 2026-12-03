@@ -8,7 +8,9 @@ import { orderLookupSchema, type OrderLookupInput } from "@/zod/checkout.validat
 
 const check = (input: OrderLookupInput) => {
   const parsed = orderLookupSchema.safeParse(input);
-  return parsed.success ? { ok: true as const, data: parsed.data } : { ok: false as const, message: parsed.error.issues[0]?.message ?? "Please check the form." };
+  return parsed.success
+    ? { ok: true as const, data: parsed.data }
+    : { ok: false as const, message: parsed.error.issues[0]?.message ?? "Please check the form." };
 };
 
 /** Finds an order by its number and the email it was placed with. */

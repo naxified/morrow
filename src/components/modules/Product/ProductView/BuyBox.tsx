@@ -157,10 +157,7 @@ export function BuyBox({ p, buy, buyRef, onReviews }: Props) {
           {buy.addLabel}
         </button>
       </div>
-      <button
-        className="btn btn-line btn-xl btn-block mt-2.5"
-        onClick={buy.buyNow}
-      >
+      <button className="btn btn-line btn-xl btn-block mt-2.5" onClick={buy.buyNow}>
         Buy it now
       </button>
       <button className={wished ? "wish-line on" : "wish-line"} aria-pressed={wished} onClick={() => ui.toggleWish(p.id)}>

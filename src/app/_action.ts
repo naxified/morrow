@@ -12,6 +12,7 @@ export async function joinNewsletter(email: string): Promise<ActionResult<Newsle
   const parsed = newsletterSchema.safeParse({ email });
   if (!parsed.success) return { success: false, message: parsed.error.issues[0]?.message ?? "Please check your email" };
   // Without an API the store runs as a design concept and shows the sample code
-  if (!getEnv().apiUrl) return { success: true, message: "You are in", data: { email: parsed.data.email, discountCode: "MORNING15", alreadySubscribed: false } };
+  if (!getEnv().apiUrl)
+    return { success: true, message: "You are in", data: { email: parsed.data.email, discountCode: "MORNING15", alreadySubscribed: false } };
   return attempt(() => newsletterService.subscribe(parsed.data.email), "You are in");
 }
