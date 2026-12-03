@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowIn } from "@/components/shared/ArrowIn";
 import { Eyebrow } from "@/components/shared/Eyebrow";
 import { Icon } from "@/components/shared/Icon";
+import { InkWords } from "@/components/shared/Motion/InkWords";
 import { MEDIA } from "@/data/media";
 import { useNow } from "@/hooks/useNow";
 import { nextRoast } from "@/lib/roast";
@@ -17,10 +18,12 @@ export function Intro() {
         <div className="hv-intro-head">
           <div>
             <Eyebrow className="hx-up">Why Morrow</Eyebrow>
-            <h2 id="intro-h" className="hv-state hx-up">
-              You should taste <em>the farm,</em>
+            <h2 id="intro-h" className="hv-state hx-up ink">
+              <InkWords text="You should taste" /> <em><InkWords text="the farm," from={3} /></em>
               <br />
-              <span className="mute">not the warehouse.</span>
+              <span className="mute">
+                <InkWords text="not the warehouse." from={5} />
+              </span>
             </h2>
           </div>
           <div className="hv-intro-side hx-up">

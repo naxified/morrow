@@ -103,3 +103,13 @@
 /* the "View" bubble that replaces the cursor over product images */
 .view-cur { position: fixed; left: -42px; top: -42px; z-index: 90; width: 84px; height: 84px; border-radius: 50%; display: grid; place-items: center; pointer-events: none; background: var(--ink); color: #fff; font-size: 13px; font-weight: 600; letter-spacing: .02em; scale: 0; transition: scale .35s var(--mo-ease), translate .12s linear; }
 .view-cur.on { scale: 1; }
+
+/* ---------- words ---------- */
+/* Intro statement: words go from faint to full ink, one after another, as the heading scrolls up the screen */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .ink { view-timeline-name: --ink; }
+    .ink .ink-w { animation: moInkW linear both; animation-timeline: --ink; animation-range: cover calc(8% + var(--i) * 3.2%) cover calc(16% + var(--i) * 3.2%); }
+    @keyframes moInkW { from { opacity: .14; } to { opacity: 1; } }
+  }
+}
