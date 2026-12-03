@@ -166,3 +166,11 @@
 .stage.dark-ink .hero-dots button { background: rgba(17, 17, 18, .2); }
 .stage.dark-ink .hero-dots button.on::after { background: var(--ink); }
 
+/* trust strip */
+.trust { display: grid; grid-template-columns: repeat(4, 1fr); padding: 28px 0; border-bottom: 1px solid var(--line); }
+.trust > div { display: flex; align-items: center; gap: 14px; padding: 0 24px; border-left: 1px solid var(--line); }
+.trust > div:first-child { border-left: 0; padding-left: 0; }
+.trust .ti { width: 44px; height: 44px; border-radius: 50%; background: var(--soft); display: grid; place-items: center; flex: none; }
+.trust b { display: block; font-size: 15px; font-weight: 700; line-height: 1.25; }
+.trust span { font-size: 13.5px; color: var(--ink-3); }
+
