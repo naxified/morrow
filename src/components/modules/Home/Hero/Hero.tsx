@@ -5,6 +5,7 @@ import { ArrowIn } from "@/components/shared/ArrowIn";
 import { CountUp } from "@/components/shared/Motion/CountUp";
 import { RiseTitle } from "@/components/shared/Motion/RiseTitle";
 import { Icon } from "@/components/shared/Icon";
+import { CupSteam } from "./CupSteam";
 import { useStoreUI } from "@/components/modules/Store/StoreUI";
 import { MEDIA } from "@/data/media";
 import { PRODUCT_BY_ID } from "@/data/products";
@@ -63,6 +64,7 @@ export function Hero() {
         <div className="hv-card">
           <Link className="hv-card-img" href="/product/daybreak">
             <span className="hv-cup">
+              <CupSteam />
               {/* Photo by Kostas Vourou on Unsplash, background removed */}
               <img src={MEDIA.cup} alt="A fresh cup of Morrow Daybreak" width={759} height={600} />
             </span>
