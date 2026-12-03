@@ -325,3 +325,22 @@ body:has(.sticky-buy.on) .to-top { bottom: 104px; }
   .coll-stack img.k1 { animation-delay: .35s; }
   .coll-stack img.k2 { animation-delay: .45s; }
 }
+
+/* ---------- product page ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .mo-seq > :nth-child(n + 6) { animation-delay: 1.02s; }
+  /* the main photo unmasks from the middle and the thumbnails follow down the side */
+  .gallery .main-img { animation: moUnmask 1.2s .1s var(--mo-ease) both; }
+  .gallery .thumbs button { animation: moItem .6s var(--mo-ease) both; animation-delay: calc(.45s + var(--t, 0) * .07s); }
+  .gallery .thumbs button:nth-child(2) { --t: 1; }
+  .gallery .thumbs button:nth-child(3) { --t: 2; }
+  .gallery .thumbs button:nth-child(4) { --t: 3; }
+  .gallery .thumbs button:nth-child(n + 5) { --t: 4; }
+  @keyframes moUnmask { from { clip-path: inset(9% 9% 9% 9% round 40px); transform: scale(1.04); } to { clip-path: inset(0 round 0); transform: none; } }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* rating bars and taste meters fill as they come into view */
+    .dist .track i, .pr-row .track i { transform-origin: left; animation: moDraw linear both; animation-timeline: view(); animation-range: entry 20% cover 40%; }
+  }
+}

@@ -11,6 +11,7 @@ import type { Product } from "@/types/product.types";
 import { DetailsAccordion } from "./DetailsAccordion";
 import { perUnit, sizeNote, specs } from "./productHelpers";
 import type { Purchase } from "./usePurchase";
+import { RiseTitle } from "@/components/shared/Motion/RiseTitle";
 
 const GRINDS = ["Whole bean", "Drip", "Espresso", "French press", "Pour-over"];
 const FREQS = [2, 3, 4, 6];
@@ -33,12 +34,12 @@ export function BuyBox({ p, buy, buyRef, onReviews }: Props) {
   const freeLeft = FREE_SHIP - total;
 
   return (
-    <div className="info">
+    <div className="info mo-seq">
       <p className="eyebrow">
         {p.tag}
         {badge && <span className="pill-b">{badge}</span>}
       </p>
-      <h1 className="h1">{p.name}</h1>
+      <RiseTitle className="h1" text={p.name} />
       <div className="rating">
         <Stars rating={p.rating} />
         <span>{p.rating.toFixed(1)}</span>
