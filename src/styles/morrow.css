@@ -561,6 +561,9 @@
 /* the hero sits 16px from the viewport edge; its copy lines up with the content box */
 @media (min-width: 861px) {
   .story-hero .in { padding-left: max(calc(var(--gut) - 16px), calc((100% - var(--cw)) / 2)); padding-right: max(calc(var(--gut) - 16px), calc((100% - var(--cw)) / 2)); }
+  /* on wide screens the copy sits in the vertical middle, so the shade leans left behind it instead of pooling at the bottom */
+  .story-hero { align-items: center; }
+  .story-hero::before { background: linear-gradient(90deg, rgba(0, 0, 0, .55) 0%, rgba(0, 0, 0, .28) 45%, rgba(0, 0, 0, .04) 75%), linear-gradient(180deg, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, .3)); }
 }
 .statement { font-weight: 600; font-size: 42px; line-height: 1.12; letter-spacing: -0.015em; max-width: 26ch; }
 .statement em { font-style: normal; color: var(--accent); }
