@@ -20,6 +20,7 @@ Open http://localhost:3000.
 | `pnpm start`     | Serve the production build      |
 | `pnpm lint`      | Run ESLint                      |
 | `pnpm typecheck` | Type check with TypeScript      |
+| `pnpm test`      | Run the Vitest unit tests       |
 | `pnpm format`    | Format everything with Prettier |
 
 ## Pages
