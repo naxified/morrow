@@ -723,3 +723,32 @@
   .faq-wrap { grid-template-columns: 1fr; gap: 32px; }
 }
 
+/* ---------- shop extras ---------- */
+.coll-stack { width: 420px; height: 220px; border-radius: var(--r-xl); position: relative; overflow: hidden; animation: fadeIn .5s both; }
+.coll-stack img { position: absolute; bottom: -34px; height: 210px; width: auto; filter: drop-shadow(0 14px 18px rgba(0, 0, 0, .18)); transition: transform .5s var(--ease); }
+.coll-stack img.k0 { left: 34px; transform: rotate(-8deg); z-index: 1; }
+.coll-stack img.k1 { left: 50%; margin-left: -70px; bottom: -18px; height: 228px; z-index: 3; }
+.coll-stack img.k2 { right: 34px; transform: rotate(8deg); z-index: 2; }
+.coll-stack:hover img.k0 { transform: rotate(-12deg) translateY(-6px); }
+.coll-stack:hover img.k2 { transform: rotate(12deg) translateY(-6px); }
+.f-help { margin-top: 22px; border-radius: var(--r); background: var(--soft); padding: 18px; font-size: 14px; }
+.f-help b { display: block; font-size: 15px; }
+.f-help p { color: var(--ink-2); margin-top: 4px; }
+.f-help a { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.ic-sm { width: 16px; height: 16px; }
+.active-f .clear-all { background: none; text-decoration: underline; text-underline-offset: 3px; color: var(--ink-2); }
+.shop-help { display: grid; grid-template-columns: 1fr 2fr; gap: 48px; align-items: end; border-top: 1px solid var(--line); padding-top: 64px; }
+.help-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.help-cards a { border-radius: var(--r-lg); background: var(--soft); padding: 24px; display: flex; flex-direction: column; gap: 4px; transition: transform .3s var(--ease), background-color .3s; }
+.help-cards a:hover { transform: translateY(-4px); background: #EFEFF1; }
+.help-cards .hi { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; margin-bottom: 18px; }
+.help-cards b { font-size: 17px; }
+.help-cards span:last-child { color: var(--ink-2); font-size: 14.5px; }
+@media (max-width: 860px) {
+  .coll-stack { width: 100%; height: 180px; }
+  .coll-stack img { height: 170px; }
+  .coll-stack img.k1 { height: 186px; }
+  .shop-help { grid-template-columns: 1fr; gap: 24px; padding-top: 40px; }
+  .help-cards { grid-template-columns: 1fr; }
+}
+
