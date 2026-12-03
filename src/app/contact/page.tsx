@@ -18,7 +18,7 @@ export default function ContactPage() {
           <RiseTitle id="ct-h" className="ct-h1" text="Talk to a" accent="real person." />
           <p className="lead">Orders, subscriptions, brewing help or wholesale: the people who roast your coffee read every message.</p>
         </div>
-        <div className="ct-grid">
+        <div className="ct-grid mo-rise-kids">
           <ContactForm />
           <ContactAside />
         </div>

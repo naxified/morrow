@@ -260,3 +260,20 @@ body:has(.sticky-buy.on) .to-top { bottom: 104px; }
   .mo-seq > :nth-child(5) { animation-delay: .94s; }
   @keyframes moSeq { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 }
+
+/* ---------- above-the-fold blocks: rise after the page head (pure CSS, so they show without JS) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .mo-rise { animation: moSeq 1s calc(var(--d, .55) * 1s) var(--mo-ease) both; }
+  .mo-rise-kids > * { animation: moSeq 1s var(--mo-ease) both; animation-delay: .55s; }
+  .mo-rise-kids > :nth-child(2) { animation-delay: .67s; }
+  .mo-rise-kids > :nth-child(3) { animation-delay: .79s; }
+  .mo-rise-kids > :nth-child(4) { animation-delay: .91s; }
+  .mo-rise-kids > :nth-child(n + 5) { animation-delay: 1.03s; }
+  /* nested lists continue the count from their parent's slot */
+  .mo-rise-kids .mo-rise-kids > * { animation-delay: calc(.75s + var(--k, 0) * .1s); }
+  .mo-rise-kids .mo-rise-kids > :nth-child(2) { --k: 1; }
+  .mo-rise-kids .mo-rise-kids > :nth-child(3) { --k: 2; }
+  .mo-rise-kids .mo-rise-kids > :nth-child(4) { --k: 3; }
+}
+.nf .rise { margin: 0 auto 6px; text-align: center; }
+.pg-head .rise-ink, .nf .rise-ink { color: var(--accent); }

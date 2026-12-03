@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { WishlistView } from "@/components/modules/Wishlist/WishlistView/WishlistView";
 import { Eyebrow } from "@/components/shared/Eyebrow";
+import { RiseTitle } from "@/components/shared/Motion/RiseTitle";
 
 export const metadata: Metadata = {
   title: "Your wishlist · Morrow Coffee Roasters",
@@ -11,12 +12,14 @@ export default function WishlistPage() {
   return (
     <section className="pg">
       <div className="wrap">
-        <div className="pg-head">
+        <div className="pg-head mo-seq">
           <Eyebrow>Wishlist</Eyebrow>
-          <h1 className="h2">Saved for later.</h1>
+          <RiseTitle className="h2" text="Saved" accent="for later." />
           <p>Your favorites stay in this browser, so they are here next time you visit.</p>
         </div>
-        <WishlistView />
+        <div className="mo-rise">
+          <WishlistView />
+        </div>
       </div>
     </section>
   );

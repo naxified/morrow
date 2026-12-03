@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { OrderLookup } from "@/components/modules/Order/OrderLookup/OrderLookup";
 import { Eyebrow } from "@/components/shared/Eyebrow";
+import { RiseTitle } from "@/components/shared/Motion/RiseTitle";
 
 export const metadata: Metadata = {
   title: "Track your order · Morrow Coffee Roasters",
@@ -19,14 +20,16 @@ export default function OrdersPage({ searchParams }: PageProps<"/orders">) {
   return (
     <section className="pg">
       <div className="wrap">
-        <div className="pg-head">
+        <div className="pg-head mo-seq">
           <Eyebrow>Orders</Eyebrow>
-          <h1 className="h2">Track your order.</h1>
+          <RiseTitle className="h2" text="Track your" accent="order." />
           <p>Enter the order number from your receipt and the email you used. You can cancel any order until it starts roasting on Tuesday.</p>
         </div>
-        <Suspense fallback={<OrderLookup />}>
-          <LookupFromLink searchParams={searchParams} />
-        </Suspense>
+        <div className="mo-rise">
+          <Suspense fallback={<OrderLookup />}>
+            <LookupFromLink searchParams={searchParams} />
+          </Suspense>
+        </div>
       </div>
     </section>
   );

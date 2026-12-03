@@ -13,6 +13,7 @@ import { CheckoutSummary } from "./CheckoutSummary";
 import { DiscountField } from "./DiscountField";
 import { OrderPlaced } from "./OrderPlaced";
 import { useCheckout } from "./useCheckout";
+import { RiseTitle } from "@/components/shared/Motion/RiseTitle";
 
 export function CheckoutView() {
   const { cart, count } = useCart();
@@ -43,12 +44,12 @@ export function CheckoutView() {
 
   return (
     <>
-      <div className="pg-head">
+      <div className="pg-head mo-seq">
         <Eyebrow>Checkout</Eyebrow>
-        <h1 className="h2">Almost there.</h1>
+        <RiseTitle className="h2" text="Almost" accent="there." />
         <p>Fresh from Tuesday&apos;s roast. Shipping is free over $40 and on every subscription.</p>
       </div>
-      <div className="co">
+      <div className="co mo-rise">
         <form
           noValidate
           onSubmit={(e) => {

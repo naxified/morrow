@@ -4,7 +4,7 @@ import { Icon } from "@/components/shared/Icon";
 /** Ways to reach the team besides the form: email and hours, order tracking, the FAQ and wholesale. */
 export function ContactAside() {
   return (
-    <aside className="ct-aside" aria-label="Other ways to reach us">
+    <aside className="ct-aside mo-rise-kids" aria-label="Other ways to reach us">
       <div className="ct-card">
         <span className="k">Write to us</span>
         <a className="ct-big" href="mailto:hello@morrowcoffee.com">
