@@ -7,7 +7,7 @@ import { useStoreUI } from "@/components/modules/Store/StoreUI";
 import { PRODUCT_BY_ID } from "@/data/products";
 import { money } from "@/lib/money";
 import { tint } from "@/lib/tint";
-import { matchScore, pickCoffee, QUESTIONS, whyLine, type Answers } from "./finder";
+import { matchScore, pickCoffee, QUESTIONS, whyLine, type Answers } from "./finderQuiz";
 
 export function Finder() {
   const { add } = useStoreUI();

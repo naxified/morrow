@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { PRODUCT_BY_ID } from "@/data/products";
-import { matchScore, pickCoffee, whyLine, type Answers } from "./finder";
+import { matchScore, pickCoffee, whyLine, type Answers } from "./finderQuiz";
 
 describe("pickCoffee", () => {
   it("suggests pods for pod brewers", () => {
