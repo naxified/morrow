@@ -1801,6 +1801,17 @@
   .hv-slot { height: 300px; }
 }
 
+/* Full-bleed boxes keep their rounded frame, but their content lines up with the content box.
+   Padding percentages read the box's parent (frame-inset) width; in the two-column boxes they
+   read one column, which is half of it, hence 100% - --cw / 2. Placed after the breakpoint
+   rules above so it wins on tablets too. */
+@media (min-width: 861px) {
+  .hv-meet-box, .hv-guji-box { padding-left: max(calc(var(--gut) - var(--frame)), calc((100% - var(--cw)) / 2)); padding-right: max(calc(var(--gut) - var(--frame)), calc((100% - var(--cw)) / 2)); }
+  .hv-roast-copy { max-width: none; padding-right: max(calc(var(--gut) - var(--frame)), calc(100% - var(--cw) / 2)); }
+  .hv-sub-box .hx-sub-box { padding-left: max(calc(var(--gut) - var(--frame)), calc(100% - var(--cw) / 2)); }
+  .hx-finder .hx-qz { padding-left: max(calc(var(--gut) - var(--frame)), calc((100% - var(--frame) * 2 - var(--cw)) / 2)); padding-right: max(calc(var(--gut) - var(--frame)), calc((100% - var(--frame) * 2 - var(--cw)) / 2)); }
+}
+
 /* ===== HOME v6.1: Why Morrow proof bento ===== */
 .hv-intro { padding: 136px 0 120px; }
 .hv-intro-head { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 64px; align-items: end; }
