@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useState, useTransition, type FormEvent } from "react";
+import { joinNewsletter } from "@/app/_action";
 import { Eyebrow } from "@/components/shared/Eyebrow";
 import { Icon } from "@/components/shared/Icon";
 import { MEDIA } from "@/data/media";
@@ -9,7 +10,8 @@ import { newsletterSchema } from "@/zod/newsletter.validation";
 export function Newsletter() {
   const [email, setEmail] = useState("");
   const [error, setError] = useState("");
-  const [joined, setJoined] = useState(false);
+  const [joined, setJoined] = useState<{ code: string | null; again: boolean } | null>(null);
+  const [pending, startTransition] = useTransition();
 
   const join = (e: FormEvent) => {
     e.preventDefault();
@@ -18,7 +20,11 @@ export function Newsletter() {
       setError(parsed.error.issues[0]?.message ?? "Please check your email");
       return;
     }
-    setJoined(true);
+    startTransition(async () => {
+      const res = await joinNewsletter(parsed.data.email);
+      if (res.success) setJoined({ code: res.data.discountCode, again: res.data.alreadySubscribed });
+      else setError(res.message);
+    });
   };
 
   return (
@@ -37,9 +43,15 @@ export function Newsletter() {
           <p className="hx-news-sub hx-up">New roasts, brew guides and first pick of seasonal coffees. One email a week, on roast day.</p>
           {joined ? (
             <div className="hx-ok" role="status">
-              <b>You are in.</b>
+              <b>{joined.again ? "You are already on the list." : "You are in."}</b>
               <span>
-                Use code <em>MORNING15</em> at checkout for 15% off your first order.
+                {joined.code ? (
+                  <>
+                    Use code <em>{joined.code}</em> at checkout for 15% off your first order.
+                  </>
+                ) : (
+                  "Your welcome code has been used. See you on Tuesday."
+                )}
               </span>
             </div>
           ) : (
@@ -60,8 +72,8 @@ export function Newsletter() {
                   autoComplete="email"
                   aria-invalid={!!error}
                 />
-                <button type="submit">
-                  Subscribe <Icon name="arrowRight" small />
+                <button type="submit" disabled={pending}>
+                  {pending ? "Joining" : "Subscribe"} <Icon name="arrowRight" small />
                 </button>
               </form>
               {error && (
