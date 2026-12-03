@@ -20,3 +20,11 @@ export function money2(n: number): string {
 export function subPrice(n: number): number {
   return round(n * (1 - SUB_DISCOUNT));
 }
+
+/** Flat US shipping on one-off orders under the free shipping line. */
+export const FLAT_SHIPPING = 6;
+
+/** Shipping for a cart, matching the API: free over $40 or whenever a subscription is in the cart. */
+export function shippingFor(subtotal: number, hasSubscription: boolean): number {
+  return subtotal === 0 || hasSubscription || subtotal >= FREE_SHIP ? 0 : FLAT_SHIPPING;
+}
