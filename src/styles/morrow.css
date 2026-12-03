@@ -1618,3 +1618,14 @@
 .hv-plus:hover { transform: rotate(90deg); background: var(--accent); }
 .hv-plus .ic { width: 18px; height: 18px; }
 
+/* intro */
+.hv-intro { padding: 140px 0 128px; }
+.hv-state { margin-top: 28px; font-size: 52px; line-height: 1.12; letter-spacing: -.036em; font-weight: 500; max-width: 1180px; }
+.hv-state em { color: var(--accent); }
+.hv-facts { margin-top: 84px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.hv-facts li { padding: 32px 32px 36px; border-radius: 28px; background: var(--soft); transition: background-color .3s var(--ease), transform .4s var(--ease); }
+.hv-facts li:hover { background: #ECECED; }
+.hv-facts .ico { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: #fff; color: var(--accent); margin-bottom: 64px; }
+.hv-facts b { display: block; font-size: 21px; font-weight: 600; letter-spacing: -.02em; }
+.hv-facts span:not(.ico) { display: block; margin-top: 8px; font-size: 15px; line-height: 1.55; color: var(--ink-3); max-width: 34ch; }
+
