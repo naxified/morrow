@@ -56,7 +56,7 @@ export function Hero() {
           <span className="hv-card-img">
             <span className="hv-cup">
               <CupSteam />
-              <img src={MEDIA.cup} alt="A Morrow cup of Daybreak on a saucer of roasted beans" width={760} height={319} />
+              <img src={MEDIA.cup} alt="A cream Morrow cup of milky Daybreak coffee on its saucer" width={880} height={554} />
             </span>
           </span>
           <span className="hv-card-txt">
