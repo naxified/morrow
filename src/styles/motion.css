@@ -61,3 +61,24 @@
     @keyframes moBagRiseSm { from { transform: translateY(60px) rotate(-6deg); } to { transform: translateY(-40px) rotate(4deg); } }
   }
 }
+
+/* ---------- hero headline ---------- */
+/* "Coffee worth" rises letter by letter out of its line mask; "waking up" is then inked in
+   left to right, like a pen stroke, and a warm light runs across it every few seconds. */
+.hv-letters .w { display: inline-block; white-space: nowrap; }
+.hv-letters .ch { display: inline-block; }
+.hv-ink { display: inline-block; padding: 0 .1em .12em 0; margin: 0 -.1em -.12em 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .hv-h1 .ln > .hv-letters { animation: none; }
+  .hv-letters .ch { transform-origin: 0 100%; animation: moCh 1.05s calc(.12s + var(--i) * 38ms) var(--mo-ease) both; }
+  @keyframes moCh { from { transform: translateY(108%) rotate(9deg); } to { transform: none; } }
+
+  .hv-h1 .ln:nth-child(3) > span { animation-delay: .5s; }
+  .hv-h1 .hv-ink {
+    background: linear-gradient(105deg, var(--peach) 0 42%, #FFE7CF 50%, var(--peach) 58% 100%) 120% 0 / 260% 100% repeat-x;
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    animation: moInk 1.3s .75s cubic-bezier(.6, .1, .2, 1) both, moShine 7s 2.2s ease-in-out infinite;
+  }
+  @keyframes moInk { from { clip-path: inset(-20% 100% -30% -10%); } to { clip-path: inset(-20% -10% -30% -10%); } }
+  @keyframes moShine { 0% { background-position: 120% 0; } 22%, 100% { background-position: -20% 0; } }
+}
