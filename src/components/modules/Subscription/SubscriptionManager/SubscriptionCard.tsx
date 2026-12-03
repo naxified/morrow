@@ -1,6 +1,6 @@
 "use client";
 
-import { useTransition } from "react";
+import { useState, useTransition } from "react";
 import { changeSubscription } from "@/app/subscriptions/_action";
 import { useStoreUI } from "@/components/modules/Store/StoreUI";
 import { shortDay } from "@/lib/dates";
@@ -13,11 +13,13 @@ const STATUS: Record<Subscription["status"], string> = { active: "Active", pause
 export function SubscriptionCard({ sub, onChange }: { sub: Subscription; onChange: (s: Subscription) => void }) {
   const ui = useStoreUI();
   const [pending, startTransition] = useTransition();
+  const [confirming, setConfirming] = useState(false);
 
   const act = (action: SubscriptionAction) =>
     startTransition(async () => {
       const res = await changeSubscription(sub.id, sub.email, action);
       ui.say(res.message);
+      setConfirming(false);
       if (res.success) onChange(res.data);
     });
 
@@ -59,11 +61,21 @@ export function SubscriptionCard({ sub, onChange }: { sub: Subscription; onChang
             Resume
           </button>
         )}
-        {sub.status !== "cancelled" && (
-          <button className="btn btn-line btn-sm" onClick={() => act("cancel")} disabled={pending}>
-            Cancel
-          </button>
-        )}
+        {sub.status !== "cancelled" &&
+          (confirming ? (
+            <>
+              <button className="btn btn-ink btn-sm" onClick={() => act("cancel")} disabled={pending}>
+                Yes, cancel
+              </button>
+              <button className="btn btn-line btn-sm" onClick={() => setConfirming(false)} disabled={pending}>
+                Keep it
+              </button>
+            </>
+          ) : (
+            <button className="btn btn-line btn-sm" onClick={() => setConfirming(true)} disabled={pending}>
+              Cancel
+            </button>
+          ))}
       </div>
     </article>
   );
