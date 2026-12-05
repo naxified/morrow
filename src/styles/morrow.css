@@ -1612,22 +1612,22 @@
 .hv-stats b { display: flex; align-items: center; gap: 6px; font-size: 22px; font-weight: 600; letter-spacing: -.02em; }
 .hv-stats .st { width: 16px; height: 16px; background: var(--peach); -webkit-mask: var(--star) center / contain no-repeat; mask: var(--star) center / contain no-repeat; }
 .hv-stats li > span { display: block; margin-top: 2px; font-size: 13px; color: rgba(255, 255, 255, .62); }
-.hv-card { position: absolute; right: 28px; bottom: 28px; width: 540px; display: grid; grid-template-columns: 232px 1fr auto; align-items: center; gap: 18px; padding: 12px 18px 12px 12px; border-radius: 26px; background: rgba(255, 255, 255, .96); color: var(--ink); box-shadow: 0 30px 60px -24px rgba(0, 0, 0, .55); animation: hxFade 1s 1s var(--ease) both; }
-.hv-card-img { position: relative; height: 72px; display: block; }
+.hv-card { position: absolute; right: 28px; bottom: 28px; width: 640px; display: grid; grid-template-columns: 300px 1fr auto; align-items: center; gap: 24px; padding: 16px 26px 16px 16px; border-radius: 30px; background: rgba(255, 255, 255, .96); color: var(--ink); box-shadow: 0 30px 60px -24px rgba(0, 0, 0, .55); animation: hxFade 1s 1s var(--ease) both; }
+.hv-card-img { position: relative; height: 100px; display: block; }
 /* the cup and saucer stand on the card's left side, hang a little past its edge and rise above its top */
-.hv-cup { position: absolute; left: -72px; bottom: 0; width: 300px; aspect-ratio: 880 / 554; }
+.hv-cup { position: absolute; left: -8px; bottom: 0; width: 300px; aspect-ratio: 880 / 554; }
 .hv-cup::before { content: ""; position: absolute; left: 4%; right: 4%; bottom: -4%; height: 14%; border-radius: 50%; background: radial-gradient(closest-side, rgba(58, 30, 12, .34), rgba(58, 30, 12, 0)); }
 .hv-cup img { position: relative; display: block; width: 100%; height: auto; filter: drop-shadow(0 6px 6px rgba(58, 30, 12, .22)); }
 .hv-card-txt { min-width: 0; }
-.hv-card-txt .k { display: block; font-size: 12px; color: var(--ink-3); }
-.hv-card-txt .n { display: block; margin-top: 2px; font-size: 20px; font-weight: 600; letter-spacing: -.02em; }
-.hv-card-txt .d { display: block; margin-top: 2px; font-size: 13px; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hv-card-txt .k { display: block; font-size: 13.5px; color: var(--ink-3); }
+.hv-card-txt .n { display: block; margin-top: 3px; font-size: 25px; font-weight: 600; letter-spacing: -.02em; }
+.hv-card-txt .d { display: block; margin-top: 3px; font-size: 15px; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .hv-card:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
-.hv-card-go { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
-.hv-card-go .pr { font-size: 16px; font-weight: 600; }
-.hv-card-go .go { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 600; color: var(--accent); transition: color .2s; }
+.hv-card-go { display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
+.hv-card-go .pr { font-size: 20px; font-weight: 600; }
+.hv-card-go .go { display: inline-flex; align-items: center; gap: 4px; font-size: 14.5px; font-weight: 600; color: var(--accent); transition: color .2s; }
 .hv-card:hover .go { color: var(--accent-2); }
-.hv-card-go .go .ic { width: 14px; height: 14px; }
+.hv-card-go .go .ic { width: 15px; height: 15px; }
 /* loose beans around the card: they drop in and settle once the card is in */
 @keyframes hvBean { from { opacity: 0; transform: translateY(-26px) rotate(-40deg) scale(.8); } to { opacity: 1; transform: none; } }
 /* hero copy, stats and product card sit on the content box edges; the photo stays full-bleed.
@@ -1737,9 +1737,12 @@
   .hv-h1 { font-size: 84px; }
   .hv-h2 { font-size: 56px; }
   .hv-state { font-size: 40px; }
-  .hv-card { width: 440px; grid-template-columns: 176px 1fr auto; }
-  .hv-card-img { height: 64px; }
-  .hv-cup { left: -54px; width: 236px; }
+  .hv-card { width: 540px; grid-template-columns: 250px 1fr auto; gap: 20px; }
+  .hv-card-img { height: 86px; }
+  .hv-cup { left: -8px; width: 252px; }
+  .hv-card-txt .n { font-size: 22px; }
+  .hv-card-txt .d { font-size: 14px; }
+  .hv-card-go .pr { font-size: 18px; }
   .hv-meet-box, .hv-guji-box { padding: 72px 48px; gap: 24px; }
   .hv-slot { height: 440px; }
   .hv-roast-copy, .hv-sub-box .hx-sub-box { padding: 72px 56px; }
@@ -1761,11 +1764,14 @@
   .hv-ctas .btn { width: 100%; justify-content: space-between; }
   .hv-ctas .btn-glass { justify-content: center; }
   .hv-stats { display: none; }
-  .hv-card { position: relative; right: auto; bottom: auto; width: auto; margin-top: 22px; grid-template-columns: 134px 1fr auto; gap: 12px; padding: 8px 14px 8px 8px; border-radius: 20px; margin-top: 84px; }
-  .hv-card-img { height: 56px; }
-  .hv-cup { left: -26px; bottom: 0; width: 172px; }
+  .hv-card { position: relative; right: auto; bottom: auto; width: auto; margin-top: 22px; grid-template-columns: 164px 1fr; gap: 6px 12px; padding: 10px 16px 12px 10px; border-radius: 22px; margin-top: 84px; }
+  .hv-card-img { grid-row: span 2; align-self: end; height: 96px; }
+  .hv-cup { left: -4px; bottom: 0; width: 168px; }
+  .hv-card-go { flex-direction: row; justify-content: space-between; align-items: center; }
+  .hv-card-go .pr { font-size: 16px; }
   .hv-card-txt .k { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .hv-card-txt .n { font-size: 17px; }
+  .hv-card-txt .n { font-size: 18px; }
+  .hv-card-txt .d { font-size: 13px; }
   .hv-intro { padding: 88px 0 72px; }
   .hv-state { font-size: 28px; line-height: 1.22; margin-top: 18px; }
   .hv-facts { margin-top: 44px; grid-template-columns: 1fr; gap: 10px; }
@@ -1798,16 +1804,25 @@
 }
 /* the cup hangs past the card's left edge; on mid-size screens it is kept clear of the stats row */
 @media (min-width: 1181px) and (max-width: 1319px) {
-  .hv-card { width: 460px; grid-template-columns: 180px 1fr auto; }
-  .hv-cup { left: -52px; width: 240px; }
+  .hv-card { width: 580px; grid-template-columns: 270px 1fr auto; }
+  .hv-card-img { height: 92px; }
+  .hv-cup { left: -8px; width: 272px; }
 }
 /* narrower screens: the card sits above the stats row instead of beside it */
-@media (min-width: 861px) and (max-width: 1100px) {
+@media (min-width: 861px) and (max-width: 1439px) {
   .hv-card { bottom: 128px; }
 }
 @media (min-width: 861px) and (max-width: 1000px) {
-  .hv-card { grid-template-columns: 156px 1fr auto; }
-  .hv-cup { left: -10px; width: 180px; }
+  .hv-card { width: 470px; grid-template-columns: 206px 1fr auto; }
+  .hv-card-img { height: 72px; }
+  .hv-cup { left: -6px; width: 208px; }
+  .hv-card-txt .n { font-size: 20px; }
+  .hv-card-txt .d { font-size: 13.5px; }
+}
+@media (min-width: 861px) and (max-width: 940px) {
+  .hv-card { width: 436px; grid-template-columns: 186px 1fr auto; gap: 18px; }
+  .hv-card-img { height: 66px; }
+  .hv-cup { width: 190px; }
 }
 .jx-qz-img { position: relative; display: block; }
 .jx-qz-img img { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
