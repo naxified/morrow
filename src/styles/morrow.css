@@ -1611,7 +1611,20 @@
 .hv-stats li:first-child { padding-left: 0; border-left: 0; }
 .hv-stats b { display: flex; align-items: center; gap: 6px; font-size: 22px; font-weight: 600; letter-spacing: -.02em; }
 .hv-stats .st { width: 16px; height: 16px; background: var(--peach); -webkit-mask: var(--star) center / contain no-repeat; mask: var(--star) center / contain no-repeat; }
-.hv-stats li > span { display: block; margin-top: 2px; font-size: 13px; color: rgba(255, 255, 255, .62); }
+.hv-stats li > span, .hv-rev > span > span { display: block; margin-top: 2px; font-size: 13px; color: rgba(255, 255, 255, .62); }
+/* rating with a small stack of reviewer faces in front of it */
+.hv-stats .hv-rev { display: flex; align-items: center; gap: 14px; }
+.hv-rev > span:last-child { display: block; margin: 0; font-size: inherit; color: inherit; }
+.hv-stats .hv-avs { display: flex; flex: none; margin: 0; }
+.hv-avs img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2.5px #1b120d; }
+.hv-avs img + img { margin-left: -10px; }
+@media (prefers-reduced-motion: no-preference) {
+  .hv-avs img { animation: hxAv .7s var(--ease) both; }
+  .hv-avs img:nth-child(1) { animation-delay: 1.05s; }
+  .hv-avs img:nth-child(2) { animation-delay: 1.15s; }
+  .hv-avs img:nth-child(3) { animation-delay: 1.25s; }
+}
+@keyframes hxAv { from { opacity: 0; transform: translateX(-8px) scale(.85); } to { opacity: 1; transform: none; } }
 .hv-card { position: absolute; right: 28px; bottom: 28px; width: 640px; display: grid; grid-template-columns: 300px 1fr auto; align-items: center; gap: 24px; padding: 16px 26px 16px 16px; border-radius: 30px; background: rgba(255, 255, 255, .96); color: var(--ink); box-shadow: 0 30px 60px -24px rgba(0, 0, 0, .55); animation: hxFade 1s 1s var(--ease) both; }
 .hv-card-img { position: relative; height: 100px; display: block; }
 /* the cup and saucer stand on the card's left side, hang a little past its edge and rise above its top */

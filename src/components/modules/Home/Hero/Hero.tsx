@@ -6,6 +6,8 @@ import { CountUp } from "@/components/shared/Motion/CountUp";
 import { Icon } from "@/components/shared/Icon";
 import { RiseTitle } from "@/components/shared/Motion/RiseTitle";
 import { MEDIA } from "@/data/media";
+
+const AVATARS = [MEDIA["avatar-1"], MEDIA["avatar-2"], MEDIA["avatar-3"]];
 import { CupSteam } from "./CupSteam";
 import { PRODUCT_BY_ID } from "@/data/products";
 import { money } from "@/lib/money";
@@ -31,13 +33,20 @@ export function Hero() {
           </div>
         </div>
         <ul className="hv-stats" aria-label="Why Morrow">
-          <li>
-            <b>
-              <CountUp to={4.8} decimals={1} />
-              <i className="st" aria-hidden="true" />
-            </b>
+          <li className="hv-rev">
+            <span className="hv-avs" aria-hidden="true">
+              {AVATARS.map((src) => (
+                <img key={src} src={src} alt="" width={34} height={34} loading="lazy" decoding="async" />
+              ))}
+            </span>
             <span>
-              <CountUp to={1240} /> sample reviews
+              <b>
+                <CountUp to={4.8} decimals={1} />
+                <i className="st" aria-hidden="true" />
+              </b>
+              <span>
+                <CountUp to={1240} /> sample reviews
+              </span>
             </span>
           </li>
           <li>

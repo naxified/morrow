@@ -51,6 +51,13 @@ export const MEDIA = {
   // cup: Matheus Bardemaker (@matheus_bardemaker), https://unsplash.com/photos/white-ceramic-cup-on-white-ceramic-saucer-wn6CTPy5E6Q
   // (Unsplash License; cup and saucer cut out, warmed to cream, Morrow mark printed onto the cup)
   cup: "/images/media/cup-cream.webp",
+  // reviewer avatars beside the hero rating (Unsplash License, face-cropped to 112px squares):
+  // Troy Wade (@troymade), https://unsplash.com/photos/smiling-woman-in-blue-and-black-plaid-shirt-dYgyzxlHJ58
+  // Joseph Gonzalez (@miracletwentyone), https://unsplash.com/photos/man-wearing-white-v-neck-shirt-iFgRcqHznqg
+  // Christian Buehner (@christianbuehner), https://unsplash.com/photos/smiling-man-with-glasses-and-beard-portrait-DItYlc26zVI
+  "avatar-1": "/images/avatars/avatar-1.webp",
+  "avatar-2": "/images/avatars/avatar-2.webp",
+  "avatar-3": "/images/avatars/avatar-3.webp",
 } as const;
 
 export type MediaKey = keyof typeof MEDIA;
